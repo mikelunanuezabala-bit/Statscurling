@@ -2090,25 +2090,29 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v29",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v30",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
 // Envío: Firestore (historial) + hoja de Google; si no hay conexión queda pendiente y se reintenta
 var BMFL=false;
-function bmFlush(){if(BMFL||!window.FBX||!BM.u)return;var L=bmLocal(),pend=L.filter(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet});if(!pend.length){bmPendMsg();return}BMFL=true;
+var BMAGAIN=false,BMRT=null;
+function bmFlush(){if(!window.FBX||!BM.u)return;if(BMFL){BMAGAIN=true;return}var L=bmLocal(),pend=L.filter(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet});if(!pend.length){bmPendMsg();return}BMFL=true;bmPendMsg();
  var url=null;try{url=localStorage.getItem("statsCurlingBenchUrl")}catch(e){}
  var cfgP=FBX.config().then(function(c){if(c&&c.benchUrl){url=c.benchUrl;try{localStorage.setItem("statsCurlingBenchUrl",url)}catch(e){}}}).catch(function(){});
  var newest=pend.reduce(function(m,x){return!m||(x.at||0)>(m.at||0)?x:m},null);
  cfgP.then(function(){return pend.reduce(function(pr,b){return pr.then(function(){
-  var clean=JSON.parse(JSON.stringify(b));delete clean.sent;delete clean.name;delete clean.club;
+  var clean=JSON.parse(JSON.stringify(b));delete clean.sent;delete clean.name;delete clean.club;delete clean.err;delete clean.mailed;b.sent=b.sent||{};b.err={};
   var p1=b.sent.fs?Promise.resolve():FBX.saveBench(clean).then(function(){b.sent.fs=true});
-  return p1.catch(function(){}).then(function(){if(b.sent.sheet||!url)return;
+  return p1.catch(function(e){b.err.fs=(e&&(e.code||e.message))||String(e)}).then(function(){if(b.sent.sheet)return;if(!url){b.err.sheet="falta-url-hoja";return}
    return FBX.idToken().then(function(tk){var body=Object.assign({},clean,{idToken:tk,name:b.name||BM.d.name||"",club:b.club||BM.d.club||"",date:b.date.split("-").reverse().join("/")});
     if(b===newest){try{var rp=bmPdf(bmLocal(),bmWho());body.pdf=btoa(rp.bin);body.pdfName=rp.name}catch(e){}}
-    return fetch(url,{method:"POST",body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){b.sent.sheet=true;if(j.mailed)b.mailed=true}})}).catch(function(){})})})},Promise.resolve())})
- .then(function(){var L2=bmLocal();pend.forEach(function(b){var k=L2.findIndex(function(x){return x.id===b.id});if(k>=0){L2[k].sent=b.sent;if(b.mailed)L2[k].mailed=true}});bmSetLocal(L2);BMFL=false;bmPendMsg();if(BM.tab==="res"&&BM.cur)bmSentTxt(BM.cur)})}
-function bmPendMsg(){var n=bmLocal().filter(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet}).length;$("bmpend").textContent=n?"⏳ "+n+(n===1?" benchmark pendiente":" benchmarks pendientes")+" de enviar (se enviará al tener conexión).":""}
+    return fetch(url,{method:"POST",body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){b.sent.sheet=true;if(j.mailed)b.mailed=true}else b.err.sheet=(j&&j.error)||"respuesta-no-valida"})}).catch(function(e){b.err.sheet=(e&&(e.message||e.code))||"sin-conexion"})})})},Promise.resolve())})
+ .then(function(){var L2=bmLocal();pend.forEach(function(b){var k=L2.findIndex(function(x){return x.id===b.id});if(k>=0){L2[k].sent=b.sent;L2[k].err=b.err;if(b.mailed)L2[k].mailed=true}});bmSetLocal(L2);BMFL=false;bmPendMsg();if(BM.tab==="res"&&BM.cur)bmSentTxt(BM.cur);if(BM.tab==="hist")bmHist();
+  if(BMAGAIN){BMAGAIN=false;setTimeout(bmFlush,300);return}
+  clearTimeout(BMRT);if(bmLocal().some(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet}))BMRT=setTimeout(function(){if(!$("bench").classList.contains("hide"))bmFlush()},30000)})}
+function bmPendMsg(){var n=bmLocal().filter(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet}).length,el=$("bmpend");if(!n){el.innerHTML="";return}
+ el.innerHTML="⏳ "+n+(n===1?" benchmark pendiente":" benchmarks pendientes")+" de enviar"+(BMFL?" · enviando…":" (se reintenta solo cada 30 s)")+' <button class="tbtn" id="bmretry" style="margin-left:6px">🔄 Reintentar ahora</button>';$("bmretry").onclick=function(){bmFlush();bmPendMsg()}}
 window.BENCHREADY=function(){if(BM.u)bmFlush()};
 window.addEventListener("online",function(){bmFlush()});
 // Historial desde Firestore (por si cambia de dispositivo)
@@ -2116,7 +2120,7 @@ function bmSync(){if(!window.FBX)return;FBX.listBench().then(function(R){var L=b
  R.forEach(function(x){if(!ids[x.id]){x.sent={fs:true,sheet:true};L.push(x)}});L.sort(function(a,b){return(b.date||"")<(a.date||"")?-1:(b.date||"")>(a.date||"")?1:(b.at||0)-(a.at||0)});bmSetLocal(L);if(BM.tab==="hist")bmHist()}).catch(function(){})}
 // Resultado
 function bmSentTxt(b){var L=bmLocal(),x=L.find(function(y){return y.id===b.id})||b,s=x.sent||{};
- $("bmsent").innerHTML=s.fs&&s.sheet?'✓ Enviado y guardado.'+(x.mailed?' 📧 Te hemos enviado por correo tu informe PDF acumulado.':''):(s.fs?'✓ Guardado en tu historial. '+(localStorage.getItem("statsCurlingBenchUrl")?'⏳ Pendiente de enviar a la hoja.':''):'⏳ Guardado en este dispositivo; se enviará al tener conexión.')}
+ $("bmsent").innerHTML=s.fs&&s.sheet?'✓ Enviado y guardado.'+(x.mailed?' 📧 Te hemos enviado por correo tu informe PDF acumulado.':''):(s.fs?'✓ Guardado en tu historial. '+(localStorage.getItem("statsCurlingBenchUrl")?(BMFL?'⏳ Enviando a la hoja…':'⏳ Pendiente de enviar a la hoja.'):''):(navigator.onLine?'⏳ Enviando…':'⏳ Guardado en este dispositivo; se enviará al tener conexión.'))}
 function bmShow(b){BM.cur=b;bmTab("res");var c4=b.type==="c4";
  var prev=bmLocal().filter(function(x){return x.meas===b.meas&&x.id!==b.id&&(x.date||"")<=(b.date||"")}).slice(0,9).reverse();
  var h='<div class="bmcard" id="bmcard"><div class="bmhead"><b>'+esc(b.meas)+'</b><small>'+esc(b.date.split("-").reverse().join("/"))+' · '+esc(b.place)+' · '+esc(b.rot)+(b.rot==="Ambas"?" ("+b.inN+" in / "+b.outN+" out)":"")+' · '+esc(b.aux)+'</small><small>'+esc(BM.d.name||"")+'</small></div>';
@@ -2145,7 +2149,7 @@ function bmHist(){var L=bmLocal(),sel=$("bmhf"),cur=sel.value;
  var F=L.filter(function(x){return!sel.value||x.meas===sel.value}),b=$("bmhl");
  b.innerHTML=F.length?"":'<div class="msg">Aún no has registrado ningún benchmark.</div>';
  F.forEach(function(x){var d=document.createElement("div");d.className="hitem bmhi";var s=x.sent||{};
-  d.innerHTML='<div class="hs">'+esc(x.meas)+' <span class="ust u-approved">'+fmtP(x.mean)+'</span>'+(!(s.fs&&s.sheet)?' <span class="ust u-pending">pendiente</span>':'')+'</div><div class="hm">'+esc((x.date||"").split("-").reverse().join("/"))+' · '+esc(x.place||"")+' · '+esc(x.rot||"")+' · '+esc(x.aux||"")+'<br>'+x.reps+' rep. · perfectas '+fmtP(x.perfectPct)+' · fallos '+fmtP(x.failPct)+'</div>';
+  d.innerHTML='<div class="hs">'+esc(x.meas)+' <span class="ust u-approved">'+fmtP(x.mean)+'</span>'+(!(s.fs&&s.sheet)?' <span class="ust u-pending">pendiente</span>':'')+(!(s.fs&&s.sheet)&&x.err&&(x.err.fs||x.err.sheet)?'<div style="font-size:11px;color:#b3261e;margin-top:2px">Motivo: '+esc((x.err.fs?'base de datos: '+x.err.fs:'')+(x.err.fs&&x.err.sheet?' · ':'')+(x.err.sheet?'hoja: '+x.err.sheet:''))+'</div>':'')+'</div><div class="hm">'+esc((x.date||"").split("-").reverse().join("/"))+' · '+esc(x.place||"")+' · '+esc(x.rot||"")+' · '+esc(x.aux||"")+'<br>'+x.reps+' rep. · perfectas '+fmtP(x.perfectPct)+' · fallos '+fmtP(x.failPct)+'</div>';
   d.onclick=function(){bmShow(x)};b.appendChild(d)})}
 $("bmhf").onchange=bmHist;
 /* ---------- Perfil y avatar (Estadísticas y Benchmark; la pizarra es libre) ---------- */
@@ -2544,7 +2548,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v29";
+const APPV="v30";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
@@ -2578,7 +2582,9 @@ window.FBX={
  track:()=>auth.currentUser&&track(auth.currentUser).catch(()=>{}),
  idToken:()=>auth.currentUser?auth.currentUser.getIdToken():Promise.reject("sin-sesion"),
  saveProfile:async(v)=>{await updateDoc(doc(db,"users",auth.currentUser.uid),v)},
- saveBench:async(b)=>{const u=auth.currentUser;await setDoc(doc(db,"users",u.uid,"bench",b.id),Object.assign({},b,{createdAt:serverTimestamp()}));await updateDoc(doc(db,"users",u.uid),{benchN:increment(1),lastBench:serverTimestamp()})},
+ saveBench:async(b)=>{const u=auth.currentUser,ref=doc(db,"users",u.uid,"bench",b.id);
+  try{await setDoc(ref,Object.assign({},b,{createdAt:serverTimestamp()}))}catch(e){let ex=null;try{ex=await getDoc(ref)}catch(_){ }if(!(ex&&ex.exists()))throw e;return}
+  try{await updateDoc(doc(db,"users",u.uid),{benchN:increment(1),lastBench:serverTimestamp()})}catch(e){}},
  acceptPrivacy:async()=>{const u=auth.currentUser;await updateDoc(doc(db,"users",u.uid),{privacyAt:serverTimestamp(),privacyV:window.PRIVV})},
  benchOf:async(uid)=>{const qs=await getDocs(collection(db,"users",uid,"bench")),L=[];qs.forEach(s=>{const x=s.data();delete x.createdAt;L.push(x)});return L},
  listBench:async()=>{const u=auth.currentUser,qs=await getDocs(collection(db,"users",u.uid,"bench")),L=[];qs.forEach(s=>{const x=s.data();delete x.createdAt;L.push(x)});return L},
