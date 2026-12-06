@@ -148,6 +148,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 #gate h2{font-size:19px;margin:6px 0 4px}.gor{text-align:center;color:var(--mu);font-size:13px;margin:14px 0 2px}
 .gbtn b{color:#4285f4;font-size:18px;margin-right:6px}.glinks{margin-top:10px;font-size:14px}.gnew{margin-top:16px;font-size:15px}
 .gchk{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14px}.gchk input{width:auto;min-height:0;margin-top:2px}
+#boardcard.boff>:not(.bdrow):not(.bdoff){display:none!important}#boardcard:not(.boff) .bdoff{display:none}.bdrow{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bd,#e3e8ef)}
 .gpriv{margin-top:8px;font-size:13px;color:var(--mu)}.gpriv summary{cursor:pointer;color:var(--ac)}.gpriv p{margin:6px 0}
 .gbox{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;line-height:1.5;margin-top:6px}
 #g-msg.ok{color:#1e6b34}#g-msg:not(.ok){color:var(--bad)}
@@ -293,6 +294,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <div class="msg" id="smsg"></div>
   <button class="big sec hide" id="cont"></button>
   <button class="big sec" id="hopen1">📂 Mis partidos</button>
+  <button class="big sec" id="simp">📥 Importar un partido recibido</button>
   <button class="big sec hide" id="uadm2">👤 Usuarios (administrador)</button>
  </div>
 </div>
@@ -354,7 +356,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 <div id="hist" class="hide"><div class="in">
  <div class="vhead"><h2>📂 Mis partidos</h2><button id="hclose">✕</button></div>
  <div class="msg">Partidos guardados en este dispositivo. Para no perderlos si cambias de móvil o borras la app, expórtalos de vez en cuando.</div>
- <button class="big sec" id="himp">⬆ Importar partido o competición (.json)</button><input type="file" id="hfile" accept=".json,application/json" class="hide">
+ <button class="big sec" id="himp">⬆ Importar partido o competición (.json)</button><input type="file" id="hfile" accept=".json,.txt,application/json,text/plain" class="hide">
  <div class="msg" id="hmsg"></div>
  <div id="hlist"></div>
 </div></div>
@@ -595,10 +597,12 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <button class="big" id="add">Añadir tiro</button>
   <div class="msg" id="addmsg"></div>
  </div>
- <div class="card c-list"><div class="lbl">Tiros registrados (<span id="n">0</span>)</div><div id="list"></div></div>
+ <div class="card c-list"><div class="lbl">Tiros registrados (<span id="n">0</span>)</div><div id="list"></div><button class="big sec" id="mexp2" style="margin-top:10px">📤 Compartir este partido</button></div>
 </div>
 <div class="tcol tr">
  <div class="card" id="boardcard">
+  <div class="row bdrow" style="align-items:center"><div class="lbl" style="margin:0">✏️ Dibujar las piedras</div><div class="chips" id="c-bdraw" style="justify-content:flex-end"></div></div>
+  <div class="msg bdoff">El dibujo está desactivado: los tiros se registran sin la posición de las piedras. Pulsa «Sí» para volver a dibujarlas.</div>
   <div class="row" style="align-items:center"><div class="lbl" style="margin:0">Jugada · End <span id="bend"></span></div><div class="chips" id="c-bview" style="justify-content:flex-end"></div></div>
   <button class="flipb" id="bflip">⟲ Casa arriba</button>
   <div class="msg" id="bhint" style="margin:6px 0 8px"></div>
@@ -627,7 +631,6 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <div class="lbl">Competición</div>
   <div class="row" style="align-items:center"><select id="tipo" style="flex:3"></select><button class="tbtn" id="pcnew" title="Crear una competición">+ Nueva</button></div>
   <div class="row" style="align-items:flex-end" id="pphw"><div><div class="lbl">Fase</div><select id="pphase"><option value="RR">Round robin</option><option value="PO">Playoff</option></select></div><button class="tbtn" id="pcdsc" style="flex:1;min-height:44px">🎯 DSC de la competición</button></div>
-  <div class="lbl">Dibujar la piedra en cada tiro</div><select id="drawafter"><option value="1">Sí</option><option value="0">No</option></select>
   <div class="row"><div><div class="lbl">Fecha</div><input id="fecha" type="date"></div><div><div class="lbl">Lugar</div><input id="lugar" placeholder="Población o instalación"></div></div>
   <div class="lbl">Calle</div><select id="calle"><option value="">—</option><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
   <div class="row"><div><div class="lbl" id="lcoach0">Técnico/a equipo 1</div><input id="coach0"></div><div><div class="lbl" id="lcoach1">Técnico/a equipo 2</div><input id="coach1"></div></div>
@@ -644,7 +647,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  <button class="big sec" id="hopen2">📂 Mis partidos</button>
  <button class="big sec hide" id="uadm">👤 Usuarios (administrador)</button>
  <button class="big sec hide" id="attzip">📎 Descargar anexos del partido (.zip)</button>
- <button class="big sec" id="mexp">⬇ Exportar este partido (copia de seguridad)</button>
+ <button class="big sec" id="mexp">📤 Compartir o exportar este partido</button>
  <button class="big danger" id="reset">Cerrar partido (se guarda en Mis partidos)</button>
  <div class="sess" id="sess"></div>
 </section>
@@ -793,7 +796,8 @@ function draw(){
  drawResult();drawSetup();drawBoard();drawStats();drawLineup();
  $("vid").disabled=!S.shots.length;drawNotesState();lnBtns();drawAttPend();$("attzip").className=matchAtts(S).length?"big sec":"big sec hide";
  $("h0").textContent=tn(0);$("h1").textContent=tn(1);$("l0").textContent=tn(0);$("l1").textContent=tn(1);
- $("boardcard").className=S.draw===0?"card hide":"card";
+ $("boardcard").className=S.draw===0?"card boff":"card";
+ chips("c-bdraw",[["1","Sí"],["0","No"]],S.draw===0?"0":"1",function(v){S.draw=+v;save();draw()});
 }
 function colorPick(id,t){
  var el=$(id);el.innerHTML="";
@@ -894,8 +898,7 @@ $("partidoN").oninput=function(){var v=this.value;S.info.partido=v;S.info.partid
 $("partidoN").onblur=function(){if(!S.info.partidoManual){autoTitle();this.value=S.info.partido}};
 [0,1].forEach(function(i){$("coach"+i).oninput=function(){S.coaches[i]=this.value;save()};
  $("tc"+i+"c").onchange=function(){S.countries[i]=this.value;autoTitle();save();draw();loadInfo()}});
-function loadInfo(){extras("pdsc","pice",S,false);$("drawafter").value=S.draw===0?"0":"1";$("mode").value=S.mode;$("t0").value=S.teams[0];$("t1").value=S.teams[1];ctyOptions($("tc0c"),S.countries[0]);ctyOptions($("tc1c"),S.countries[1]);$("lcoach0").textContent="Técnico/a "+tlabel(0);$("lcoach1").textContent="Técnico/a "+tlabel(1);autoTitle();$("partidoN").value=S.info.partido;compSelects();$("fecha").value=toISO(S.info.fecha);$("lugar").value=S.info.lugar;$("calle").value=S.info.calle||"";$("coach0").value=S.coaches[0]||"";$("coach1").value=S.coaches[1]||"";$("estad").value=S.info.estad||""}
-$("drawafter").onchange=function(){S.draw=+this.value;save();draw()};
+function loadInfo(){extras("pdsc","pice",S,false);$("mode").value=S.mode;$("t0").value=S.teams[0];$("t1").value=S.teams[1];ctyOptions($("tc0c"),S.countries[0]);ctyOptions($("tc1c"),S.countries[1]);$("lcoach0").textContent="Técnico/a "+tlabel(0);$("lcoach1").textContent="Técnico/a "+tlabel(1);autoTitle();$("partidoN").value=S.info.partido;compSelects();$("fecha").value=toISO(S.info.fecha);$("lugar").value=S.info.lugar;$("calle").value=S.info.calle||"";$("coach0").value=S.coaches[0]||"";$("coach1").value=S.coaches[1]||"";$("estad").value=S.info.estad||""}
 $("mode").onchange=function(){S.mode=this.value;advanceFrom(S.sel.end);save();draw()};
 [["lugar","lugar"],["estad","estad"]].forEach(function(p){$(p[0]).oninput=function(){S.info[p[1]]=this.value;save()}});
 [0,1].forEach(function(i){$("t"+i).oninput=function(){S.teams[i]=this.value.trim();autoTitle();$("partidoN").value=S.info.partido;save();draw()}});
@@ -1435,7 +1438,11 @@ function withMatch(o,fn){var cur=S;S=JSON.parse(JSON.stringify(o));migrateS();tr
 function mScore(o){var a=0,b=0;ENDS.forEach(function(e){var d=(o.ends||{})[e]||{};a+=parseInt(d.a)||0;b+=parseInt(d.b)||0});return[a,b]}
 function mFile(o,ext){return withMatch(o,function(){return("Partido_"+tlabel(0)+"-"+tlabel(1)+"_"+(S.info.fecha||"").replace(/\//g,"-")).replace(/[^\wÀ-ÿ\-]+/g,"_")+"."+ext})}
 function exportMatch(o){var at=matchAtts(o),go=function(withMedia){
-  var done=function(media){dl(new Blob([JSON.stringify({type:"stats-curling-match",v:3,data:o,media:media||[]})],{type:"application/json"}),mFile(o,"json"))};
+  var done=function(media){var txt=JSON.stringify({type:"stats-curling-match",v:3,data:o,media:media||[]}),nm=mFile(o,"json");
+   dialog("Compartir el partido","Se crea un archivo con todo el partido. Envíalo por WhatsApp, correo, etc.: quien lo reciba lo abre en su Stats Curling con «📥 Importar un partido recibido» y el partido pasa a ser suyo (puede verlo, continuarlo y descargar sus archivos).",[{t:"📤 Compartir",v:"s",pri:true},{t:"⬇ Descargar",v:"d"},{t:"Cancelar",v:null}]).then(function(v){if(!v)return;
+    var bj=new Blob([txt],{type:"application/json"});if(v==="d"||!navigator.share){dl(bj,nm);return}
+    var f1=new File([bj],nm,{type:"application/json"}),f2=new File([txt],nm.replace(/\.json$/,"")+".txt",{type:"text/plain"}),f=navigator.canShare&&navigator.canShare({files:[f1]})?f1:(navigator.canShare&&navigator.canShare({files:[f2]})?f2:null);
+    if(!f){dl(bj,nm);return}navigator.share({files:[f],title:"Partido de Stats Curling",text:"Partido de Stats Curling: ábrelo en la app con «📥 Importar un partido recibido»."}).catch(function(e){if(e&&e.name!=="AbortError")dl(bj,nm)})})};
   if(!withMedia){done([]);return}
   Promise.all(at.map(function(a){return mGet(a.id).then(function(r){if(!r)return null;return blobToDataURL(r.blob).then(function(u){return{id:r.id,type:r.type,mime:r.mime,w:r.w,h:r.h,dur:r.dur,data:u}})})})).then(function(l){done(l.filter(Boolean))})};
  if(!at.length){go(false);return}
@@ -1477,11 +1484,14 @@ function histAct(a,o,btn){
 function histOpen(){archiveCurrent();$("hmsg").textContent="";histDraw();$("hist").className="";document.body.style.overflow="hidden"}
 $("hopen1").onclick=histOpen;$("hopen2").onclick=histOpen;
 $("hclose").onclick=function(){$("hist").className="hide";if($("start").className==="hide")document.body.style.overflow=""};
-$("mexp").onclick=function(){if(!hasData(S))return;archiveCurrent();exportMatch(S)};
+$("mexp").onclick=$("mexp2").onclick=function(){if(!hasData(S)){dialog("Compartir el partido","Todavía no hay datos en este partido.",[{t:"Entendido",v:1,pri:true}]);return}archiveCurrent();exportMatch(S)};
+$("simp").onclick=function(){HIMP_OPEN=true;$("hfile").value="";$("hfile").click()};var HIMP_OPEN=false;
 $("himp").onclick=function(){$("hfile").value="";$("hfile").click()};
 $("hfile").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);if(d&&d.type==="stats-curling-competition"){compImport(d);return}var o=d.data||d;if(!o||!Array.isArray(o.shots))throw 0;
   o.id=o.id||newId();o.savedAt=Date.now();(d.media||[]).forEach(function(md){dataURLToBlob(md.data).then(function(b){mPut({id:md.id,match:o.id,type:md.type,mime:md.mime,w:md.w,h:md.h,dur:md.dur,blob:b})})});var k=HIST.findIndex(function(x){return x.id===o.id});if(k>=0)HIST[k]=o;else HIST.unshift(o);
-  if(saveHist()){histDraw();$("hmsg").textContent="✓ Partido importado. Púlsalo en «Abrir» para verlo o continuarlo."}}catch(e){$("hmsg").textContent="El archivo no es un partido de Stats Curling válido."}};r.readAsText(f)};
+  if(saveHist()){histDraw();$("hmsg").textContent="✓ Partido importado. Púlsalo en «Abrir» para verlo o continuarlo.";
+   dialog("Partido importado","«"+((o.info&&o.info.partido)||(o.teams||[]).join(" vs "))+"» ya está en tus partidos ("+(o.shots.length)+" tiros). ¿Quieres abrirlo ahora?",[{t:"Abrir el partido",v:true,pri:true},{t:"Más tarde",v:false}]).then(function(v){if(!v)return;if(o.id!==S.id)archiveCurrent();S=JSON.parse(JSON.stringify(o));migrateS();save();loadInfo();draw();drawEnds();$("hist").className="hide";$("start").className="hide";document.body.style.overflow="";showTab("tiros")})}
+  HIMP_OPEN=false}catch(e){HIMP_OPEN=false;dialog("Importar","El archivo no es un partido de Stats Curling válido.",[{t:"Entendido",v:1,pri:true}]);$("hmsg").textContent="El archivo no es un partido de Stats Curling válido."}};r.readAsText(f)};
 
 /* ---------- Fotos y vídeos anexos (guardados en IndexedDB del dispositivo) ---------- */
 var MDB=null;
@@ -2080,7 +2090,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v28",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v29",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2534,7 +2544,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v28";
+const APPV="v29";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
