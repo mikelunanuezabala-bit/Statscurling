@@ -102,7 +102,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .micb.rec{background:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
 @keyframes pulse{50%{opacity:.6}}
 .tt{display:flex;gap:8px;margin-bottom:8px}.ttb{flex:1;border:2px solid;border-radius:10px;padding:6px 8px;text-align:center}.ttb b{display:block;font-size:26px;color:var(--ac)}.ttb small{display:block;font-size:12px;color:var(--mu)}
-.bwrap{position:relative}
+.bwrap{position:relative}.zmb{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2;align-items:center}.zmb button{width:42px;height:42px;border-radius:50%;background:#fff;border:1px solid #c9d3df;font-size:24px;line-height:1;color:#1f6feb;box-shadow:0 1px 4px rgba(0,0,0,.15);padding:0}.zmb button:disabled{color:#b8c2cf}#bzlv{font-size:12px;font-weight:700;color:#1f6feb;background:#fff;border-radius:8px;padding:0 4px}
 .lnb{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;border:1px solid #c3ccd8;background:rgba(255,255,255,.92);color:#8a96a6;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.15);padding:0}
 .lnb.on{background:#1f6feb;border-color:#1f6feb;color:#fff}.lnb.on .slash{display:none}
 #dlg{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:18px}
@@ -606,7 +606,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <div class="row" style="align-items:center"><div class="lbl" style="margin:0">Jugada · End <span id="bend"></span></div><div class="chips" id="c-bview" style="justify-content:flex-end"></div></div>
   <button class="flipb" id="bflip">⟲ Casa arriba</button>
   <div class="msg" id="bhint" style="margin:6px 0 8px"></div>
-  <div class="bwrap"><svg id="board" viewBox="-7.25 -13 14.5 35.5" preserveAspectRatio="xMidYMid meet"></svg><button class="lnb" id="blines" title="Mostrar u ocultar trayectorias"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 21 C5 13 9 9 15 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2.4" stroke-linecap="round"/><circle cx="17.5" cy="5" r="3.3" fill="currentColor"/><line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
+  <div class="bwrap"><div class="zmb"><button id="bzin" title="Acercar">+</button><button id="bzout" title="Alejar">−</button><span id="bzlv"></span></div><svg id="board" viewBox="-7.25 -13 14.5 35.5" preserveAspectRatio="xMidYMid meet"></svg><button class="lnb" id="blines" title="Mostrar u ocultar trayectorias"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 21 C5 13 9 9 15 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2.4" stroke-linecap="round"/><circle cx="17.5" cy="5" r="3.3" fill="currentColor"/><line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
   <div class="msg" id="bcount"></div>
   <div class="row"><button class="big sec" id="bout">Sacar del juego</button><button class="big sec" id="bdel">Borrar seleccionada</button></div>
   <div class="row"><button class="big sec hide" id="hstat">Piedras estacionarias</button><button class="big danger" id="bclr">Vaciar este end</button></div>
@@ -667,11 +667,14 @@ var COLK=Object.keys(COLS);
 var KEY="statsCurling2";
 var COPYR="© 2026 Mikel Unanue. Todos los derechos reservados. Prohibido compartir esta aplicación, su enlace o sus documentos sin el consentimiento del autor.";
 // Geometría de la hoja (pies): tee en 0, backline en -6, zona de piedras fuera de juego hasta -13, hog en 21
-var YB=-6,YOUT=-6.6,YMIN=-13,YHOG=21,YMAX=22.5;
+var YB=-6,YOUT=-6.6,YMIN=-9.5,YHOG=21,YMAX=22.5;
+var ZM=1;try{ZM=+localStorage.getItem("statsCurlingZoom")||1}catch(e){}
+function fixOutL(L){if(!L||!L.forEach)return;L.forEach(function(s,i){if(s&&typeof s.y==="number"&&s.y<YMIN+0.4){var sl=freeSlot(L,i);s.x=sl[0];s.y=sl[1]}})}
+function fixOut(o){if(!o)return;[o.boards,o.base].forEach(function(B){if(B)Object.keys(B).forEach(function(k){fixOutL(B[k])})});(o.shots||[]).forEach(function(x){fixOutL(x.pos)})}
 function fresh(){return{v:3,mode:"4",teams:["",""],players:[{},{}],reserves:["",""],subs:[],colors:["rojo","amarillo"],info:{partido:"",tipo:"",fecha:"",lugar:"",tecnico:"",estad:"",partidoManual:false},countries:["",""],coaches:["",""],teamIds:["",""],endset:{},dscMode:"2",dsc:[{cw:"",ccw:""},{cw:"",ccw:""}],ice:{surf:"",air:"",dew:"",hum:""},hammer:{},ends:{},boards:{},view:"full",bsel:-1,draw:1,shots:[],sel:{end:"1",team:0,stone:"1",player:"Lead",cat:"",type:"",score:"",rot:"",nj:"",nb:"",ns:"",tp:"",otras:"",att:[]}}}
 var S=fresh();
 try{var raw=localStorage.getItem(KEY);if(raw){S=Object.assign(fresh(),JSON.parse(raw))}}catch(e){}
-function migrateS(){
+function migrateS(){fixOut(S);
 if(!S.colors||S.colors.length!==2)S.colors=["rojo","amarillo"];
 if(typeof S.bsel!=="number")S.bsel=-1;
 if(!S.players||S.players.length!==2)S.players=[{},{}];if(!S.subs)S.subs=[];if(!S.countries)S.countries=["",""];if(!S.coaches)S.coaches=[S.info&&S.info.tecnico||"",""];if(!S.teamIds)S.teamIds=["",""];if(S.info&&S.info.partidoManual===undefined)S.info.partidoManual=!!S.info.partido;if(!S.endset)S.endset={};if(S.dscMode!=="1"&&S.dscMode!=="2")S.dscMode="2";if(!S.dsc)S.dsc=[{cw:"",ccw:""},{cw:"",ccw:""}];if(!S.ice)S.ice={surf:"",air:"",dew:"",hum:""};if(!S.reserves)S.reserves=["",""];
@@ -986,13 +989,15 @@ function drawBoard(){
  if(S.bsel>=L.length)S.bsel=-1;
  var h=sheetSVG(L,{y0:y0,y1:y1,flip:!!S.flip,moves:linesOn()?moves(basePos(s.end),L):[],path:linesOn()?thrownPath(basePos(s.end),L,{t:s.team,n:+s.stone},s.rot):null,sel:S.bsel,cur:{t:s.team,n:+s.stone}});
  $("bflip").textContent=S.flip?"⟲ Casa abajo":"⟲ Casa arriba";
- var bd=$("board");bd.setAttribute("viewBox","-7.25 "+y0+" 14.5 "+(y1-y0));bd.innerHTML=h;
+ var bd=$("board"),zw=14.5/ZM,zh=(y1-y0)/ZM,hc=S.flip?(y0+y1):0,zy=Math.min(Math.max(hc-zh/2,y0),y1-zh);bd.setAttribute("viewBox",(-zw/2)+" "+zy+" "+zw+" "+zh);bd.innerHTML=h;
+ $("bzout").disabled=ZM<=1;$("bzin").disabled=ZM>=3;$("bzlv").textContent=ZM>1?"×"+String(ZM).replace(".",","):"";
  var inP=[0,0],out=[0,0];L.forEach(function(st){if(st.y<YB)out[st.t]++;else inP[st.t]++});
  $("bcount").innerHTML=dot(0)+esc(tn(0))+": "+inP[0]+" en juego, "+out[0]+" fuera · "+dot(1)+esc(tn(1))+": "+inP[1]+" en juego, "+out[1]+" fuera";
  $("bend").textContent=s.end;
  var placed=L.some(function(st){return st.t===s.team&&st.n===+s.stone});
  $("bhint").innerHTML=placed?"✓ Piedra "+s.stone+" de "+dot(s.team)+esc(tn(s.team))+" colocada. Arrastra para corregir. Las piedras sacadas, llévalas a la zona gris (o selecciónalas y pulsa «Sacar del juego»).":"Toca donde ha quedado la piedra "+s.stone+" de "+dot(s.team)+esc(tn(s.team))+". Si ha salido sin tocar nada, déjala en la zona gris del fondo, por donde salió.";
  chips("c-bview",[["full","Visión ampliada"],["casa","Solo la casa"]],S.view,function(v){S.view=v;save();drawBoard()});
+ $("bzin").onclick=function(){ZM=Math.min(3,ZM===1?1.5:ZM===1.5?2:3);try{localStorage.setItem("statsCurlingZoom",ZM)}catch(e){}drawBoard()};$("bzout").onclick=function(){ZM=Math.max(1,ZM===3?2:ZM===2?1.5:1);try{localStorage.setItem("statsCurlingZoom",ZM)}catch(e){}drawBoard()};
  var has=S.bsel>=0;$("bdel").disabled=!has;$("bout").disabled=!has;
  $("bclr").disabled=!L.length;
 }
@@ -1430,6 +1435,7 @@ $("tfile").onchange=function(){var f=this.files[0];if(!f)return;var r=new FileRe
 
 /* ---------- Mis partidos: historial en el dispositivo, exportar e importar ---------- */
 var HKEY="statsCurlingHist",HIST=[];try{HIST=JSON.parse(localStorage.getItem(HKEY)||"[]")}catch(e){HIST=[]}
+HIST.forEach(fixOut);
 function saveHist(){try{localStorage.setItem(HKEY,JSON.stringify(HIST));return true}catch(e){$("hmsg").textContent="⚠️ No queda espacio en el dispositivo para guardar más partidos. Exporta y borra algunos antiguos.";return false}}
 function hasData(o){return o&&((o.shots&&o.shots.length)||Object.keys(o.ends||{}).length)}
 function archiveCurrent(){if(!hasData(S))return;S.id=S.id||newId();S.savedAt=Date.now();var c=JSON.parse(JSON.stringify(S)),k=HIST.findIndex(function(x){return x.id===S.id});
@@ -1447,7 +1453,7 @@ function exportMatch(o){var at=matchAtts(o),go=function(withMedia){
   Promise.all(at.map(function(a){return mGet(a.id).then(function(r){if(!r)return null;return blobToDataURL(r.blob).then(function(u){return{id:r.id,type:r.type,mime:r.mime,w:r.w,h:r.h,dur:r.dur,data:u}})})})).then(function(l){done(l.filter(Boolean))})};
  if(!at.length){go(false);return}
  dialog("Fotos y vídeos","Este partido tiene "+at.length+(at.length===1?" anexo":" anexos")+" (fotos o vídeos). ¿Quieres incluirlos en el archivo de copia de seguridad? Con vídeos, el archivo puede pesar bastante.",[{t:"Incluir fotos y vídeos",v:true,pri:true},{t:"Solo los datos",v:false},{t:"Cancelar",v:null}]).then(function(v){if(v!==null)go(v)})}
-function histDraw(){var l=$("hlist");l.innerHTML="";compLegacy();
+function histDraw(){var l=$("hlist");l.innerHTML="";compLegacy();HIST.forEach(fixOut);
  if(!HIST.length&&!COMPS.length){l.innerHTML='<div class="msg">Todavía no hay partidos guardados.</div>';return}
  var curId=S.id;
  COMPS.slice().sort(function(a,b){return(b.created||0)-(a.created||0)}).forEach(function(c){var ms=compMatches(c),f=document.createElement("details");f.className="cfold";f.open=OPENF[c.id]!==undefined?OPENF[c.id]:ms.some(function(o){return o.id===curId});
@@ -2090,7 +2096,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v32",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v33",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2549,7 +2555,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v32";
+const APPV="v33";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
