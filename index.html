@@ -2090,7 +2090,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v30",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v31",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2107,7 +2107,8 @@ function bmFlush(){if(!window.FBX||!BM.u)return;if(BMFL){BMAGAIN=true;return}var
   return p1.catch(function(e){b.err.fs=(e&&(e.code||e.message))||String(e)}).then(function(){if(b.sent.sheet)return;if(!url){b.err.sheet="falta-url-hoja";return}
    return FBX.idToken().then(function(tk){var body=Object.assign({},clean,{idToken:tk,name:b.name||BM.d.name||"",club:b.club||BM.d.club||"",date:b.date.split("-").reverse().join("/")});
     if(b===newest){try{var rp=bmPdf(bmLocal(),bmWho());body.pdf=btoa(rp.bin);body.pdfName=rp.name}catch(e){}}
-    return fetch(url,{method:"POST",body:JSON.stringify(body)}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok){b.sent.sheet=true;if(j.mailed)b.mailed=true}else b.err.sheet=(j&&j.error)||"respuesta-no-valida"})}).catch(function(e){b.err.sheet=(e&&(e.message||e.code))||"sin-conexion"})})})},Promise.resolve())})
+    var post=function(){return fetch(url,{method:"POST",body:JSON.stringify(body)}).then(function(r){return r.json()})};
+    return post().then(function(j){if(j&&!j.ok&&/sesion-no-valida/.test(j.error||""))return FBX.idToken(true).then(function(t2){body.idToken=t2;return post()});return j}).then(function(j){if(j&&j.ok){b.sent.sheet=true;if(j.mailed)b.mailed=true}else b.err.sheet=(j&&j.error)||"respuesta-no-valida"})}).catch(function(e){b.err.sheet=(e&&(e.message||e.code))||"sin-conexion"})})})},Promise.resolve())})
  .then(function(){var L2=bmLocal();pend.forEach(function(b){var k=L2.findIndex(function(x){return x.id===b.id});if(k>=0){L2[k].sent=b.sent;L2[k].err=b.err;if(b.mailed)L2[k].mailed=true}});bmSetLocal(L2);BMFL=false;bmPendMsg();if(BM.tab==="res"&&BM.cur)bmSentTxt(BM.cur);if(BM.tab==="hist")bmHist();
   if(BMAGAIN){BMAGAIN=false;setTimeout(bmFlush,300);return}
   clearTimeout(BMRT);if(bmLocal().some(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet}))BMRT=setTimeout(function(){if(!$("bench").classList.contains("hide"))bmFlush()},30000)})}
@@ -2548,7 +2549,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v30";
+const APPV="v31";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
@@ -2580,7 +2581,7 @@ $("gs-go").onclick=async function(){this.disabled=true;try{await updateDoc(doc(d
 // Funciones para el Benchmark (las usa la parte normal de la app)
 window.FBX={
  track:()=>auth.currentUser&&track(auth.currentUser).catch(()=>{}),
- idToken:()=>auth.currentUser?auth.currentUser.getIdToken():Promise.reject("sin-sesion"),
+ idToken:(force)=>auth.currentUser?auth.currentUser.getIdToken(!!force):Promise.reject("sin-sesion"),
  saveProfile:async(v)=>{await updateDoc(doc(db,"users",auth.currentUser.uid),v)},
  saveBench:async(b)=>{const u=auth.currentUser,ref=doc(db,"users",u.uid,"bench",b.id);
   try{await setDoc(ref,Object.assign({},b,{createdAt:serverTimestamp()}))}catch(e){let ex=null;try{ex=await getDoc(ref)}catch(_){ }if(!(ex&&ex.exists()))throw e;return}
