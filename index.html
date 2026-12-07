@@ -149,6 +149,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .gbtn b{color:#4285f4;font-size:18px;margin-right:6px}.glinks{margin-top:10px;font-size:14px}.gnew{margin-top:16px;font-size:15px}
 .gchk{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:14px}.gchk input{width:auto;min-height:0;margin-top:2px}
 #boardcard.boff>:not(.bdrow):not(.bdoff){display:none!important}#boardcard:not(.boff) .bdoff{display:none}.bdrow{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bd,#e3e8ef)}
+.bmhi{position:relative}.bmhi .hs{padding-right:92px}.bmdel{position:absolute;right:10px;top:10px;color:#b3261e;border-color:#f1c4c0}
 .gpriv{margin-top:8px;font-size:13px;color:var(--mu)}.gpriv summary{cursor:pointer;color:var(--ac)}.gpriv p{margin:6px 0}
 .gbox{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;line-height:1.5;margin-top:6px}
 #g-msg.ok{color:#1e6b34}#g-msg:not(.ok){color:var(--bad)}
@@ -496,6 +497,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
    <div class="msg" id="bmsent"></div>
    <button class="big" id="bmpdf" style="margin-top:8px">📄 Mi informe PDF (todos mis benchmarks)</button>
    <div class="row"><button class="big sec" id="bmshare">📤 Compartir resultado</button><button class="big sec" id="bmagain">➕ Otro benchmark</button></div>
+   <button class="big sec del" id="bmdelr" style="margin-top:8px">🗑 Borrar este benchmark (me he equivocado)</button>
   </div>
   <div id="bmhist" class="hide">
    <button class="big sec" id="bmpdf2" style="margin-top:10px">📄 Mi informe PDF (todos mis benchmarks)</button>
@@ -2049,6 +2051,20 @@ var BM_ROT=["In-turn","Out-turn","Ambas"];
 var BM={u:null,d:null,f:null,hist:[],tab:"new"};
 function bmKey(){return"statsCurlingBench_"+(BM.u?BM.u.uid:"x")}
 function bmLocal(){try{return JSON.parse(localStorage.getItem(bmKey())||"[]")}catch(e){return[]}}
+function bmDelKey(){return"statsCurlingBenchDel_"+(BM.u?BM.u.uid:"x")}
+function bmDelQ(){try{return JSON.parse(localStorage.getItem(bmDelKey())||"[]")}catch(e){return[]}}
+function bmSetDelQ(Q){try{localStorage.setItem(bmDelKey(),JSON.stringify(Q))}catch(e){}}
+function bmDelete(x){var L=bmLocal().filter(function(y){return y.id!==x.id});bmSetLocal(L);
+ var Q=bmDelQ();if(!Q.some(function(q){return q.id===x.id}))Q.push({id:x.id,fs:false,sheet:false,at:Date.now()});bmSetDelQ(Q);
+ if(BM.cur&&BM.cur.id===x.id)BM.cur=null;bmPendMsg();bmTab("hist");bmDelFlush()}
+var BMDF=false;
+function bmDelFlush(){if(BMDF||BMFL||!window.FBX||!BM.u)return;var Q=bmDelQ().filter(function(q){return!(q.fs&&q.sheet)});if(!Q.length)return;BMDF=true;
+ var url=localStorage.getItem("statsCurlingBenchUrl")||"";
+ Q.reduce(function(pr,q){return pr.then(function(){
+  var p1=q.fs?Promise.resolve():FBX.deleteBench(q.id).then(function(){q.fs=true});
+  return p1.catch(function(){}).then(function(){if(q.sheet)return;if(!url){q.sheet=true;return}
+   return FBX.idToken().then(function(tk){return fetch(url,{method:"POST",body:JSON.stringify({action:"delete",id:q.id,idToken:tk})}).then(function(r){return r.json()}).then(function(j){if(j&&j.ok)q.sheet=true})}).catch(function(){})})})},Promise.resolve())
+ .then(function(){var A=bmDelQ();Q.forEach(function(q){var k=A.findIndex(function(a){return a.id===q.id});if(k>=0)A[k]=q});A=A.filter(function(a){return!(a.fs&&a.sheet)&&Date.now()-(a.at||0)<30*864e5});bmSetDelQ(A);BMDF=false})}
 function bmSetLocal(L){try{localStorage.setItem(bmKey(),JSON.stringify(L.slice(0,500)))}catch(e){}}
 function bmFresh(){var last=(bmLocal()[0])||{};return{place:last.place||"",date:new Date().toISOString().slice(0,10),rot:"",aux:"",meas:"",reps:"",n:[0,0,0]}}
 function benchEnter(u,d){BM.u=u;BM.d=d||{};$("bench").className="";avPaint();
@@ -2096,14 +2112,14 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v33",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v34",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
 // Envío: Firestore (historial) + hoja de Google; si no hay conexión queda pendiente y se reintenta
 var BMFL=false;
 var BMAGAIN=false,BMRT=null;
-function bmFlush(){if(!window.FBX||!BM.u)return;if(BMFL){BMAGAIN=true;return}var L=bmLocal(),pend=L.filter(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet});if(!pend.length){bmPendMsg();return}BMFL=true;bmPendMsg();
+function bmFlush(){if(!window.FBX||!BM.u)return;if(BMFL){BMAGAIN=true;return}var L=bmLocal(),pend=L.filter(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet});if(!pend.length){bmPendMsg();bmDelFlush();return}BMFL=true;bmPendMsg();
  var url=null;try{url=localStorage.getItem("statsCurlingBenchUrl")}catch(e){}
  var cfgP=FBX.config().then(function(c){if(c&&c.benchUrl){url=c.benchUrl;try{localStorage.setItem("statsCurlingBenchUrl",url)}catch(e){}}}).catch(function(){});
  var newest=pend.reduce(function(m,x){return!m||(x.at||0)>(m.at||0)?x:m},null);
@@ -2117,6 +2133,7 @@ function bmFlush(){if(!window.FBX||!BM.u)return;if(BMFL){BMAGAIN=true;return}var
     return post().then(function(j){if(j&&!j.ok&&/sesion-no-valida/.test(j.error||""))return FBX.idToken(true).then(function(t2){body.idToken=t2;return post()});return j}).then(function(j){if(j&&j.ok){b.sent.sheet=true;if(j.mailed)b.mailed=true}else b.err.sheet=(j&&j.error)||"respuesta-no-valida"})}).catch(function(e){b.err.sheet=(e&&(e.message||e.code))||"sin-conexion"})})})},Promise.resolve())})
  .then(function(){var L2=bmLocal();pend.forEach(function(b){var k=L2.findIndex(function(x){return x.id===b.id});if(k>=0){L2[k].sent=b.sent;L2[k].err=b.err;if(b.mailed)L2[k].mailed=true}});bmSetLocal(L2);BMFL=false;bmPendMsg();if(BM.tab==="res"&&BM.cur)bmSentTxt(BM.cur);if(BM.tab==="hist")bmHist();
   if(BMAGAIN){BMAGAIN=false;setTimeout(bmFlush,300);return}
+  bmDelFlush();
   clearTimeout(BMRT);if(bmLocal().some(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet}))BMRT=setTimeout(function(){if(!$("bench").classList.contains("hide"))bmFlush()},30000)})}
 function bmPendMsg(){var n=bmLocal().filter(function(x){return!x.sent||!x.sent.fs||!x.sent.sheet}).length,el=$("bmpend");if(!n){el.innerHTML="";return}
  el.innerHTML="⏳ "+n+(n===1?" benchmark pendiente":" benchmarks pendientes")+" de enviar"+(BMFL?" · enviando…":" (se reintenta solo cada 30 s)")+' <button class="tbtn" id="bmretry" style="margin-left:6px">🔄 Reintentar ahora</button>';$("bmretry").onclick=function(){bmFlush();bmPendMsg()}}
@@ -2124,7 +2141,7 @@ window.BENCHREADY=function(){if(BM.u)bmFlush()};
 window.addEventListener("online",function(){bmFlush()});
 // Historial desde Firestore (por si cambia de dispositivo)
 function bmSync(){if(!window.FBX)return;FBX.listBench().then(function(R){var L=bmLocal(),ids={};L.forEach(function(x){ids[x.id]=1});
- R.forEach(function(x){if(!ids[x.id]){x.sent={fs:true,sheet:true};L.push(x)}});L.sort(function(a,b){return(b.date||"")<(a.date||"")?-1:(b.date||"")>(a.date||"")?1:(b.at||0)-(a.at||0)});bmSetLocal(L);if(BM.tab==="hist")bmHist()}).catch(function(){})}
+ var dq={};bmDelQ().forEach(function(q){dq[q.id]=1});R.forEach(function(x){if(!ids[x.id]&&!dq[x.id]){x.sent={fs:true,sheet:true};L.push(x)}});L.sort(function(a,b){return(b.date||"")<(a.date||"")?-1:(b.date||"")>(a.date||"")?1:(b.at||0)-(a.at||0)});bmSetLocal(L);if(BM.tab==="hist")bmHist()}).catch(function(){})}
 // Resultado
 function bmSentTxt(b){var L=bmLocal(),x=L.find(function(y){return y.id===b.id})||b,s=x.sent||{};
  $("bmsent").innerHTML=s.fs&&s.sheet?'✓ Enviado y guardado.'+(x.mailed?' 📧 Te hemos enviado por correo tu informe PDF acumulado.':''):(s.fs?'✓ Guardado en tu historial. '+(localStorage.getItem("statsCurlingBenchUrl")?(BMFL?'⏳ Enviando a la hoja…':'⏳ Pendiente de enviar a la hoja.'):''):(navigator.onLine?'⏳ Enviando…':'⏳ Guardado en este dispositivo; se enviará al tener conexión.'))}
@@ -2145,6 +2162,7 @@ function bmShow(b){BM.cur=b;bmTab("res");var c4=b.type==="c4";
  $("bmresb").innerHTML=h;bmSentTxt(b)}
 function fmtP(v){return String(v).replace(".",",")+" %"}
 $("bmagain").onclick=function(){bmTab("new")};
+$("bmdelr").onclick=function(){if(!BM.cur)return;var x=BM.cur;arm($("bmdelr"),function(){bmDelete(x)})};
 $("bmpdf").onclick=$("bmpdf2").onclick=function(){var L=bmLocal();if(!L.length){dialog("Informe PDF","Aún no has registrado ningún benchmark.",[{t:"Entendido",v:1,pri:true}]);return}bmPdfShare(L,bmWho())};
 $("bmshare").onclick=function(){var btn=this;btn.disabled=true;loadCap().then(function(){return html2canvas($("bmcard"),{scale:2,backgroundColor:"#ffffff",logging:false})}).then(function(cv){return new Promise(function(res){cv.toBlob(res,"image/png")})}).then(function(blob){btn.disabled=false;
   var name="Benchmark_"+(BM.cur.meas||"").replace(/[^\wÀ-ÿ]+/g,"_")+"_"+BM.cur.date+".png",file=new File([blob],name,{type:"image/png"});
@@ -2157,6 +2175,7 @@ function bmHist(){var L=bmLocal(),sel=$("bmhf"),cur=sel.value;
  b.innerHTML=F.length?"":'<div class="msg">Aún no has registrado ningún benchmark.</div>';
  F.forEach(function(x){var d=document.createElement("div");d.className="hitem bmhi";var s=x.sent||{};
   d.innerHTML='<div class="hs">'+esc(x.meas)+' <span class="ust u-approved">'+fmtP(x.mean)+'</span>'+(!(s.fs&&s.sheet)?' <span class="ust u-pending">pendiente</span>':'')+(!(s.fs&&s.sheet)&&x.err&&(x.err.fs||x.err.sheet)?'<div style="font-size:11px;color:#b3261e;margin-top:2px">Motivo: '+esc((x.err.fs?'base de datos: '+x.err.fs:'')+(x.err.fs&&x.err.sheet?' · ':'')+(x.err.sheet?'hoja: '+x.err.sheet:''))+'</div>':'')+'</div><div class="hm">'+esc((x.date||"").split("-").reverse().join("/"))+' · '+esc(x.place||"")+' · '+esc(x.rot||"")+' · '+esc(x.aux||"")+'<br>'+x.reps+' rep. · perfectas '+fmtP(x.perfectPct)+' · fallos '+fmtP(x.failPct)+'</div>';
+  var db=document.createElement("button");db.className="tbtn bmdel";db.textContent="🗑 Borrar";db.title="Borrar este benchmark";db.onclick=function(ev){ev.stopPropagation();arm(db,function(){bmDelete(x)})};d.appendChild(db);
   d.onclick=function(){bmShow(x)};b.appendChild(d)})}
 $("bmhf").onchange=bmHist;
 /* ---------- Perfil y avatar (Estadísticas y Benchmark; la pizarra es libre) ---------- */
@@ -2535,7 +2554,7 @@ loadInfo();draw();drawEnds();showStart();
 // ---------- Acceso con cuenta (Firebase): registro, aprobación por el administrador y panel de usuarios ----------
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signInWithPopup,signInWithRedirect,getRedirectResult,GoogleAuthProvider,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,getDoc,setDoc,updateDoc,collection,getDocs,serverTimestamp,increment,arrayUnion,Timestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getFirestore,doc,getDoc,setDoc,updateDoc,deleteDoc,collection,getDocs,serverTimestamp,increment,arrayUnion,Timestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 const cfg={apiKey:"AIzaSyBgCKT-l02SUBqXum4NTpPwTS7MjQNrjMY",authDomain:"stats-curling.firebaseapp.com",projectId:"stats-curling",storageBucket:"stats-curling.firebasestorage.app",messagingSenderId:"552928708878",appId:"1:552928708878:web:1b62affd94e10cb04bef5f"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);auth.languageCode="es";window.FBOK=true;
 const G=window.GATE,$=id=>document.getElementById(id);
@@ -2555,7 +2574,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v33";
+const APPV="v34";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
@@ -2589,6 +2608,8 @@ window.FBX={
  track:()=>auth.currentUser&&track(auth.currentUser).catch(()=>{}),
  idToken:(force)=>auth.currentUser?auth.currentUser.getIdToken(!!force):Promise.reject("sin-sesion"),
  saveProfile:async(v)=>{await updateDoc(doc(db,"users",auth.currentUser.uid),v)},
+ deleteBench:async(id)=>{const u=auth.currentUser,ref=doc(db,"users",u.uid,"bench",id);let ex=null;try{ex=await getDoc(ref)}catch(_){}
+  await deleteDoc(ref);if(ex&&ex.exists()){try{await updateDoc(doc(db,"users",u.uid),{benchN:increment(-1)})}catch(e){}}},
  saveBench:async(b)=>{const u=auth.currentUser,ref=doc(db,"users",u.uid,"bench",b.id);
   try{await setDoc(ref,Object.assign({},b,{createdAt:serverTimestamp()}))}catch(e){let ex=null;try{ex=await getDoc(ref)}catch(_){ }if(!(ex&&ex.exists()))throw e;return}
   try{await updateDoc(doc(db,"users",u.uid),{benchN:increment(1),lastBench:serverTimestamp()})}catch(e){}},
