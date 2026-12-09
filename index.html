@@ -161,7 +161,27 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .gpriv{margin-top:8px;font-size:13px;color:var(--mu)}.gpriv summary{cursor:pointer;color:var(--ac)}.gpriv p{margin:6px 0}
 .gbox{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;line-height:1.5;margin-top:6px}
 #g-msg.ok{color:#1e6b34}#g-msg:not(.ok){color:var(--bad)}
-#uadmv{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:10px 12px 90px}#uadmv .in{max-width:640px;margin:auto}
+#uadmv{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:10px 12px 90px}#uadmv .in{max-width:1040px;margin:auto}
+#start .sin{position:relative;z-index:1;max-width:420px;margin:auto}
+.sbg{position:fixed;left:50%;top:56%;width:min(80vw,520px);aspect-ratio:1;transform:translate(-50%,-50%);background:url(icon-v2-512.png) center/contain no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 66%);mask-image:radial-gradient(circle,#000 38%,transparent 66%);pointer-events:none;z-index:0;filter:grayscale(.2)}
+.snewt{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 12px;padding:14px 16px;border:1px solid var(--ac);border-radius:14px;background:var(--ac);color:#fff;font-size:17px;cursor:pointer;text-align:left}
+.snewt b{flex:1}.snewt i{font-style:normal;transition:transform .2s}.snewt[aria-expanded=true]{background:var(--card);color:var(--tx);border-color:var(--bd)}.snewt[aria-expanded=true] i{transform:rotate(90deg)}
+#snewf{margin-bottom:6px}.sacts .big{margin-top:8px}
+.ubar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.ubar input{flex:2 1 220px;margin:0}.ubar select{flex:1 1 150px;margin:0}
+.ucols{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}@media(min-width:760px){.ucols{grid-template-columns:1fr 1fr;align-items:start}}
+.ucol h3{font-size:15px;margin:6px 0 2px;display:flex;align-items:center;gap:8px}.ucol h3 span,.uoff summary span{background:var(--bd);border-radius:10px;padding:0 8px;font-size:12px}
+.ucol:first-child h3 span{background:#fff4d6;color:#8a5a00}
+.uempty{color:var(--mu);font-size:13.5px;padding:14px;border:1px dashed var(--bd);border-radius:12px;margin-top:8px;text-align:center}
+.hitem.uok,.hitem.uoff{padding:0;margin-top:6px}.uhead{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;color:var(--tx);padding:9px 12px;text-align:left;font-size:15px}
+.unm{font-weight:700;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.uchips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}.uchips .ust{margin-left:0}.ucar{color:var(--mu);width:14px}
+.ubody{padding:0 12px 10px;border-top:1px solid var(--bd)}.ubody .hm{margin-top:8px}
+.uz-c{font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px}.uz-c.zs{background:#e3eeff;color:#1f5fbf}.uz-c.zp{background:#e6f4ea;color:#1e6b34}.uz-c.zadm{background:#efe6ff;color:#5b2bb5}
+.uini{display:inline-flex;align-items:center;justify-content:center;background:#e3eeff;color:#1f5fbf;font-weight:700;font-size:14px}
+.hitem.upend{border-left:4px solid #e0a100}.hitem.upend .hs{display:flex;align-items:center;gap:8px}.ureq{font-size:13px;font-weight:600;color:#8a5a00;margin-top:2px}
+.uzones{margin-top:8px;padding:8px;border:1px solid var(--bd);border-radius:10px;background:#f8fafc}
+.uzones label{display:flex;align-items:center;gap:10px;padding:5px 2px;font-size:14px}.uzones label input{width:20px;height:20px;margin:0;flex:none}
+.uzones label span small{display:block;color:var(--mu);font-size:12px}.uzones .zdis{opacity:.5}.uzones .hb{margin-top:6px}
+.uoff{margin-top:12px}.uoff summary{font-weight:700;font-size:14px;cursor:pointer;padding:6px 0}
 .ust{display:inline-block;font-size:11px;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px;font-weight:600}
 .u-pending{background:#fff4d6;color:#8a5a00}.u-approved{background:#e6f4ea;color:#1e6b34}.u-rejected,.u-disabled{background:#fde8e8;color:#b42318}
 .hitem .hb .pri{background:var(--ac);color:#fff;border-color:var(--ac)}.hitem .hb .del{color:var(--bad);border-color:var(--bad)}
@@ -184,8 +204,10 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  #partido>.card,#partido>details{margin-bottom:10px}
  #partido>.big,#partido>.msg,#partido>.sess{margin-top:0}
  #partido>#notesState,#partido>.sess{grid-column:1/-1}
- #start>div{max-width:920px!important;display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
- #start>div>*{grid-column:1/-1}#start>div>:nth-child(2){grid-column:1}#start>div>:nth-child(3){grid-column:2}
+ #start .sin{max-width:920px}
+ #snewf:not(.hide){display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+ #snewf>*{grid-column:1/-1}#snewf>:nth-child(1){grid-column:1}#snewf>:nth-child(2){grid-column:2}
+ .sacts{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.sacts>#cont{grid-column:1/-1}
 }
 .udev{margin-top:6px;border:0;background:none;color:var(--ac);font-size:14px;padding:4px 0}.udl{margin-top:4px}.udl .dtab{font-size:12.5px}
 #snap{float:right;border:1px solid var(--bd);background:var(--card);border-radius:9px;font-size:17px;padding:2px 9px;margin-top:-3px;cursor:pointer}
@@ -266,8 +288,11 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 <nav><button data-t="tiros" class="on">Tiros</button><button data-t="ends">Ends</button><button data-t="partido">Partido</button><button data-t="informes">Informes</button></nav></header>
 
 <div id="start" class="hide" style="position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;padding:20px 20px 90px">
- <div style="max-width:420px;margin:auto">
-  <h1 style="font-size:22px"><button id="shome" title="Inicio" style="border:1px solid var(--bd);background:var(--card);border-radius:10px;font-size:17px;padding:4px 9px;margin-right:8px;cursor:pointer;vertical-align:2px">🏠</button>Nuevo partido</h1>
+ <div class="sbg" aria-hidden="true"></div>
+ <div class="sin">
+  <h1 style="font-size:22px"><button id="shome" title="Inicio" style="border:1px solid var(--bd);background:var(--card);border-radius:10px;font-size:17px;padding:4px 9px;margin-right:8px;cursor:pointer;vertical-align:2px">🏠</button>Stats Curling</h1>
+  <button class="snewt" id="snewt" aria-expanded="false"><span>➕</span><b>Nuevo partido</b><i>▸</i></button>
+  <div id="snewf" class="hide">
   <div class="card">
    <div class="lbl">Equipo 1</div>
    <div class="row" style="align-items:center"><select id="steam0" style="flex:3"></select><button class="tbtn" id="snew0" title="Crear un equipo nuevo">+ Nuevo</button><button class="tbtn hide" id="sedit0" title="Editar el equipo guardado">✎</button></div>
@@ -301,10 +326,14 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <select id="sham"><option value="">Aún no se sabe</option><option value="0">Equipo 1</option><option value="1">Equipo 2</option></select>
   <button class="big" id="go">Empezar</button>
   <div class="msg" id="smsg"></div>
+  </div>
+  <div class="sacts">
   <button class="big sec hide" id="cont"></button>
   <button class="big sec" id="hopen1">📂 Mis partidos</button>
+  <button class="big sec" id="srep">📑 Informes</button>
   <button class="big sec" id="simp">📥 Importar un partido recibido</button>
   <button class="big sec hide" id="uadm2">👤 Usuarios (administrador)</button>
+  </div>
  </div>
 </div>
 
@@ -424,7 +453,8 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <button class="big" id="gp-go">Enviar solicitud</button>
   <button class="big sec g-out">Salir</button>
  </div>
- <div id="g-sreq" class="gv hide"><div class="gbox">Tu cuenta está registrada para el <b>Benchmark</b>. <b>Estadísticas y competición</b> necesita su propia aprobación del administrador.</div><button class="big" id="gs-go">Solicitar acceso a Estadísticas</button><button class="big sec g-out">Salir</button></div>
+ <div id="g-sreq" class="gv hide"><div class="gbox">Tu cuenta tiene acceso al <b>Plan Nacional de Curling</b>. <b>Stats Curling</b> (estadísticas y competición) necesita su propia aprobación del administrador.</div><button class="big" id="gs-go">Solicitar acceso a Stats Curling</button><button class="big sec g-out">Salir</button></div>
+ <div id="g-preq" class="gv hide"><div class="gbox">Tu cuenta tiene acceso a <b>Stats Curling</b>. El <b>Plan Nacional de Curling</b> (Benchmark y formación) necesita su propia aprobación del administrador.</div><button class="big" id="gq-go">Solicitar acceso al Plan Nacional</button><button class="big sec g-out">Salir</button></div>
  <div id="g-wait" class="gv hide">
   <div class="gbox">⏳ <b>Solicitud pendiente de aprobación</b><br>Cuenta: <span id="gw-mail"></span><br>Cuando el administrador la apruebe, podrás entrar. Vuelve a abrir la app o pulsa «Comprobar de nuevo».</div>
   <button class="big" id="gw-again">Comprobar de nuevo</button><button class="big sec g-out">Salir</button>
@@ -439,6 +469,8 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  <details class="card" style="margin-top:10px"><summary><b>🎯 Hoja de Benchmark (Google Sheets)</b></summary>
   <div class="xt">Dirección del script publicado en la hoja <i>CURLING › Benchmark › Benchmark · Stats Curling</i>. Cada benchmark enviado se añade allí como una fila.</div>
   <input id="uaurl" placeholder="https://script.google.com/macros/s/…/exec"><button class="big" id="uaurlok">Guardar dirección</button><div class="xt" id="uaurlm"></div></details>
+ <div class="ubar"><input id="uaq" type="search" placeholder="🔍 Buscar por nombre, correo o club"><select id="uaz"><option value="all">Todas las zonas</option><option value="s">Con Stats Curling</option><option value="p">Con Plan Nacional</option><option value="sp">Stats + Plan Nacional</option><option value="so">Solo Stats Curling</option><option value="po">Solo Plan Nacional</option><option value="exp">Acceso caducado</option></select><select id="uao"><option value="rec">Más recientes</option><option value="name">Nombre (A-Z)</option><option value="last">Último acceso</option></select></div>
+ <div class="msg" id="uacnt"></div>
  <div id="uab"></div>
 </div></div>
 <div id="hub" class="hide"><div class="hin">
@@ -712,7 +744,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 </section>
 <section id="informes" class="hide">
  <div class="card">
-  <div class="lbl" style="font-size:16px;font-weight:700;color:var(--tx)">📑 Informes</div>
+  <div class="lbl" style="font-size:16px;font-weight:700;color:var(--tx)"><button id="rphome" class="tbtn" style="float:right;margin-top:-4px" title="Volver al inicio de Stats Curling">🏁 Inicio</button>📑 Informes</div>
   <div class="xt">Elige qué partidos entran en el informe y descárgalo en PDF, Excel o HTML. Todos los filtros son opcionales.</div>
   <div class="lbl">1 · Equipo</div><select id="rpteam"></select>
   <div class="row"><div style="flex:1"><div class="lbl">2 · Modalidad</div><select id="rpmode"><option value="">Todas</option><option value="4">4 jugadores</option><option value="2">2 jugadores (dobles mixto)</option></select></div>
@@ -1012,6 +1044,7 @@ function showStart(){
  $("s0").value="";$("s1").value="";$("smode").value=S.mode;$("sp0").innerHTML="";$("sp1").innerHTML="";startPlayers();$("sfecha").value=todayISO();$("slugar").value="";$("scalle").value="";$("sham").value="";ST={dscMode:"2",dsc:[{cw:"",ccw:""},{cw:"",ccw:""}],ice:{surf:"",air:"",dew:"",hum:""}};extras("sdsc","sice",ST,true);$("sest").value="";$("scomp").innerHTML="";compSelects();$("scomp").value=(S.compId&&compById(S.compId)&&compById(S.compId).mode===$("smode").value)?S.compId:"";$("sphw").className=$("scomp").value?"":"hide";$("sphase").value="RR";[0,1].forEach(function(t){$("scoach"+t).value="";ctyOptions($("scty"+t),"");$("steam"+t).dataset.id=""});teamSelects();$("smsg").textContent="";SC=["rojo","amarillo"];startColors();
  var has=S.shots.length>0||Object.keys(S.ends).length>0;
  var c=$("cont");c.className=has?"big sec":"big sec hide";c.textContent="Continuar el partido anterior ("+tn(0)+" - "+tn(1)+")";
+ var hn=0;try{hn=JSON.parse(localStorage.getItem("statsCurlingHist")||"[]").length}catch(e){}snewSet(!has&&!hn);
  $("start").className=""
 }
 $("go").onclick=function(){
@@ -1024,6 +1057,10 @@ $("go").onclick=function(){
  autoTitle();setSel("1",firstTeam("1"),1);save();loadInfo();draw();drawEnds();$("start").className="hide";showTab("tiros")
 };
 $("cont").onclick=function(){$("start").className="hide"};
+function snewSet(o){$("snewf").className=o?"":"hide";$("snewt").setAttribute("aria-expanded",o?"true":"false");if(o)setTimeout(function(){$("snewt").scrollIntoView({block:"start",behavior:"smooth"})},30)}
+$("snewt").onclick=function(){snewSet($("snewf").className==="hide")};
+$("srep").onclick=function(){$("start").className="hide";showTab("informes")};
+$("rphome").onclick=function(){showStart()};
 function showTab(t){
  document.querySelectorAll("nav button").forEach(function(x){x.className=x.dataset.t===t?"on":""});
  ["tiros","ends","partido","informes"].forEach(function(k){$(k).className=k===t?"":"hide"});
@@ -1882,6 +1919,7 @@ function privCheck(u,d){if(!u||!d||d.privacyV===PRIVV)return;var k="statsCurling
   if(v==="a"){try{localStorage.setItem(k,PRIVV)}catch(e){}d.privacyV=PRIVV;if(window.FBX&&FBX.acceptPrivacy)FBX.acceptPrivacy().catch(function(){})}
   else{avOpen();var p=document.querySelector("#avm .gpriv");if(p)p.open=true;var iv=setInterval(function(){if($("avm").className.indexOf("hide")>=0){clearInterval(iv);privCheck(u,d)}},500)}})},400)}
 function benchOk(s){return s==="approved"||s==="bench"||s==="benchpend"}
+function statsOk(s){return s==="approved"||s==="stats"||s==="statspend"}
 var GATE={ADMIN:"mikel.unanue.zabala@gmail.com",KEY:"statsCurlingAuth",esc:esc,
  cache:function(){try{return JSON.parse(localStorage.getItem(this.KEY)||"null")}catch(e){return null}},
  clear:function(){try{localStorage.removeItem(this.KEY)}catch(e){}$("hav").className="hide";$("uadm").className=$("uadm2").className="big sec hide";$("sess").innerHTML=""},
@@ -1894,25 +1932,25 @@ var GATE={ADMIN:"mikel.unanue.zabala@gmail.com",KEY:"statsCurlingAuth",esc:esc,
  route:function(u,d,err,adm){this.U=u;this.D=d;this.ERR=err;this.ADM=!!adm;this.ok=true;var md=this.mode;
   if(!u){this.clear();if(md==="bench")benchClose(true);if(md==="form")formClose();this.view("login");return}
   if(err){var c=this.cache();
-   if(md==="stats"){if(c&&c.uid===u.uid&&c.status==="approved")this.enter(u,c,adm);else this.view("login","No se ha podido comprobar tu acceso. Revisa la conexión a internet.")}
+   if(md==="stats"){if(c&&c.uid===u.uid&&statsOk(c.status))this.enter(u,c,adm);else this.view("login","No se ha podido comprobar tu acceso. Revisa la conexión a internet.")}
    else if(md==="bench"||md==="form"){if(c&&c.uid===u.uid&&benchOk(c.status)){$("gate").className="hide";(md==="form"?formEnter:benchEnter)(u,c)}else this.view("login","No se ha podido comprobar tu acceso. Revisa la conexión a internet.")}
    else this.view("load");return}
   if(!d){this.view("prof");$("gp-name").value=u.displayName||"";$("gp-mail").textContent=u.email;return}
-  if(d.status!=="approved"){try{var cc=this.cache()||{};if(cc.uid!==u.uid||cc.status!=="approved")localStorage.setItem(this.KEY,JSON.stringify({uid:u.uid,email:u.email,name:d.name||"",club:d.club||"",status:d.status,ts:Date.now()}))}catch(e){}}
+  if(!statsOk(d.status)){try{var cc=this.cache()||{};if(cc.uid!==u.uid||!statsOk(cc.status))localStorage.setItem(this.KEY,JSON.stringify({uid:u.uid,email:u.email,name:d.name||"",club:d.club||"",status:d.status,ts:Date.now()}))}catch(e){}}
   if(d.status==="disabled"){this.view("no","Tu acceso está desactivado.");return}
-  if(md==="bench"||md==="form"){if(benchOk(d.status)){if(d.status==="approved")this.enter(u,d,adm);$("gate").className="hide";(md==="form"?formEnter:benchEnter)(u,d);if(window.FBX)FBX.track();privCheck(u,d);return}
-   if(d.status==="pending"||d.status==="pendbench"){this.view("wait");$("gw-mail").textContent=u.email}else this.view("no",md==="form"?"Tu solicitud de acceso no ha sido aprobada.":"Tu solicitud de acceso al Benchmark no ha sido aprobada.");return}
-  if(d.status==="approved"){this.enter(u,d,adm);if(md==="stats"&&window.FBX)FBX.track();if(md==="stats")privCheck(u,d);return}
+  if(md==="bench"||md==="form"){if(benchOk(d.status)){if(statsOk(d.status))this.enter(u,d,adm);$("gate").className="hide";(md==="form"?formEnter:benchEnter)(u,d);if(window.FBX)FBX.track();privCheck(u,d);return}
+   if(d.status==="pending"||d.status==="pendbench"||d.status==="statspend"){this.view("wait");$("gw-mail").textContent=u.email}else if(d.status==="stats")this.view("preq");else this.view("no",md==="form"?"Tu solicitud de acceso no ha sido aprobada.":"Tu solicitud de acceso al Benchmark no ha sido aprobada.");return}
+  if(statsOk(d.status)){this.enter(u,d,adm);if(md==="stats"&&window.FBX)FBX.track();if(md==="stats")privCheck(u,d);return}
   if(!md){this.view("load");return}
   if(d.status==="pending"||d.status==="benchpend"){this.view("wait");$("gw-mail").textContent=u.email}
   else if(d.status==="bench"||d.status==="pendbench")this.view("sreq");
   else this.view("no","Tu solicitud de acceso a Estadísticas no ha sido aprobada.")},
  go:function(m){this.mode=m;if(this.ok)this.route(this.U,this.D,this.ERR,this.ADM);
-  else{var c=this.cache();if(m==="stats"&&c&&c.status==="approved")$("gate").className="hide";else if((m==="bench"||m==="form")&&c&&benchOk(c.status)){$("gate").className="hide";(m==="form"?formEnter:benchEnter)({uid:c.uid,email:c.email},c)}else this.view(this.cur.v,this.cur.msg)}},
+  else{var c=this.cache();if(m==="stats"&&c&&statsOk(c.status))$("gate").className="hide";else if((m==="bench"||m==="form")&&c&&benchOk(c.status)){$("gate").className="hide";(m==="form"?formEnter:benchEnter)({uid:c.uid,email:c.email},c)}else this.view(this.cur.v,this.cur.msg)}},
  home:function(){this.mode=null;$("gate").className="hide";benchClose(true);if(window.formClose)formClose();hubShow()},
  msg:function(t,ok){var e=$("g-msg");e.textContent=t||"";e.className="msg"+(ok?" ok":"")},
  enter:function(u,d,adm){var un=d.until&&d.until.toDate?d.until.toDate().getTime():(typeof d.until==="number"?d.until:(d.until&&d.until.seconds?d.until.seconds*1000:null));
-  try{localStorage.setItem(this.KEY,JSON.stringify({uid:u.uid,email:u.email,name:d.name||"",status:"approved",ts:Date.now(),plan:d.plan||"",until:un}))}catch(e){}
+  try{localStorage.setItem(this.KEY,JSON.stringify({uid:u.uid,email:u.email,name:d.name||"",status:statsOk(d.status)?d.status:"approved",ts:Date.now(),plan:d.plan||"",until:un}))}catch(e){}
   accSet(adm?"":(d.plan||""),adm?null:un);
   if(this.mode!=="bench"&&this.mode!=="form")$("gate").className="hide";$("uadm").className=$("uadm2").className=adm?"big sec":"big sec hide";$("hav").className="";if(window.avPaint)avPaint();
   $("sess").innerHTML="Sesión: "+esc(u.email)+' · <a href="#" id="sout">Cerrar sesión</a>';$("sout").onclick=function(e){e.preventDefault();var b=document.querySelector(".g-out");if(b)b.click()};accSet(ACC.plan,ACC.until)},
@@ -1922,7 +1960,7 @@ var GATE={ADMIN:"mikel.unanue.zabala@gmail.com",KEY:"statsCurlingAuth",esc:esc,
 $("gl-reg").onclick=function(e){e.preventDefault();GATE.view("reg")};
 $("gr-back").onclick=function(e){e.preventDefault();GATE.view("login")};
 $("ghome").onclick=function(){GATE.home()};
-(function(){var c=GATE.cache();if(c&&c.status==="approved"){$("gate").className="hide";$("sess").textContent="Sesión: "+c.email;$("hav").className="";setTimeout(function(){if(window.avPaint)avPaint()},0)}else GATE.view("load");
+(function(){var c=GATE.cache();if(c&&statsOk(c.status)){$("gate").className="hide";$("sess").textContent="Sesión: "+c.email;$("hav").className="";setTimeout(function(){if(window.avPaint)avPaint()},0)}else GATE.view("load");
  setTimeout(function(){if(!window.FBOK&&$("gate").className!=="hide")GATE.view("load","Para entrar la primera vez necesitas conexión a internet. Conéctate y vuelve a abrir la app.")},12000)})();
 
 /* ---------- Pantalla ancha (ordenador o tableta en horizontal) y atajos de teclado ---------- */
@@ -1956,7 +1994,7 @@ function accSet(plan,until){var now=Date.now(),exp=!!(until&&now>until),days=unt
  var ss=$("sess");if(ss&&ss.innerHTML&&plan!==undefined){var t=ss.querySelector(".splan");if(!t){t=document.createElement("div");t.className="splan";ss.appendChild(t)}
   t.textContent=plan||until?"Plan: "+(PLANS[plan]||"—")+(until?" · acceso hasta "+fdate(until):" · sin caducidad"):""}}
 function accBlocked(){if(!ACC.expired)return false;dialog("Acceso caducado","Tu acceso caducó el "+fdate(ACC.until)+". Puedes ver y descargar tus partidos guardados, pero no crear partidos ni registrar tiros nuevos. Para renovarlo escribe a "+GATE.ADMIN+".",[{t:"Entendido",v:1,pri:true}]);return true}
-(function(){var c=GATE.cache();if(c&&c.status==="approved"&&c.email!==GATE.ADMIN)accSet(c.plan||"",c.until||null)})();
+(function(){var c=GATE.cache();if(c&&statsOk(c.status)&&c.email!==GATE.ADMIN)accSet(c.plan||"",c.until||null)})();
 // Bloqueo de crear partido y añadir tiro cuando el acceso ha caducado (se intercepta antes que el botón)
 ["go","add"].forEach(function(id){$(id).addEventListener("click",function(e){if(accBlocked()){e.stopImmediatePropagation();e.preventDefault()}},true)});
 /* ---------- 📸 Captura de pantalla para descargar o compartir ---------- */
@@ -2203,7 +2241,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v40",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v41",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2917,7 +2955,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v40";
+const APPV="v41";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
@@ -2945,6 +2983,7 @@ $("gr-go").onclick=async function(){G.msg("");const d=G.form("gr");if(!d)return;
  busy(this,true);REG=d;try{await createUserWithEmailAndPassword(auth,m,pw)}catch(e){REG=null;G.msg(errTxt(e))}busy(this,false)};
 $("gp-go").onclick=async function(){G.msg("");const d=G.form("gp");if(!d)return;busy(this,true);try{await profile(auth.currentUser,d);await check(auth.currentUser)}catch(e){G.msg(errTxt(e))}busy(this,false)};
 $("gw-again").onclick=()=>check(auth.currentUser);
+$("gq-go").onclick=async function(){this.disabled=true;try{await updateDoc(doc(db,"users",auth.currentUser.uid),{status:"statspend"});await check(auth.currentUser)}catch(e){G.msg(errTxt(e))}this.disabled=false};
 $("gs-go").onclick=async function(){this.disabled=true;try{await updateDoc(doc(db,"users",auth.currentUser.uid),{status:G.D&&G.D.status==="pendbench"?"pending":"benchpend"});await check(auth.currentUser)}catch(e){G.msg(errTxt(e))}this.disabled=false};
 // Funciones para el Benchmark (las usa la parte normal de la app)
 window.FBX={
@@ -2970,52 +3009,93 @@ if(window.BENCHREADY)window.BENCHREADY();
 document.querySelectorAll(".g-out").forEach(b=>b.onclick=()=>{G.clear();signOut(auth)});
 // Panel de usuarios (solo administrador)
 const BO=x=>["bench","pendbench","benchpend"].includes(x.status);
-const ST={pending:"Pendiente",approved:"Aprobado",rejected:"Rechazado",disabled:"Desactivado",bench:"Solo Benchmark",pendbench:"Pendiente (Benchmark)",benchpend:"Benchmark · pide Estadísticas"},PLANS=window.PLANS;
+const ST={pending:"Pendiente",approved:"Aprobado",rejected:"Rechazado",disabled:"Desactivado",bench:"Solo Plan Nacional",pendbench:"Pendiente (Plan Nacional)",benchpend:"Plan Nacional · pide Stats",stats:"Solo Stats Curling",statspend:"Stats · pide Plan Nacional"},PLANS=window.PLANS;
 const tsd=t=>t&&t.toDate?t.toDate():(t&&t.seconds?new Date(t.seconds*1000):null);
 const fd=t=>{const d=tsd(t);return d?d.toLocaleDateString("es-ES"):""};
 const fdt=t=>!tsd(t)?"":tsd(t).toLocaleString("es-ES",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"});
 const devTxt=v=>v?(v.platform||"")+(v.browser?" · "+v.browser:"")+(v.installed?" · app instalada":" · navegador"):"";
 async function devList(uid){const qs=await getDocs(collection(db,"users",uid,"devices"));const L=[];qs.forEach(s=>L.push(Object.assign({id:s.id},s.data())));L.sort((a,c)=>((c.lastSeen&&c.lastSeen.seconds)||0)-((a.lastSeen&&a.lastSeen.seconds)||0));return L}
 async function dayList(uid){const qs=await getDocs(collection(db,"users",uid,"days"));const L=[];qs.forEach(s=>L.push(Object.assign({day:s.id},s.data())));L.sort((a,c)=>a.day<c.day?1:-1);return L}
-async function users(){const b=$("uab");b.innerHTML='<div class="msg">Cargando…</div>';
- try{const qs=await getDocs(collection(db,"users"));const L=[];qs.forEach(s=>L.push(Object.assign({id:s.id},s.data())));
-  const ord={pending:0,pendbench:0,benchpend:0,approved:1,bench:2,disabled:3,rejected:4};L.sort((a,c)=>(ord[a.status]-ord[c.status])||((c.createdAt&&c.createdAt.seconds||0)-(a.createdAt&&a.createdAt.seconds||0)));
-  const np=L.filter(x=>x.status==="pending"||x.status==="pendbench"||x.status==="benchpend").length;
-  b.innerHTML='<div class="msg">'+L.length+' usuarios · <b>'+np+' pendientes</b> · '+L.filter(x=>x.status==="approved").length+' aprobados · '+L.filter(x=>x.status==="bench"||x.status==="benchpend").length+' solo Benchmark</div>';
-  L.forEach(x=>{const d=document.createElement("div");d.className="hitem";const e=G.esc;
-   const nd=(x.devs||[]).length;
-   const ut=x.until&&x.until.toDate?x.until.toDate():(x.until&&x.until.seconds?new Date(x.until.seconds*1000):null),ud=ut?Math.ceil((ut-Date.now())/86400000):null,
-    accTx=x.email===G.ADMIN?"":(x.plan||ut?'<br>🔑 Plan: <b>'+e(PLANS[x.plan]||"—")+'</b> · '+(ut?(ud<0?'<span class="acc-bad">caducado el '+fd(x.until)+'</span>':ud<=15?'<span class="acc-warn">hasta '+fd(x.until)+' (quedan '+ud+' días)</span>':'<span class="acc-ok">hasta '+fd(x.until)+'</span>'):'sin caducidad'):'<br>🔑 Sin plan asignado (acceso sin caducidad)');
-   d.innerHTML='<div class="hs">'+(x.avatar?'<img class="uav" src="'+e(x.avatar)+'">':'')+e(x.name||"(sin nombre)")+' <span class="ust u-'+x.status+'">'+(ST[x.status]||x.status)+'</span>'+(ut&&ud<0&&x.email!==G.ADMIN?' <span class="ust u-rejected">Caducado</span>':'')+'</div><div class="hm">'+[x.email,x.club,x.role].filter(Boolean).map(e).join(" · ")+'<br>Alta: '+fd(x.createdAt)+(x.lastSeen?' · Último acceso: '+fdt(x.lastSeen):'')+
-    '<br>📱 '+nd+(nd===1?' dispositivo':' dispositivos')+' · '+(x.opens||0)+((x.opens||0)===1?' acceso':' accesos')+(x.lastDev?' · último desde '+e(devTxt(x.lastDev)):'')+'<br>🎯 '+(x.benchN||0)+((x.benchN||0)===1?' benchmark':' benchmarks')+(x.lastBench?' · último: '+fdt(x.lastBench):'')+(BO(x)?'':accTx)+'</div>'+(nd?'<button class="udev">Ver dispositivos y días ▾</button><div class="udl hide"></div>':'')+((x.benchN||0)?'<button class="udev ubpdf">📄 Informe de Benchmark (PDF)</button>':'')+'<div class="hb"></div>';
-   const ub=d.querySelector(".udev:not(.ubpdf)");if(ub)ub.onclick=async()=>{const box=d.querySelector(".udl");if(!box.classList.contains("hide")){box.classList.add("hide");ub.textContent="Ver dispositivos y días ▾";return}
-    box.classList.remove("hide");ub.textContent="Ocultar ▴";box.innerHTML='<div class="xt">Cargando…</div>';
-    try{const [dl,dy]=await Promise.all([devList(x.id),dayList(x.id)]);
-     box.innerHTML='<table class="dtab"><tr><th>Dispositivo</th><th>Accesos</th><th>Primer uso</th><th>Último</th></tr>'+dl.map(v=>'<tr><td>'+e(devTxt(v))+(v.appVersion?' <small>('+e(v.appVersion)+')</small>':'')+'</td><td>'+(v.opens||0)+'</td><td>'+fd(v.firstSeen)+'</td><td>'+fdt(v.lastSeen)+'</td></tr>').join("")+'</table>'+
-      '<div class="xt" style="margin-top:6px">Días con actividad ('+dy.length+'): '+dy.slice(0,30).map(z=>z.day.split("-").reverse().join("/")+' ('+(z.n||0)+')').join(" · ")+(dy.length>30?" …":"")+'</div>'}
-    catch(err){box.innerHTML='<div class="xt">No se ha podido cargar: '+e(err.code||String(err))+'</div>'}};
-   const hb=d.querySelector(".hb"),add=(t,st,cls)=>{const k=document.createElement("button");k.textContent=t;if(cls)k.className=cls;k.onclick=async()=>{k.disabled=true;try{await updateDoc(doc(db,"users",x.id),{status:st,updatedAt:serverTimestamp()});users()}catch(err){alertMsg(err)}};hb.appendChild(k)};
-   if(x.email!==G.ADMIN&&x.status!=="rejected"&&!BO(x)){const ac=document.createElement("div");ac.className="uacc";
-    const iso=t=>t?t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"):"";
-    ac.innerHTML='<div class="lbl" style="margin-top:0">Acceso</div><div class="row"><div><select class="ap">'+Object.keys(PLANS).map(k=>'<option value="'+k+'"'+((x.plan||"")===k?" selected":"")+'>'+PLANS[k]+'</option>').join("")+'</select></div><div><input type="date" class="au" value="'+iso(ut)+'"></div></div>'+
-     '<div class="qb"><button data-q="14">Prueba 14 días</button><button data-q="m1">+1 mes</button><button data-q="y1">+1 año</button><button data-q="0">Sin caducidad</button><button class="pri" data-q="save">Guardar</button></div><div class="xt am"></div>';
-    const ap=ac.querySelector(".ap"),au=ac.querySelector(".au"),am=ac.querySelector(".am");
-    ac.querySelectorAll("button").forEach(k=>k.onclick=async()=>{const q=k.dataset.q;
-     if(q==="14"){const t=new Date();t.setDate(t.getDate()+14);au.value=iso(t);ap.value="prueba";am.textContent="Pulsa Guardar para aplicar.";return}
-     if(q==="m1"||q==="y1"){const base=au.value?new Date(au.value+"T23:59:59"):new Date(),t=base<new Date()?new Date():base;if(q==="m1")t.setMonth(t.getMonth()+1);else t.setFullYear(t.getFullYear()+1);au.value=iso(t);am.textContent="Pulsa Guardar para aplicar.";return}
-     if(q==="0"){au.value="";am.textContent="Pulsa Guardar para aplicar.";return}
-     k.disabled=true;try{await updateDoc(doc(db,"users",x.id),{plan:ap.value,until:au.value?Timestamp.fromDate(new Date(au.value+"T23:59:59")):null,updatedAt:serverTimestamp()});users()}catch(err){alertMsg(err);k.disabled=false}});
-    d.insertBefore(ac,hb)}
-   const bp=d.querySelector(".ubpdf");if(bp)bp.onclick=async()=>{bp.disabled=true;try{const L=await window.FBX.benchOf(x.id);window.bmPdfShare(L,{name:x.name||x.email,club:x.club||""})}catch(err){alertMsg(err)}bp.disabled=false};
-   if(x.email===G.ADMIN)hb.innerHTML='<div class="xt">Administrador</div>';
-   else if(x.status==="pending"){add("✓ Aprobar (Estadísticas + Benchmark)","approved","pri");add("Solo Benchmark","bench");add("Rechazar","rejected","del")}
-   else if(x.status==="pendbench"){add("✓ Aprobar Benchmark","bench","pri");add("Aprobar también Estadísticas","approved");add("Rechazar","rejected","del")}
-   else if(x.status==="benchpend"){add("✓ Dar acceso a Estadísticas","approved","pri");add("Rechazar Estadísticas","bench");add("Desactivar","disabled","del")}
-   else if(x.status==="approved")add("Desactivar","disabled","del");
-   else if(x.status==="bench"){add("Dar acceso a Estadísticas","approved","pri");add("Desactivar","disabled","del")}
-   else add("Reactivar","approved","pri");
-   b.appendChild(d)})}
+const HS=s=>["approved","stats","statspend"].includes(s),HP=s=>["approved","bench","benchpend"].includes(s);
+const PEND=["pending","pendbench","benchpend","statspend"],OFF=["disabled","rejected"];
+const stOf=(s,p)=>s&&p?"approved":s?"stats":p?"bench":"";
+const REQ={pending:"Pide acceso a Stats Curling",pendbench:"Pide acceso al Plan Nacional",benchpend:"Ya tiene Plan Nacional · pide Stats Curling",statspend:"Ya tiene Stats Curling · pide Plan Nacional"};
+let UL=[];const UOPEN=new Set();
+async function users(){const b=$("uab");if(!UL.length)b.innerHTML='<div class="msg">Cargando…</div>';
+ try{const qs=await getDocs(collection(db,"users"));const L=[];qs.forEach(s=>L.push(Object.assign({id:s.id},s.data())));UL=L;uaDraw()}
  catch(err){b.innerHTML='<div class="msg">No se ha podido cargar la lista: '+G.esc(err.code||String(err))+'. Comprueba la conexión y que las reglas de Firestore están publicadas.</div>'}}
+const utOf=x=>x.until&&x.until.toDate?x.until.toDate():(x.until&&x.until.seconds?new Date(x.until.seconds*1000):null);
+function uaDraw(){const b=$("uab"),e=G.esc,L=UL;
+ const q=($("uaq").value||"").trim().toLowerCase(),z=$("uaz").value,o=$("uao").value;
+ const nrm=t=>(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+ const mq=x=>!q||nrm([x.name,x.email,x.club,x.role].join(" ")).indexOf(nrm(q))>=0;
+ const mz=x=>z==="all"||(z==="s"&&HS(x.status))||(z==="p"&&HP(x.status))||(z==="sp"&&x.status==="approved")||(z==="so"&&(x.status==="stats"||x.status==="statspend"))||(z==="po"&&(x.status==="bench"||x.status==="benchpend"))||(z==="exp"&&utOf(x)&&utOf(x)<new Date());
+ const sec=t=>t&&t.seconds||0,srt=(a,c)=>o==="name"?(a.name||"").localeCompare(c.name||"","es"):o==="last"?sec(c.lastSeen)-sec(a.lastSeen):sec(c.createdAt)-sec(a.createdAt);
+ const P=L.filter(x=>PEND.includes(x.status)&&x.email!==G.ADMIN&&mq(x)).sort((a,c)=>sec(c.createdAt)-sec(a.createdAt));
+ const A=L.filter(x=>(x.email===G.ADMIN||!PEND.includes(x.status)&&!OFF.includes(x.status))&&mq(x)&&(x.email===G.ADMIN?z==="all":mz(x))).sort(srt);
+ const F=L.filter(x=>OFF.includes(x.status)&&x.email!==G.ADMIN&&mq(x)).sort(srt);
+ const nS=L.filter(x=>HS(x.status)).length,nP=L.filter(x=>HP(x.status)).length,nPe=L.filter(x=>PEND.includes(x.status)).length;
+ $("uacnt").innerHTML=L.length+' usuarios · <b>'+nPe+' pendientes</b> · 📊 Stats: '+nS+' · 🏅 Plan Nacional: '+nP;
+ b.innerHTML='<div class="ucols"><div class="ucol"><h3>⏳ Pendientes <span>'+P.length+'</span></h3><div class="ulist" id="uap"></div></div><div class="ucol"><h3>✅ Aprobados <span>'+A.length+'</span></h3><div class="ulist" id="uaa"></div>'+
+  (F.length?'<details class="uoff"'+(UOPEN.has("__off")?" open":"")+'><summary>🚫 Desactivados y rechazados <span>'+F.length+'</span></summary><div class="ulist" id="uaf"></div></details>':'')+'</div></div>';
+ const off=b.querySelector(".uoff");if(off)off.ontoggle=()=>{off.open?UOPEN.add("__off"):UOPEN.delete("__off")};
+ if(!P.length)$("uap").innerHTML='<div class="uempty">'+(q?'Ninguna solicitud coincide con la búsqueda.':'No hay solicitudes pendientes ✓')+'</div>';
+ if(!A.length)$("uaa").innerHTML='<div class="uempty">Ningún usuario coincide con el filtro.</div>';
+ P.forEach(x=>$("uap").appendChild(uCard(x,"pend")));A.forEach(x=>$("uaa").appendChild(uCard(x,"ok")));F.forEach(x=>$("uaf").appendChild(uCard(x,"off")))}
+function uChips(x){const ut=utOf(x),ud=ut?Math.ceil((ut-Date.now())/86400000):null;
+ return (x.email===G.ADMIN?'<span class="uz-c zadm">Admin</span>':(HS(x.status)?'<span class="uz-c zs">Stats</span>':'')+(HP(x.status)?'<span class="uz-c zp">Plan</span>':'')+(OFF.includes(x.status)?'<span class="ust u-'+x.status+'">'+ST[x.status]+'</span>':'')+
+  (HS(x.status)&&ut&&ud<0?'<span class="ust u-rejected">Caducado</span>':HS(x.status)&&ut&&ud<=15?'<span class="ust u-pending">'+ud+' d</span>':''))}
+function uCard(x,mode){const e=G.esc,d=document.createElement("div");d.className="hitem u"+mode;
+ const head=(x.avatar?'<img class="uav" src="'+e(x.avatar)+'">':'<span class="uav uini">'+e((x.name||"?").trim().charAt(0).toUpperCase())+'</span>')+'<span class="unm">'+e(x.name||"(sin nombre)")+'</span>';
+ if(mode==="pend"){d.innerHTML='<div class="hs">'+head+'</div><div class="ureq">'+e(REQ[x.status]||"")+'</div>';uDetail(x,d,mode);return d}
+ d.innerHTML='<button class="uhead">'+head+'<span class="uchips">'+uChips(x)+'</span><span class="ucar">▸</span></button><div class="ubody hide"></div>';
+ const hb=d.querySelector(".uhead"),bd=d.querySelector(".ubody");
+ const tg=open=>{bd.classList.toggle("hide",!open);d.classList.toggle("uopen",open);hb.querySelector(".ucar").textContent=open?"▾":"▸";if(open&&!bd.dataset.ok){bd.dataset.ok="1";uDetail(x,bd,mode)}open?UOPEN.add(x.id):UOPEN.delete(x.id)};
+ hb.onclick=()=>tg(bd.classList.contains("hide"));if(UOPEN.has(x.id))tg(true);return d}
+function uDetail(x,d,mode){const e=G.esc,nd=(x.devs||[]).length,ut=utOf(x),ud=ut?Math.ceil((ut-Date.now())/86400000):null,adm=x.email===G.ADMIN;
+ const accTx=adm||!HS(x.status)?"":(x.plan||ut?'<br>🔑 Plan de Stats: <b>'+e(PLANS[x.plan]||"—")+'</b> · '+(ut?(ud<0?'<span class="acc-bad">caducado el '+fd(x.until)+'</span>':ud<=15?'<span class="acc-warn">hasta '+fd(x.until)+' (quedan '+ud+' días)</span>':'<span class="acc-ok">hasta '+fd(x.until)+'</span>'):'sin caducidad'):'<br>🔑 Sin plan asignado (acceso sin caducidad)');
+ const w=document.createElement("div");w.innerHTML='<div class="hm">'+[x.email,x.club,x.role].filter(Boolean).map(e).join(" · ")+'<br>Alta: '+fd(x.createdAt)+(x.lastSeen?' · Último acceso: '+fdt(x.lastSeen):'')+
+  (mode==="pend"?'':'<br>📱 '+nd+(nd===1?' dispositivo':' dispositivos')+' · '+(x.opens||0)+((x.opens||0)===1?' acceso':' accesos')+(x.lastDev?' · último desde '+e(devTxt(x.lastDev)):'')+'<br>🎯 '+(x.benchN||0)+((x.benchN||0)===1?' benchmark':' benchmarks')+(x.lastBench?' · último: '+fdt(x.lastBench):'')+accTx)+'</div>'+
+  (mode!=="pend"&&nd?'<button class="udev">Ver dispositivos y días ▾</button><div class="udl hide"></div>':'')+((x.benchN||0)?'<button class="udev ubpdf">📄 Informe de Benchmark (PDF)</button>':'');
+ while(w.firstChild)d.appendChild(w.firstChild);
+ const ub=d.querySelector(".udev:not(.ubpdf)");if(ub)ub.onclick=async()=>{const box=d.querySelector(".udl");if(!box.classList.contains("hide")){box.classList.add("hide");ub.textContent="Ver dispositivos y días ▾";return}
+  box.classList.remove("hide");ub.textContent="Ocultar ▴";box.innerHTML='<div class="xt">Cargando…</div>';
+  try{const [dl,dy]=await Promise.all([devList(x.id),dayList(x.id)]);
+   box.innerHTML='<table class="dtab"><tr><th>Dispositivo</th><th>Accesos</th><th>Primer uso</th><th>Último</th></tr>'+dl.map(v=>'<tr><td>'+e(devTxt(v))+(v.appVersion?' <small>('+e(v.appVersion)+')</small>':'')+'</td><td>'+(v.opens||0)+'</td><td>'+fd(v.firstSeen)+'</td><td>'+fdt(v.lastSeen)+'</td></tr>').join("")+'</table>'+
+    '<div class="xt" style="margin-top:6px">Días con actividad ('+dy.length+'): '+dy.slice(0,30).map(z=>z.day.split("-").reverse().join("/")+' ('+(z.n||0)+')').join(" · ")+(dy.length>30?" …":"")+'</div>'}
+  catch(err){box.innerHTML='<div class="xt">No se ha podido cargar: '+e(err.code||String(err))+'</div>'}};
+ const bp=d.querySelector(".ubpdf");if(bp)bp.onclick=async()=>{bp.disabled=true;try{const L=await window.FBX.benchOf(x.id);window.bmPdfShare(L,{name:x.name||x.email,club:x.club||""})}catch(err){alertMsg(err)}bp.disabled=false};
+ if(adm){d.insertAdjacentHTML("beforeend",'<div class="xt">Administrador · acceso completo</div>');return}
+ // Zonas: cada una se aprueba por separado
+ const ps=mode==="pend"?x.status!=="pendbench":mode==="off"||HS(x.status),pp=mode==="pend"||mode==="off"||HP(x.status);
+ const zb=document.createElement("div");zb.className="uzones";
+ zb.innerHTML='<div class="lbl" style="margin-top:0">Zonas con acceso</div>'+
+  '<label><input type="checkbox" class="zS"'+(ps?" checked":"")+'><span>📊 <b>Stats Curling</b><small>Estadísticas y competición</small></span></label>'+
+  '<label><input type="checkbox" class="zP"'+(pp?" checked":"")+'><span>🏅 <b>Plan Nacional</b><small>Benchmark y formación</small></span></label>'+
+  '<label class="zdis"><input type="checkbox" disabled><span>🧪 <b>Labs Curling</b><small>Próximamente</small></span></label>'+
+  '<div class="hb"></div><div class="xt zm"></div>';
+ d.appendChild(zb);const hb=zb.querySelector(".hb"),zm=zb.querySelector(".zm"),cS=zb.querySelector(".zS"),cP=zb.querySelector(".zP");
+ const set=async(k,st)=>{k.disabled=true;try{await updateDoc(doc(db,"users",x.id),{status:st,updatedAt:serverTimestamp()});x.status=st;users()}catch(err){alertMsg(err);k.disabled=false}};
+ const add=(t,cls,fn)=>{const k=document.createElement("button");k.textContent=t;if(cls)k.className=cls;k.onclick=()=>fn(k);hb.appendChild(k);return k};
+ const fromBoxes=k=>{const st=stOf(cS.checked,cP.checked);if(!st){zm.textContent="Marca al menos una zona.";return}set(k,st)};
+ if(mode==="pend"){add("✓ Aprobar zonas marcadas","pri",fromBoxes);
+  add(x.status==="benchpend"?"Rechazar Stats (mantiene Plan)":x.status==="statspend"?"Rechazar Plan (mantiene Stats)":"Rechazar","del",k=>set(k,x.status==="benchpend"?"bench":x.status==="statspend"?"stats":"rejected"))}
+ else if(mode==="ok"){const sv=add("Guardar zonas","pri",fromBoxes);sv.disabled=true;[cS,cP].forEach(c=>c.onchange=()=>{sv.disabled=stOf(cS.checked,cP.checked)===x.status;zm.textContent=""});
+  add("Desactivar","del",k=>set(k,"disabled"))}
+ else add("Reactivar con las zonas marcadas","pri",fromBoxes);
+ // Plan y caducidad del acceso a Stats Curling
+ if(mode==="ok"&&HS(x.status)){const ac=document.createElement("div");ac.className="uacc";
+  const iso=t=>t?t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"):"";
+  ac.innerHTML='<div class="lbl" style="margin-top:0">Plan y caducidad (Stats Curling)</div><div class="row"><div><select class="ap">'+Object.keys(PLANS).map(k=>'<option value="'+k+'"'+((x.plan||"")===k?" selected":"")+'>'+PLANS[k]+'</option>').join("")+'</select></div><div><input type="date" class="au" value="'+iso(ut)+'"></div></div>'+
+   '<div class="qb"><button data-q="14">Prueba 14 días</button><button data-q="m1">+1 mes</button><button data-q="y1">+1 año</button><button data-q="0">Sin caducidad</button><button class="pri" data-q="save">Guardar</button></div><div class="xt am"></div>';
+  const ap=ac.querySelector(".ap"),au=ac.querySelector(".au"),am=ac.querySelector(".am");
+  ac.querySelectorAll("button").forEach(k=>k.onclick=async()=>{const q=k.dataset.q;
+   if(q==="14"){const t=new Date();t.setDate(t.getDate()+14);au.value=iso(t);ap.value="prueba";am.textContent="Pulsa Guardar para aplicar.";return}
+   if(q==="m1"||q==="y1"){const base=au.value?new Date(au.value+"T23:59:59"):new Date(),t=base<new Date()?new Date():base;if(q==="m1")t.setMonth(t.getMonth()+1);else t.setFullYear(t.getFullYear()+1);au.value=iso(t);am.textContent="Pulsa Guardar para aplicar.";return}
+   if(q==="0"){au.value="";am.textContent="Pulsa Guardar para aplicar.";return}
+   k.disabled=true;try{await updateDoc(doc(db,"users",x.id),{plan:ap.value,until:au.value?Timestamp.fromDate(new Date(au.value+"T23:59:59")):null,updatedAt:serverTimestamp()});users()}catch(err){alertMsg(err);k.disabled=false}});
+  d.appendChild(ac)}}
+["uaq","uaz","uao"].forEach(i=>{const el=$(i);if(el)el[i==="uaq"?"oninput":"onchange"]=()=>{if(UL.length)uaDraw()}});
 function alertMsg(err){$("uab").insertAdjacentHTML("afterbegin",'<div class="msg" style="color:var(--bad)">No se ha podido cambiar: '+G.esc(err.code||String(err))+'</div>')}
 $("uadm").onclick=$("uadm2").onclick=()=>{$("uadmv").className="";document.body.style.overflow="hidden";users();cfgLoad()};
 $("uaclose").onclick=()=>{$("uadmv").className="hide";document.body.style.overflow=""};
@@ -3030,7 +3110,7 @@ $("uaxl").onclick=async function(){const b=this;b.disabled=true;const t0=b.textC
   const mk=(head,rowsArr,cols)=>{const R={1:{}};head.forEach((h,i)=>R[1][i]={v:h,s:1});rowsArr.forEach((r,k)=>{R[k+2]={};r.forEach((v,i)=>{if(v!==""&&v!=null)R[k+2][i]={v:v,s:0}})});
    return'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols>'+cols.map((w,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+w+'" customWidth="1"/>').join("")+'</cols><sheetData>'+rowsXml(R,L)+'</sheetData></worksheet>'};
   const accSt=x=>{if(x.email===G.ADMIN)return"Administrador";const t=x.until&&x.until.toDate?x.until.toDate():(x.until&&x.until.seconds?new Date(x.until.seconds*1000):null);if(!t)return"Sin caducidad";const dd=Math.ceil((t-Date.now())/86400000);return dd<0?"Caducado":dd<=15?"Caduca en "+dd+" días":"Vigente"};
-  const s1=mk(["Nombre","Correo","Club o federación","Función","Estado","Plan","Acceso hasta","Situación del acceso","Alta","Último acceso","Accesos","Dispositivos","Último dispositivo","Benchmarks","Último benchmark","Aviso de privacidad aceptado"],U.map((x,i)=>[x.name||"",x.email||"",x.club||"",x.role||"",ST[x.status]||x.status||"",BO(x)?"":(PLANS[x.plan||""]||""),fd(x.until),BO(x)?(ST[x.status]||""):accSt(x),fd(x.createdAt),fdt(x.lastSeen),x.opens||0,D[i].length,devTxt(x.lastDev),x.benchN||0,fdt(x.lastBench),(x.privacyV===window.PRIVV?"Actual":"Anterior")+" · "+fd(x.privacyAt)]),[26,30,24,16,14,14,13,18,12,18,10,12,36,12,18,24]);
+  const s1=mk(["Nombre","Correo","Club o federación","Función","Estado","Zonas","Plan","Acceso hasta","Situación del acceso","Alta","Último acceso","Accesos","Dispositivos","Último dispositivo","Benchmarks","Último benchmark","Aviso de privacidad aceptado"],U.map((x,i)=>[x.name||"",x.email||"",x.club||"",x.role||"",ST[x.status]||x.status||"",x.email===G.ADMIN?"Todas":[HS(x.status)?"Stats Curling":"",HP(x.status)?"Plan Nacional":""].filter(Boolean).join(" + "),HS(x.status)?(PLANS[x.plan||""]||""):"",HS(x.status)?fd(x.until):"",HS(x.status)||x.email===G.ADMIN?accSt(x):"Sin acceso a Stats",fd(x.createdAt),fdt(x.lastSeen),x.opens||0,D[i].length,devTxt(x.lastDev),x.benchN||0,fdt(x.lastBench),(x.privacyV===window.PRIVV?"Actual":"Anterior")+" · "+fd(x.privacyAt)]),[26,30,24,16,22,26,14,13,18,12,18,10,12,36,12,18,24]);
   const r2=[];U.forEach((x,i)=>D[i].forEach(v=>r2.push([x.name||"",x.email||"",v.platform||"",v.browser||"",v.installed?"Instalada":"Navegador",v.opens||0,fd(v.firstSeen),fdt(v.lastSeen),v.appVersion||""])));
   const s2=mk(["Nombre","Correo","Dispositivo","Navegador","Uso","Accesos","Primer uso","Último uso","Versión app"],r2,[26,30,20,16,12,10,12,18,12]);
   const r3=[];U.forEach((x,i)=>Y[i].forEach(z=>r3.push([x.name||"",x.email||"",z.day.split("-").reverse().join("/"),z.n||0,(z.devs||[]).length])));
