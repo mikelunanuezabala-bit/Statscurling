@@ -20,3 +20,9 @@ self.addEventListener("fetch",function(e){
     }).catch(function(){return caches.match(e.request).then(function(m){return m||caches.match("./")})})
   );
 });
+// Avisos del diario (notificaciones push enviadas desde el servicio de la app)
+self.addEventListener("push",function(e){var d={};try{d=e.data?e.data.json():{}}catch(x){d={}}
+  var m=d.data||d.notification||d,t=m.title||"Stats Curling · Mi diario",b=m.body||"Aún no has rellenado tu diario de hoy. Tienes hasta las 24:00.";
+  e.waitUntil(self.registration.showNotification(t,{body:b,icon:"icon-v2-192.png",badge:"icon-v2-192.png",tag:"diario",renotify:true,data:{url:m.url||"./#diario"}}))});
+self.addEventListener("notificationclick",function(e){e.notification.close();var url=new URL((e.notification.data&&e.notification.data.url)||"./#diario",self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if(cs[i].url.indexOf(self.registration.scope)===0&&"navigate" in cs[i]){return cs[i].navigate(url).then(function(c){return c&&c.focus()})}}return self.clients.openWindow(url)}))});
