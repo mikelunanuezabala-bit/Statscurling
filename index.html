@@ -160,7 +160,8 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .dyhd{font-size:15px;font-weight:600;color:var(--mu);margin:12px 2px 0}
 .dyfaces{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 12px}.dyf{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border:2px solid var(--bd);border-radius:14px;background:var(--card);font-size:12.5px;font-weight:600;cursor:pointer;transition:transform .12s}
 .dyf.on{border-color:#1f6feb;background:#eef4ff;transform:scale(1.04)}.dyf svg{width:min(15vw,58px);height:min(15vw,58px)}
-.dycurl{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:2px solid var(--bd);border-radius:14px;background:var(--card);text-align:left;cursor:pointer}.dycurl.on{border-color:#e5484d;background:#fff1f1}
+.dytg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dycurl.dyoff.on{border-color:#1f6feb;background:#eef4ff}.dcd i.io{right:auto;left:1px}
+.dycurl{display:flex;align-items:center;gap:10px;width:100%;padding:10px 10px;border:2px solid var(--bd);border-radius:14px;background:var(--card);text-align:left;cursor:pointer}.dycurl.on{border-color:#e5484d;background:#fff1f1}
 .dycurl span small{display:block;color:var(--mu);font-size:12px;font-weight:400}
 .dynote{margin-top:12px;border:1px solid var(--bd);border-radius:12px;padding:8px 10px}.dynote summary{font-weight:600;cursor:pointer}.dynote summary small{color:var(--mu);font-weight:400}.dynote textarea{margin-top:8px}
 .dyrec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.dyrec button.on{background:#e5484d;color:#fff;border-color:#e5484d}.dyaudio{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.dyaudio audio{flex:1;min-width:200px}
@@ -176,7 +177,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .gpriv{margin-top:8px;font-size:13px;color:var(--mu)}.gpriv summary{cursor:pointer;color:var(--ac)}.gpriv p{margin:6px 0}
 .gbox{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;line-height:1.5;margin-top:6px}
 #g-msg.ok{color:#1e6b34}#g-msg:not(.ok){color:var(--bad)}
-#uadmv{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;padding:10px 12px 90px}#uadmv .in{max-width:1040px;margin:auto}
+#uadmv{position:fixed;inset:0;z-index:300;background:var(--bg);overflow:auto;padding:10px 12px 90px}#uadmv .in{max-width:1040px;margin:auto}
 #start .sin{position:relative;z-index:1;max-width:420px;margin:auto}
 .sbg{position:fixed;left:50%;top:56%;width:min(80vw,520px);aspect-ratio:1;transform:translate(-50%,-50%);background:url(icon-v2-512.png) center/contain no-repeat;opacity:.08;-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 66%);mask-image:radial-gradient(circle,#000 38%,transparent 66%);pointer-events:none;z-index:0;filter:grayscale(.2)}
 .snewt{display:flex;align-items:center;gap:10px;width:100%;margin:6px 0 12px;padding:14px 16px;border:1px solid var(--ac);border-radius:14px;background:var(--ac);color:#fff;font-size:17px;cursor:pointer;text-align:left}
@@ -349,7 +350,6 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <button class="big sec" id="hopen1">📂 Mis partidos</button>
   <button class="big sec" id="srep">📑 Informes</button>
   <button class="big sec" id="simp">📥 Importar un partido recibido</button>
-  <button class="big sec hide" id="uadm2">👤 Usuarios (administrador)</button>
   </div>
  </div>
 </div>
@@ -500,6 +500,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <span><b>Plan Nacional de Curling</b><small>Benchmark (main block de entrenamientos) y formación del equipo y del grupo nacional: vídeos, documentos y Classroom.</small><em class="tag tfree">Con registro y aprobación</em></span></button>
  <button class="htile" data-go="labs"><svg viewBox="0 0 64 64" class="hic"><rect x="4" y="4" width="56" height="56" rx="12" fill="#f3ecff"/><path d="M25 10h14M28 10v16L15 49a5 5 0 0 0 4.4 7.5h25.2A5 5 0 0 0 49 49L36 26V10" fill="none" stroke="#7b3fbf" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 44h24l4 7H16z" fill="#c3a1e6"/><circle cx="27" cy="38" r="2.5" fill="#7b3fbf"/><circle cx="35" cy="33" r="2" fill="#7b3fbf"/></svg>
   <span><b>Labs Curling</b><small>Biomecánica, viaje de la piedra y análisis avanzado.</small><em class="tag tsoon">Próximamente</em></span></button>
+ <button class="big sec hide" id="uadmh" style="margin-top:16px">👤 Usuarios (administrador)</button>
  <div class="xt" style="margin-top:22px">© 2026 Mikel Unanue. Todos los derechos reservados. Prohibido compartir esta aplicación, su enlace o sus documentos sin el consentimiento del autor.</div>
 </div></div>
 <div id="pz" class="hide">
@@ -782,7 +783,6 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  <button class="big" id="pdf">Descargar PDF (datos + jugadas)</button>
  <button class="big" id="vid" style="background:#0f9d58">▶ Ver vídeo del partido</button>
  <button class="big sec" id="undo">Deshacer último tiro</button>
- <button class="big sec hide" id="uadm">👤 Usuarios (administrador)</button>
  <button class="big sec hide" id="attzip">📎 Descargar anexos del partido (.zip)</button>
  <button class="big sec" id="mexp">📤 Compartir o exportar este partido</button>
  <button class="big danger" id="reset">Cerrar partido (se guarda en Mis partidos)</button>
@@ -1970,14 +1970,14 @@ function benchOk(s){return s==="approved"||s==="bench"||s==="benchpend"}
 function statsOk(s){return s==="approved"||s==="stats"||s==="statspend"}
 var GATE={ADMIN:"mikel.unanue.zabala@gmail.com",KEY:"statsCurlingAuth",esc:esc,
  cache:function(){try{return JSON.parse(localStorage.getItem(this.KEY)||"null")}catch(e){return null}},
- clear:function(){try{localStorage.removeItem(this.KEY)}catch(e){}$("hav").className="hide";$("uadm").className=$("uadm2").className="big sec hide";$("sess").innerHTML=""},
+ clear:function(){try{localStorage.removeItem(this.KEY)}catch(e){}$("hav").className="hide";$("uadmh").className="big sec hide";$("sess").innerHTML=""},
  mode:null,cur:{v:"load"},
  view:function(v,msg){this.cur={v:v,msg:msg};if(!this.mode){$("gate").className="hide";return}$("gate").className="";this.texts();document.querySelectorAll("#gate .gv").forEach(function(d){d.className="gv"+(d.id==="g-"+v?"":" hide")});
   if(v==="no")$("g-not").textContent=msg||"";else if(v==="load")$("g-loadm").textContent=msg||"Comprobando tu acceso…";this.msg(v==="no"||v==="load"?"":(msg||""))},
  texts:function(){var b=this.mode==="bench"||this.mode==="form",fm=this.mode==="form";$("gsub").textContent=fm?"Plan Nacional de Curling · registro con aprobación":b?"Benchmark · registro con aprobación":"Estadísticas y competición";
   $("gintro").innerHTML=fm?"El <b>Plan Nacional de Curling</b> reúne el <b>Benchmark</b> (main block de entrenamientos) y la <b>formación</b> del equipo y del grupo nacional. Entra con tu cuenta (la misma de Estadísticas) o regístrate: el administrador aprobará tu acceso.":b?"El <b>Benchmark</b> es gratuito. Regístrate una vez (o entra con tu cuenta). El administrador aprobará tu registro y después podrás enviar tus benchmarks.":"";
   var w=document.querySelector("#g-reg .xt");if(w)w.textContent=b?"Tu cuenta quedará pendiente hasta que el administrador apruebe tu acceso al Benchmark.":"Tu cuenta quedará pendiente hasta que el administrador la apruebe."},
- route:function(u,d,err,adm){this.U=u;this.D=d;this.ERR=err;this.ADM=!!adm;this.ok=true;var md=this.mode;
+ route:function(u,d,err,adm){this.U=u;this.D=d;this.ERR=err;this.ADM=!!adm;this.ok=true;$("uadmh").className=adm&&u?"big sec":"big sec hide";var md=this.mode;
   if(!u){this.clear();if(md==="bench")benchClose(true);if(md==="form")formClose();this.view("login");return}
   if(err){var c=this.cache();
    if(md==="stats"){if(c&&c.uid===u.uid&&statsOk(c.status))this.enter(u,c,adm);else this.view("login","No se ha podido comprobar tu acceso. Revisa la conexión a internet.")}
@@ -2000,7 +2000,7 @@ var GATE={ADMIN:"mikel.unanue.zabala@gmail.com",KEY:"statsCurlingAuth",esc:esc,
  enter:function(u,d,adm){var un=d.until&&d.until.toDate?d.until.toDate().getTime():(typeof d.until==="number"?d.until:(d.until&&d.until.seconds?d.until.seconds*1000:null));
   try{localStorage.setItem(this.KEY,JSON.stringify({uid:u.uid,email:u.email,name:d.name||"",status:statsOk(d.status)?d.status:"approved",ts:Date.now(),plan:d.plan||"",until:un}))}catch(e){}
   accSet(adm?"":(d.plan||""),adm?null:un);
-  if(this.mode!=="bench"&&this.mode!=="form")$("gate").className="hide";$("uadm").className=$("uadm2").className=adm?"big sec":"big sec hide";$("hav").className="";if(window.avPaint)avPaint();if(window.lgWarm)lgWarm();
+  if(this.mode!=="bench"&&this.mode!=="form")$("gate").className="hide";$("hav").className="";if(window.avPaint)avPaint();if(window.lgWarm)lgWarm();
   $("sess").innerHTML="Sesión: "+esc(u.email)+' · <a href="#" id="sout">Cerrar sesión</a>';$("sout").onclick=function(e){e.preventDefault();var b=document.querySelector(".g-out");if(b)b.click()};accSet(ACC.plan,ACC.until)},
  form:function(p){var d={name:$(p+"-name").value.trim(),club:$(p+"-club").value.trim(),role:$(p+"-role").value};
   if(!d.name||!d.club||!d.role){this.msg("Rellena nombre, club o federación y función.");return null}
@@ -2358,7 +2358,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v46",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v47",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2629,7 +2629,7 @@ $("fevkok").onclick=function(){var v=$("fevk").value.trim();if(v&&!/^B[A-Za-z0-9
    Todo lo que escribe o graba la persona se guarda SOLO en su dispositivo (IndexedDB).
    Al servidor solo llega la marca «diario hecho hoy» (fecha) para los avisos de las 20:00
    y el recuento de días rellenados del mes. */
-var DY={u:null,d:{},mood:0,curl:false,audio:null,dur:0,rec:null,recT:null,E:{},month:null,open:{},sr:null,busy:false};
+var DY={u:null,d:{},mood:0,curl:false,off:false,audio:null,dur:0,rec:null,recT:null,E:{},month:null,open:{},sr:null,busy:false};
 var DY_M=[null,{t:"Muy mal",c:"#e5484d"},{t:"Normal",c:"#f2b01e"},{t:"Bien",c:"#34b764"},{t:"Muy bien",c:"#0e9f6e"}];
 var DY_MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 var DY_FROM=18; // disponible de 18:00 a 24:00
@@ -2648,6 +2648,7 @@ function dyFace(k,sz){var c=DY_M[k].c,s='<svg viewBox="0 0 64 64" width="'+(sz||
  else if(k===3)s+='<circle cx="23" cy="26" r="3.6" fill="#0b3b1d"/><circle cx="41" cy="26" r="3.6" fill="#0b3b1d"/><path d="M19 38 Q32 51 45 38" fill="none" stroke="#0b3b1d" stroke-width="3.6" stroke-linecap="round"/>';
  else s+=dyStar(22,26,7.5,"#ffd43b")+dyStar(42,26,7.5,"#ffd43b")+'<path d="M17 37 Q32 58 47 37 Z" fill="#06331f"/><path d="M22 39 Q32 47 42 39 Z" fill="#fff" opacity=".9"/>'+dyStar(56,8,4.2,"#ffd43b")+dyStar(8,12,3.2,"#ffd43b")+dyStar(57,52,3,"#ffd43b");
  return s+'</svg>'}
+function dyGym(sz,on){var c=on?"#1f6feb":"#4b5563",l=on?"#5b9dff":"#9aa3ad";return'<svg viewBox="0 0 64 64" width="'+(sz||48)+'" height="'+(sz||48)+'" aria-hidden="true"><rect x="16" y="29" width="32" height="6" rx="3" fill="'+l+'"/><rect x="9" y="18" width="8" height="28" rx="3" fill="'+c+'"/><rect x="47" y="18" width="8" height="28" rx="3" fill="'+c+'"/><rect x="3" y="24" width="7" height="16" rx="3" fill="'+c+'"/><rect x="54" y="24" width="7" height="16" rx="3" fill="'+c+'"/></svg>'}
 function dyStone(sz,on){return'<svg viewBox="0 0 64 64" width="'+(sz||48)+'" height="'+(sz||48)+'" aria-hidden="true"><ellipse cx="32" cy="46" rx="25" ry="9" fill="rgba(0,0,0,.12)"/><path d="M8 38 Q8 26 32 26 Q56 26 56 38 L56 42 Q56 50 32 50 Q8 50 8 42 Z" fill="#8a929c"/><ellipse cx="32" cy="34" rx="24" ry="8.5" fill="#b9c0c8"/><path d="M8 40 Q32 48 56 40" stroke="'+(on?"#e5484d":"#6b7480")+'" stroke-width="4" fill="none"/><path d="M24 33 Q24 18 34 18 L44 18" stroke="'+(on?"#e5484d":"#4b5563")+'" stroke-width="6" stroke-linecap="round" fill="none"/></svg>'}
 /* --- Almacenamiento local (IndexedDB) --- */
 var DYDB=null;
@@ -2672,14 +2673,15 @@ function dyStatus(){var t=dyNowISO(),h=new Date().getHours(),e=DY.E[t];
 function dyCard(){var b=$("fmdys");if(!b)return;var paint=function(){var s=dyStatus();b.textContent=s.t;b.className="dyst dy-"+s.c};dyLoad().then(function(){paint();return dySrv()}).then(paint);dyMarkFlush()}
 function dyDraw(){var t=dyNowISO(),h=new Date().getHours(),e=DY.E[t],box=$("dytoday");
  $("dydate").textContent=new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,function(c){return c.toUpperCase()});
- if(e){box.innerHTML='<div class="dydone">'+dyFace(e.mood,64)+'<div><b>Diario de hoy guardado</b><div class="hm">'+DY_M[e.mood].t+(e.curl?' · 🥌 Día de curling':'')+(e.text?' · 📝 nota':'')+(e.audio?' · 🎤 nota de voz':'')+'</div><div class="hm">Podrás volver a escribir mañana a partir de las 18:00.</div></div></div>'}
+ if(e){box.innerHTML='<div class="dydone">'+dyFace(e.mood,64)+'<div><b>Diario de hoy guardado</b><div class="hm">'+DY_M[e.mood].t+(e.curl?' · 🥌 Día de curling':'')+(e.off?' · 🏋️ Fuera del hielo':'')+(e.text?' · 📝 nota':'')+(e.audio?' · 🎤 nota de voz':'')+'</div><div class="hm">Podrás volver a escribir mañana a partir de las 18:00.</div></div></div>'}
  else if(dyElse()){box.innerHTML='<div class="dydone"><div style="font-size:40px">📱</div><div><b>Hoy ya has rellenado tu diario en otro dispositivo.</b><div class="hm">Tus notas se quedan en ese dispositivo y aquí no se pueden ver. Usa siempre el mismo dispositivo para tu diario, o junta los dos con «Copia de seguridad» y «Recuperar copia».</div></div></div>'}
  else if(h<DY_FROM){box.innerHTML='<div class="dywait">🕕 El diario de hoy se abre a las <b>18:00</b> y puedes rellenarlo hasta las <b>24:00</b>.</div>'}
  else dyForm();
  dyMonth()}
 function dyForm(){var box=$("dytoday");DY.mood=DY.mood||0;
  box.innerHTML='<div class="lbl" style="margin-top:0">¿Cómo te sientes hoy?</div><div class="dyfaces">'+[1,2,3,4].map(function(k){return'<button class="dyf'+(DY.mood===k?' on':'')+'" data-k="'+k+'">'+dyFace(k,58)+'<span>'+DY_M[k].t+'</span></button>'}).join("")+'</div>'+
-  '<button class="dycurl'+(DY.curl?' on':'')+'" id="dycurl">'+dyStone(46,DY.curl)+'<span><b>'+(DY.curl?'Sí, hoy he practicado curling':'¿Has practicado curling hoy?')+'</b><small>'+(DY.curl?'Toca otra vez si no es así':'Toca la piedra si hoy has hecho curling')+'</small></span></button>'+
+  '<div class="dytg"><button class="dycurl'+(DY.curl?' on':'')+'" id="dycurl">'+dyStone(42,DY.curl)+'<span><b>'+(DY.curl?'Curling ✓':'Curling')+'</b><small>'+(DY.curl?'Hoy he practicado curling':'¿Has practicado curling hoy?')+'</small></span></button>'+
+  '<button class="dycurl dyoff'+(DY.off?' on':'')+'" id="dyoff">'+dyGym(42,DY.off)+'<span><b>'+(DY.off?'Fuera del hielo ✓':'Fuera del hielo')+'</b><small>'+(DY.off?'Hoy he entrenado fuera del hielo':'¿Has entrenado fuera del hielo?')+'</small></span></button></div>'+
   '<details class="dynote" id="dynote"'+(DY.open.note?" open":"")+'><summary>📝 Tus pensamientos de hoy <small>(opcional)</small></summary>'+
    '<textarea id="dytext" rows="5" maxlength="4000" placeholder="Escribe cómo ha ido el día, qué has sentido, qué has aprendido…"></textarea>'+
    '<div class="dyrec"><button id="dyrec">🎤 Grabar audio</button>'+(dySR()?'<button id="dysr">🗣️ Dictar</button>':'')+'<span id="dyrecs" class="xt"></span></div><div id="dyaud"></div></details>'+
@@ -2687,7 +2689,7 @@ function dyForm(){var box=$("dytoday");DY.mood=DY.mood||0;
  $("dytext").value=DY.text||"";$("dytext").oninput=function(){DY.text=this.value};
  $("dynote").ontoggle=function(){DY.open.note=this.open};
  box.querySelectorAll(".dyf").forEach(function(b){b.onclick=function(){DY.mood=+b.dataset.k;box.querySelectorAll(".dyf").forEach(function(x){x.classList.toggle("on",x===b)});$("dymsg").textContent=""}});
- $("dycurl").onclick=function(){DY.curl=!DY.curl;dyForm()};
+ $("dycurl").onclick=function(){DY.curl=!DY.curl;dyForm()};$("dyoff").onclick=function(){DY.off=!DY.off;dyForm()};
  $("dyrec").onclick=dyRecToggle;if($("dysr"))$("dysr").onclick=dyDictate;
  dyAudUI();$("dysave").onclick=dySave}
 function dyAudUI(){var b=$("dyaud");if(!b)return;if(!DY.audio){b.innerHTML="";return}
@@ -2712,24 +2714,25 @@ function dyDictate(){var R=dySR();if(!R)return;if(DY.sr){DY.sr.stop();return}var
 /* Guardar */
 function dySave(){var t=dyNowISO();if(new Date().getHours()<DY_FROM){dyDraw();return}if(DY.E[t]){dyDraw();return}if(!DY.chkd){$("dysave").disabled=true;dySrv().then(function(){if(dyElse()){dyDraw();return}DY.chkd=true;if($("dysave"))$("dysave").disabled=false;dySave()});return}DY.chkd=false;
  if(!DY.mood){$("dymsg").textContent="Elige primero cómo te sientes hoy.";return}if(DY.rec){$("dymsg").textContent="Para la grabación antes de guardar.";return}
- var e={k:dyUid()+"|"+t,uid:dyUid(),date:t,mood:DY.mood,curl:!!DY.curl,text:(DY.text||"").trim(),audio:DY.audio||null,dur:DY.dur||0,at:Date.now()};
+ var e={k:dyUid()+"|"+t,uid:dyUid(),date:t,mood:DY.mood,curl:!!DY.curl,off:!!DY.off,text:(DY.text||"").trim(),audio:DY.audio||null,dur:DY.dur||0,at:Date.now()};
  $("dysave").disabled=true;
- dyPut(e).then(function(){DY.E[t]=e;DY.mood=0;DY.curl=false;DY.text="";DY.audio=null;DY.dur=0;DY.open={};
+ dyPut(e).then(function(){DY.E[t]=e;DY.mood=0;DY.curl=false;DY.off=false;DY.text="";DY.audio=null;DY.dur=0;DY.open={};
   try{localStorage.setItem(dyMarkKey(),t)}catch(x){}dyMarkFlush();dyDraw();if(dyIsLastDay(t)){if(DY.srv&&DY.srv.m){var mm=dyMonthOf(t);DY.srv.m[mm]=Math.max(dySrvN(mm),dyStats(mm).filled)}if(dyShare(dyMonthOf(t))>=0.5)dySend(dyMonthOf(t),true)}})
  .catch(function(err){$("dysave").disabled=false;$("dymsg").textContent="No se ha podido guardar en este dispositivo: "+((err&&err.message)||err)})}
 /* --- Resumen del mes --- */
-function dyStats(m){var dim=dyDaysIn(m),now=dyNowISO(),el=m<dyMonthOf(now)?dim:(m===dyMonthOf(now)?+now.slice(8):0),S={n:[0,0,0,0,0],c:[0,0,0,0,0],filled:0,curl:0,el:el,E:[]};
- Object.keys(DY.E).sort().forEach(function(d){if(dyMonthOf(d)!==m)return;var e=DY.E[d];S.E.push(e);S.filled++;S.n[e.mood]++;if(e.curl){S.curl++;S.c[e.mood]++}});
+function dyStats(m){var dim=dyDaysIn(m),now=dyNowISO(),el=m<dyMonthOf(now)?dim:(m===dyMonthOf(now)?+now.slice(8):0),S={n:[0,0,0,0,0],c:[0,0,0,0,0],o:[0,0,0,0,0],filled:0,curl:0,off:0,el:el,E:[]};
+ Object.keys(DY.E).sort().forEach(function(d){if(dyMonthOf(d)!==m)return;var e=DY.E[d];S.E.push(e);S.filled++;S.n[e.mood]++;if(e.curl){S.curl++;S.c[e.mood]++}if(e.off){S.off++;S.o[e.mood]++}});
  S.miss=Math.max(0,el-S.filled);return S}
 function dyMonth(){var m=DY.month,S=dyStats(m),b=$("dymonth"),cur=dyMonthOf(dyNowISO());
  var bar=function(arr,tot){return[1,2,3,4].map(function(k){return'<div class="dyrow">'+dyFace(k,26)+'<span class="dyrl">'+DY_M[k].t+'</span><span class="dybar"><i style="width:'+(tot?Math.round(arr[k]/tot*100):0)+'%;background:'+DY_M[k].c+'"></i></span><b>'+arr[k]+'</b></div>'}).join("")};
  var p=m.split("-"),first=(new Date(+p[0],+p[1]-1,1).getDay()+6)%7,cal='<div class="dycal">'+["L","M","X","J","V","S","D"].map(function(d){return'<span class="dch">'+d+'</span>'}).join("");
  for(var i=0;i<first;i++)cal+='<span></span>';
- for(var d=1;d<=dyDaysIn(m);d++){var iso=m+"-"+("0"+d).slice(-2),e=DY.E[iso];cal+='<span class="dcd'+(e?' has':'')+(iso===dyNowISO()?' today':'')+'"'+(e?' style="background:'+DY_M[e.mood].c+'"':'')+'>'+d+(e&&e.curl?'<i>🥌</i>':'')+'</span>'}
+ for(var d=1;d<=dyDaysIn(m);d++){var iso=m+"-"+("0"+d).slice(-2),e=DY.E[iso];cal+='<span class="dcd'+(e?' has':'')+(iso===dyNowISO()?' today':'')+'"'+(e?' style="background:'+DY_M[e.mood].c+'"':'')+'>'+d+(e&&e.curl?'<i>🥌</i>':'')+(e&&e.off?'<i class="io">🏋️</i>':'')+'</span>'}
  cal+='</div>';
  b.innerHTML='<div class="dymh"><button class="tbtn" id="dympv">◀</button><b>'+dyMonthTxt(m).replace(/^./,function(c){return c.toUpperCase()})+'</b><button class="tbtn" id="dymnx"'+(m>=cur?' disabled':'')+'>▶</button></div>'+
   '<div class="hm">'+S.filled+(S.filled===1?' día rellenado':' días rellenados')+(S.el?' de '+S.el:'')+(S.miss?' · '+S.miss+' sin rellenar':'')+'</div>'+bar(S.n,S.filled)+
-  '<div class="lbl">🥌 Días de curling: '+S.curl+'</div>'+(S.curl?bar(S.c,S.curl):'<div class="hm">Ningún día de curling registrado este mes.</div>')+cal+
+  '<div class="lbl">🥌 Días de curling: '+S.curl+'</div>'+(S.curl?bar(S.c,S.curl):'<div class="hm">Ningún día de curling registrado este mes.</div>')+
+  '<div class="lbl">🏋️ Días de entrenamiento fuera del hielo: '+S.off+'</div>'+(S.off?bar(S.o,S.off):'<div class="hm">Ningún día de entrenamiento fuera del hielo registrado este mes.</div>')+cal+
   (dyShare(m)<1?'<div class="dyshare">📱 Este dispositivo tiene <b>'+S.filled+'</b> de los <b>'+dySrvN(m)+'</b> días que has rellenado este mes; el resto están en otro dispositivo. Para tener tu diario completo en uno solo, usa «Copia de seguridad» en el otro y «Recuperar copia» aquí.</div>':'')+
   '<div class="lbl">Tus días</div><div id="dylist"></div>'+
   (S.filled?'<button id="dysend" style="margin-top:10px">📧 Enviarme el informe de este mes</button><div class="xt" id="dysendm"></div>':'');
@@ -2737,7 +2740,7 @@ function dyMonth(){var m=DY.month,S=dyStats(m),b=$("dymonth"),cur=dyMonthOf(dyNo
  if($("dysend"))$("dysend").onclick=function(){dySend(m,false)};
  var L=$("dylist");if(!S.E.length){L.innerHTML='<div class="hm">Aún no hay días guardados este mes.</div>';return}
  S.E.slice().reverse().forEach(function(e){var it=document.createElement("details");it.className="dyitem";
-  it.innerHTML='<summary>'+dyFace(e.mood,26)+'<span><b>'+new Date(e.date+"T12:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric"})+'</b> · '+DY_M[e.mood].t+(e.curl?' · 🥌':'')+(e.text?' · 📝':'')+(e.audio?' · 🎤':'')+'</span></summary><div class="dyib"></div>';
+  it.innerHTML='<summary>'+dyFace(e.mood,26)+'<span><b>'+new Date(e.date+"T12:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric"})+'</b> · '+DY_M[e.mood].t+(e.curl?' · 🥌':'')+(e.off?' · 🏋️':'')+(e.text?' · 📝':'')+(e.audio?' · 🎤':'')+'</span></summary><div class="dyib"></div>';
   it.ontoggle=function(){var bd=it.querySelector(".dyib");if(it.open&&!bd.dataset.ok){bd.dataset.ok=1;bd.innerHTML=(e.text?'<div class="dytx">'+esc(e.text).replace(/\n/g,"<br>")+'</div>':'')+(e.audio?'<audio controls src="'+URL.createObjectURL(e.audio)+'"></audio>':'')+(!e.text&&!e.audio?'<div class="hm">Sin notas este día.</div>':'')}};
   L.appendChild(it)})}
 /* --- Informe mensual en PDF (se genera en el dispositivo) --- */
@@ -2768,18 +2771,21 @@ function dyPdf(m){var S=dyStats(m),pages=[],cur,y;
  P.txt(40,y,"Días de curling: "+S.curl,14,1,"#14324f");y-=6;P.stk("#1f6feb");P.lw(1);P.line(40,y,555,y);y-=22;
  if(S.curl){P.txt(40,y,"Cómo te sentiste los días que practicaste curling:",10.5,0,"#333333");y-=24;bars(S.c,S.curl);var nc=S.filled-S.curl;if(nc){y-=4;P.txt(40,y,"Días sin curling: "+nc+"  ·  "+[1,2,3,4].map(function(k){return DY_M[k].t+": "+(S.n[k]-S.c[k])}).join("  ·  "),9.5,0,"#555555");y-=18}}
  else{P.txt(40,y,"No registraste ningún día de curling este mes.",10.5,0,"#555555");y-=20}
+ y-=10;need(150);P.txt(40,y,"Días de entrenamiento fuera del hielo: "+S.off,14,1,"#14324f");y-=6;P.stk("#1f6feb");P.lw(1);P.line(40,y,555,y);y-=22;
+ if(S.off){P.txt(40,y,"Cómo te sentiste los días que entrenaste fuera del hielo:",10.5,0,"#333333");y-=24;bars(S.o,S.off)}
+ else{P.txt(40,y,"No registraste ningún día de entrenamiento fuera del hielo este mes.",10.5,0,"#555555");y-=20}
  // Calendario
  y-=12;need(190);P.txt(40,y,"Calendario",14,1,"#14324f");y-=6;P.stk("#1f6feb");P.lw(1);P.line(40,y,555,y);y-=20;
  var pm=m.split("-"),first=(new Date(+pm[0],+pm[1]-1,1).getDay()+6)%7,cw=70,ch=24;["L","M","X","J","V","S","D"].forEach(function(d,i){P.txt(48+i*cw+cw/2-4,y,d,9,1,"#777777")});y-=8;
  for(var dd=1;dd<=dyDaysIn(m);dd++){var idx=first+dd-1,col=idx%7,row=Math.floor(idx/7),x=48+col*cw,yy=y-row*(ch+4)-ch,iso=m+"-"+("0"+dd).slice(-2),e=DY.E[iso];
-  P.fill(e?DY_M[e.mood].c:"#f1f3f6");P.rect(x+4,yy,cw-8,ch);P.txt(x+9,yy+8,String(dd),9,1,e?"#ffffff":"#9aa3ad");if(e&&e.curl){P.fill("#ffffff");P.circ(x+cw-16,yy+ch/2,4.5);P.fill("#e5484d");P.circ(x+cw-16,yy+ch/2,2.2)}}
- y-=(Math.ceil((first+dyDaysIn(m))/7))*(ch+4)+10;P.fill("#e5484d");P.circ(52,y+3,2.6);P.txt(60,y,"= día de curling",8.5,0,"#555555");y-=26;
+  P.fill(e?DY_M[e.mood].c:"#f1f3f6");P.rect(x+4,yy,cw-8,ch);P.txt(x+9,yy+8,String(dd),9,1,e?"#ffffff":"#9aa3ad");if(e&&e.curl){P.fill("#ffffff");P.circ(x+cw-16,yy+ch/2,4.5);P.fill("#e5484d");P.circ(x+cw-16,yy+ch/2,2.2)}if(e&&e.off){P.fill("#ffffff");P.circ(x+cw-29,yy+ch/2,4.5);P.fill("#1f6feb");P.circ(x+cw-29,yy+ch/2,2.2)}}
+ y-=(Math.ceil((first+dyDaysIn(m))/7))*(ch+4)+10;P.fill("#e5484d");P.circ(52,y+3,2.6);P.txt(60,y,"= día de curling",8.5,0,"#555555");P.fill("#1f6feb");P.circ(152,y+3,2.6);P.txt(160,y,"= entrenamiento fuera del hielo",8.5,0,"#555555");y-=26;
  // Notas
  var withN=S.E.filter(function(e){return e.text||e.audio});
  need(60);P.txt(40,y,"Tus notas",14,1,"#14324f");y-=6;P.stk("#1f6feb");P.lw(1);P.line(40,y,555,y);y-=20;
  if(!withN.length){P.txt(40,y,"Este mes no escribiste ni grabaste notas.",10.5,0,"#555555");y-=20}
  withN.forEach(function(e){var L=e.text?wrap(e.text,480,9.5):[];need(30+Math.min(L.length,6)*12);face(48,y+3,6,e.mood);
-  P.txt(60,y,new Date(e.date+"T12:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,function(c){return c.toUpperCase()})+"  ·  "+DY_M[e.mood].t+(e.curl?"  ·  Curling":""),10,1);y-=15;
+  P.txt(60,y,new Date(e.date+"T12:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,function(c){return c.toUpperCase()})+"  ·  "+DY_M[e.mood].t+(e.curl?"  ·  Curling":"")+(e.off?"  ·  Fuera del hielo":""),10,1);y-=15;
   L.forEach(function(l){need(14);P.txt(60,y,l,9.5,0,"#333333");y-=12.5});
   if(e.audio){P.txt(60,y,"Nota de voz"+(e.dur?" ("+Math.floor(e.dur/60)+":"+("0"+e.dur%60).slice(-2)+")":"")+": escúchala en la app, en Mi diario.",9,0,"#1f6feb");y-=13}
   y-=8});
@@ -2835,7 +2841,7 @@ $("dybak").onclick=function(){var L=Object.keys(DY.E).sort().map(function(k){ret
 $("dyrest").onclick=function(){$("dyrestf").value="";$("dyrestf").click()};
 $("dyrestf").onchange=function(){var f=this.files[0];if(!f)return;f.text().then(function(t){var j=JSON.parse(t);if(!j||j.type!=="stats-curling-diario")throw new Error("no es una copia del diario");var n=0;
  return (j.entries||[]).reduce(function(p,e){return p.then(function(){if(!/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")||DY.E[e.date])return;var a=null;if(e.audio){var b=atob(e.audio.split(",")[1]),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);a=new Blob([u],{type:(e.audio.match(/^data:([^;]+)/)||[])[1]||"audio/webm"})}
-   var x={k:dyUid()+"|"+e.date,uid:dyUid(),date:e.date,mood:Math.min(4,Math.max(1,+e.mood||2)),curl:!!e.curl,text:String(e.text||"").slice(0,4000),audio:a,dur:+e.dur||0,at:+e.at||Date.now()};n++;return dyPut(x)})},Promise.resolve()).then(function(){return n})})
+   var x={k:dyUid()+"|"+e.date,uid:dyUid(),date:e.date,mood:Math.min(4,Math.max(1,+e.mood||2)),curl:!!e.curl,off:!!e.off,text:String(e.text||"").slice(0,4000),audio:a,dur:+e.dur||0,at:+e.at||Date.now()};n++;return dyPut(x)})},Promise.resolve()).then(function(){return n})})
  .then(function(n){return dyLoad().then(function(){dyDraw();$("dybakm").textContent="✓ Recuperados "+n+(n===1?" día.":" días.")})}).catch(function(e){$("dybakm").textContent="No se ha podido recuperar: "+((e&&e.message)||e)})};
 $("dyback").onclick=dyClose;
 $("fmdygo").onclick=dyOpen;
@@ -3338,7 +3344,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v46";
+const APPV="v47";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
@@ -3487,7 +3493,7 @@ function uDetail(x,d,mode){const e=G.esc,nd=(x.devs||[]).length,ut=utOf(x),ud=ut
   d.appendChild(ac)}}
 ["uaq","uaz","uao"].forEach(i=>{const el=$(i);if(el)el[i==="uaq"?"oninput":"onchange"]=()=>{if(UL.length)uaDraw()}});
 function alertMsg(err){$("uab").insertAdjacentHTML("afterbegin",'<div class="msg" style="color:var(--bad)">No se ha podido cambiar: '+G.esc(err.code||String(err))+'</div>')}
-$("uadm").onclick=$("uadm2").onclick=()=>{$("uadmv").className="";document.body.style.overflow="hidden";users();cfgLoad()};
+$("uadmh").onclick=()=>{$("uadmv").className="";document.body.style.overflow="hidden";users();cfgLoad()};
 $("uaclose").onclick=()=>{$("uadmv").className="hide";document.body.style.overflow=""};
 $("uarefresh").onclick=users;
 async function cfgLoad(){try{const c=await window.FBX.config();$("uaurl").value=c.benchUrl||"";try{localStorage.setItem("statsCurlingBenchUrl",c.benchUrl||"")}catch(e){}}catch(e){}}
