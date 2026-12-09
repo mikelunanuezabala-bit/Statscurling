@@ -168,7 +168,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .dymh{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:16px}.dyrow{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13.5px}.dyrl{width:72px}.dybar{flex:1;height:10px;background:#eef1f5;border-radius:6px;overflow:hidden}.dybar i{display:block;height:100%}
 .dycal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}.dycal span{text-align:center;font-size:12px;padding:6px 0;border-radius:8px;position:relative}.dch{color:var(--mu);font-weight:700}.dcd{background:#f1f3f6;color:#9aa3ad}.dcd.has{color:#fff;font-weight:700}.dcd.today{outline:2px solid #1f6feb}.dcd i{position:absolute;right:1px;top:-3px;font-style:normal;font-size:10px}
 .dyitem{border-top:1px solid var(--bd);padding:6px 0}.dyitem summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13.5px}.dyitem summary span b{text-transform:capitalize}.dyib{padding:6px 0 4px 34px}.dytx{white-space:normal;font-size:14px;line-height:1.45}.dyib audio{width:100%;margin-top:6px}
-.dypush{font-size:13.5px}.dypriv{font-size:13px;background:#f7f9fc}
+.dyshare{margin-top:10px;font-size:13px;background:#fff6dd;border-radius:10px;padding:8px 10px;color:#6b4a00}.dypush{font-size:13.5px}.dypriv{font-size:13px;background:#f7f9fc}
 .fmbm{margin-top:10px;background:linear-gradient(135deg,#fff7e0,#fffbf0);border-color:#f2d27a}.fmbmt{font-weight:700;font-size:17px;color:#8a5a00}.fmsec{margin:18px 0 4px;font-weight:700;font-size:16px;color:#14532d}
 .fmcl{margin-top:10px;background:linear-gradient(135deg,#e7f6ee,#f2fbf6);border-color:#bfe5cc}.fmclt{font-weight:700;font-size:17px;color:#14532d}.fmcats{margin-top:10px;flex-wrap:wrap}
 .cbh{display:flex;align-items:center;gap:8px;grid-column:1/-1}.cbh .now{flex:1 1 auto;min-width:0}.cbody{display:contents}.cbh .csum{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctog{white-space:nowrap}.mini .cbody{display:none!important}.card.mini{padding-top:10px;padding-bottom:10px}:not(.mini)>.cbh .csum{display:none}:not(.mini)>.cbh{margin-bottom:8px}#cmorew .csum{font-weight:400;color:var(--mu)}
@@ -2358,7 +2358,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v45",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v46",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2660,16 +2660,20 @@ function dyMarkKey(){return"statsCurlingDiaryMark_"+dyUid()}
 function dyMarkFlush(){var p=null;try{p=localStorage.getItem(dyMarkKey())}catch(e){}if(!p||!window.FBX||!FBX.diaryMark)return;
  FBX.diaryMark(p).then(function(){try{if(localStorage.getItem(dyMarkKey())===p)localStorage.removeItem(dyMarkKey())}catch(e){}}).catch(function(){})}
 /* --- Pantalla --- */
-function dyOpen(){$("diary").className="";DY.month=dyMonthOf(dyNowISO());dyLoad().then(function(){dyDraw();dyAuto()});dyMarkFlush();dyPushUI()}
+function dySrv(){if(!window.FBX||!FBX.diaryStatus)return Promise.resolve(DY.srv||null);return FBX.diaryStatus().then(function(s){DY.srv=s;try{localStorage.setItem("statsCurlingDiarySrv_"+dyUid(),JSON.stringify(s))}catch(e){}return s}).catch(function(){if(!DY.srv){try{DY.srv=JSON.parse(localStorage.getItem("statsCurlingDiarySrv_"+dyUid())||"null")}catch(e){}}return DY.srv})}
+function dyElse(){var t=dyNowISO();return!DY.E[t]&&DY.srv&&DY.srv.last===t}
+function dyOpen(){$("diary").className="";DY.month=dyMonthOf(dyNowISO());dyLoad().then(function(){dyDraw();return dySrv()}).then(function(){dyDraw();dyAuto()});dyMarkFlush();dyPushUI()}
 function dyClose(){dyRecStop(true);$("diary").className="hide";fmDraw()}
 function dyStatus(){var t=dyNowISO(),h=new Date().getHours(),e=DY.E[t];
  if(e)return{c:"ok",t:"✓ Diario de hoy rellenado. ¡Hasta mañana!"};
+ if(dyElse())return{c:"ok",t:"✓ Hoy ya lo has rellenado en otro dispositivo."};
  if(h<DY_FROM)return{c:"wait",t:"Hoy podrás rellenarlo de 18:00 a 24:00."};
  return{c:"todo",t:"Pendiente: tienes hasta las 24:00 para rellenarlo."}}
-function dyCard(){var b=$("fmdys");if(!b)return;dyLoad().then(function(){var s=dyStatus();b.textContent=s.t;b.className="dyst dy-"+s.c});dyMarkFlush()}
+function dyCard(){var b=$("fmdys");if(!b)return;var paint=function(){var s=dyStatus();b.textContent=s.t;b.className="dyst dy-"+s.c};dyLoad().then(function(){paint();return dySrv()}).then(paint);dyMarkFlush()}
 function dyDraw(){var t=dyNowISO(),h=new Date().getHours(),e=DY.E[t],box=$("dytoday");
  $("dydate").textContent=new Date().toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,function(c){return c.toUpperCase()});
  if(e){box.innerHTML='<div class="dydone">'+dyFace(e.mood,64)+'<div><b>Diario de hoy guardado</b><div class="hm">'+DY_M[e.mood].t+(e.curl?' · 🥌 Día de curling':'')+(e.text?' · 📝 nota':'')+(e.audio?' · 🎤 nota de voz':'')+'</div><div class="hm">Podrás volver a escribir mañana a partir de las 18:00.</div></div></div>'}
+ else if(dyElse()){box.innerHTML='<div class="dydone"><div style="font-size:40px">📱</div><div><b>Hoy ya has rellenado tu diario en otro dispositivo.</b><div class="hm">Tus notas se quedan en ese dispositivo y aquí no se pueden ver. Usa siempre el mismo dispositivo para tu diario, o junta los dos con «Copia de seguridad» y «Recuperar copia».</div></div></div>'}
  else if(h<DY_FROM){box.innerHTML='<div class="dywait">🕕 El diario de hoy se abre a las <b>18:00</b> y puedes rellenarlo hasta las <b>24:00</b>.</div>'}
  else dyForm();
  dyMonth()}
@@ -2706,12 +2710,12 @@ function dyDictate(){var R=dySR();if(!R)return;if(DY.sr){DY.sr.stop();return}var
  r.onend=function(){DY.sr=null;if($("dysr")){$("dysr").textContent="🗣️ Dictar";$("dysr").classList.remove("on")}};r.onerror=function(){if($("dyrecs"))$("dyrecs").textContent="No se ha podido usar el dictado."};
  r.start();$("dysr").textContent="⏹️ Parar dictado";$("dysr").classList.add("on")}
 /* Guardar */
-function dySave(){var t=dyNowISO();if(new Date().getHours()<DY_FROM){dyDraw();return}if(DY.E[t]){dyDraw();return}
+function dySave(){var t=dyNowISO();if(new Date().getHours()<DY_FROM){dyDraw();return}if(DY.E[t]){dyDraw();return}if(!DY.chkd){$("dysave").disabled=true;dySrv().then(function(){if(dyElse()){dyDraw();return}DY.chkd=true;if($("dysave"))$("dysave").disabled=false;dySave()});return}DY.chkd=false;
  if(!DY.mood){$("dymsg").textContent="Elige primero cómo te sientes hoy.";return}if(DY.rec){$("dymsg").textContent="Para la grabación antes de guardar.";return}
  var e={k:dyUid()+"|"+t,uid:dyUid(),date:t,mood:DY.mood,curl:!!DY.curl,text:(DY.text||"").trim(),audio:DY.audio||null,dur:DY.dur||0,at:Date.now()};
  $("dysave").disabled=true;
  dyPut(e).then(function(){DY.E[t]=e;DY.mood=0;DY.curl=false;DY.text="";DY.audio=null;DY.dur=0;DY.open={};
-  try{localStorage.setItem(dyMarkKey(),t)}catch(x){}dyMarkFlush();dyDraw();if(dyIsLastDay(t))dySend(dyMonthOf(t),true)})
+  try{localStorage.setItem(dyMarkKey(),t)}catch(x){}dyMarkFlush();dyDraw();if(dyIsLastDay(t)){if(DY.srv&&DY.srv.m){var mm=dyMonthOf(t);DY.srv.m[mm]=Math.max(dySrvN(mm),dyStats(mm).filled)}if(dyShare(dyMonthOf(t))>=0.5)dySend(dyMonthOf(t),true)}})
  .catch(function(err){$("dysave").disabled=false;$("dymsg").textContent="No se ha podido guardar en este dispositivo: "+((err&&err.message)||err)})}
 /* --- Resumen del mes --- */
 function dyStats(m){var dim=dyDaysIn(m),now=dyNowISO(),el=m<dyMonthOf(now)?dim:(m===dyMonthOf(now)?+now.slice(8):0),S={n:[0,0,0,0,0],c:[0,0,0,0,0],filled:0,curl:0,el:el,E:[]};
@@ -2726,6 +2730,7 @@ function dyMonth(){var m=DY.month,S=dyStats(m),b=$("dymonth"),cur=dyMonthOf(dyNo
  b.innerHTML='<div class="dymh"><button class="tbtn" id="dympv">◀</button><b>'+dyMonthTxt(m).replace(/^./,function(c){return c.toUpperCase()})+'</b><button class="tbtn" id="dymnx"'+(m>=cur?' disabled':'')+'>▶</button></div>'+
   '<div class="hm">'+S.filled+(S.filled===1?' día rellenado':' días rellenados')+(S.el?' de '+S.el:'')+(S.miss?' · '+S.miss+' sin rellenar':'')+'</div>'+bar(S.n,S.filled)+
   '<div class="lbl">🥌 Días de curling: '+S.curl+'</div>'+(S.curl?bar(S.c,S.curl):'<div class="hm">Ningún día de curling registrado este mes.</div>')+cal+
+  (dyShare(m)<1?'<div class="dyshare">📱 Este dispositivo tiene <b>'+S.filled+'</b> de los <b>'+dySrvN(m)+'</b> días que has rellenado este mes; el resto están en otro dispositivo. Para tener tu diario completo en uno solo, usa «Copia de seguridad» en el otro y «Recuperar copia» aquí.</div>':'')+
   '<div class="lbl">Tus días</div><div id="dylist"></div>'+
   (S.filled?'<button id="dysend" style="margin-top:10px">📧 Enviarme el informe de este mes</button><div class="xt" id="dysendm"></div>':'');
  $("dympv").onclick=function(){DY.month=dyPrevMonth(DY.month);dyMonth()};$("dymnx").onclick=function(){if(DY.month<cur){DY.month=dyPrevMonth(DY.month,-1);dyMonth()}};
@@ -2804,11 +2809,14 @@ function dySend(m,auto){var msg=$("dysendm"),say=function(t){if(msg&&DY.month===
  .then(function(j){DY.busy=false;if(j&&j.ok&&j.mailed){var L=dySent();if(L.indexOf(m)<0){L.push(m);try{localStorage.setItem(dySentKey(),JSON.stringify(L.slice(-24)))}catch(e){}}say("✓ Enviado a tu correo.")}else say("No se ha podido enviar: "+((j&&j.error)||"respuesta no válida")+". Se volverá a intentar.")})
  .catch(function(e){DY.busy=false;say("No se ha podido enviar ("+((e&&e.message)||e)+"). Se volverá a intentar.")})}
 // Meses ya terminados con días guardados que aún no se han enviado (los dos últimos)
+function dySrvN(m){var s=DY.srv;return s&&s.m&&+s.m[m]||0}
+function dyShare(m){var n=dySrvN(m),f=dyStats(m).filled;return n?f/n:1}
+// Solo envía el informe automático el dispositivo que tiene al menos la mitad de los días del mes
 function dyAuto(){var cur=dyMonthOf(dyNowISO()),sent=dySent(),now=dyNowISO();
- var todo=[dyPrevMonth(cur),dyPrevMonth(cur,2)].filter(function(m){return sent.indexOf(m)<0&&dyStats(m).filled});
- if(dyIsLastDay(now)&&DY.E[now]&&sent.indexOf(cur)<0)todo.push(cur);
+ var todo=[dyPrevMonth(cur),dyPrevMonth(cur,2)].filter(function(m){return sent.indexOf(m)<0&&dyStats(m).filled&&dyShare(m)>=0.5});
+ if(dyIsLastDay(now)&&DY.E[now]&&sent.indexOf(cur)<0&&dyShare(cur)>=0.5)todo.push(cur);
  return todo.reduce(function(p,m){return p.then(function(){return dySend(m,true)})},Promise.resolve())}
-function dyBg(){if(!window.indexedDB)return;dyLoad().then(function(){dyAuto()});dyMarkFlush()}
+function dyBg(){if(!window.indexedDB)return;dyLoad().then(function(){return dySrv()}).then(function(){dyAuto()});dyMarkFlush()}
 /* --- Avisos (notificaciones de la app) --- */
 function dyPushKey(){return"statsCurlingPush_"+dyUid()}
 function dyPushUI(){var b=$("dypush");if(!b)return;var ok=false;try{ok=localStorage.getItem(dyPushKey())==="1"}catch(e){}
@@ -3330,7 +3338,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v45";
+const APPV="v46";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
@@ -3378,6 +3386,7 @@ window.FBX={
  listBench:async()=>{const u=auth.currentUser,qs=await getDocs(collection(db,"users",u.uid,"bench")),L=[];qs.forEach(s=>{const x=s.data();delete x.createdAt;L.push(x)});return L},
  diaryMark:async(day)=>{const u=auth.currentUser;if(!u)throw new Error("sin-sesion");const ref=doc(db,"users",u.uid),s=await getDoc(ref);const d=s.exists()?s.data():{};if(d.diaryLast===day)return;
   const v={diaryLast:day};v["diaryM."+day.slice(0,7)]=increment(1);await updateDoc(ref,v)},
+ diaryStatus:async()=>{const u=auth.currentUser;if(!u)throw new Error("sin-sesion");const s=await getDoc(doc(db,"users",u.uid));const d=s.exists()?s.data():{};const m=Object.assign({},d.diaryM||{});Object.keys(d).forEach(k=>{if(k.indexOf("diaryM.")===0)m[k.slice(7)]=d[k]});return{last:d.diaryLast||"",m:m}},
  pushOn:async()=>{const u=auth.currentUser;if(!u)throw new Error("sin-sesion");const c=await getDoc(doc(db,"config","app"));const vk=c.exists()&&c.data().vapid;if(!vk)throw new Error("el administrador aún no ha configurado los avisos");
   const M=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js");if(!(await M.isSupported()))throw new Error("este navegador no admite avisos");
   const reg=await navigator.serviceWorker.ready;const tk=await M.getToken(M.getMessaging(app),{vapidKey:vk,serviceWorkerRegistration:reg});if(!tk)throw new Error("sin-token");
