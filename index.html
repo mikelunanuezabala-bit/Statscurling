@@ -154,6 +154,17 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 #fed{position:fixed;inset:0;z-index:180;background:rgba(10,20,40,.45);overflow:auto;padding:14px}#fed.hide{display:none}#fed .fedbox{display:block;max-width:560px;background:var(--bg);border-radius:14px;padding:14px;margin:0 auto}#fed .fedbox .card{margin-top:10px}
 .fmi{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.fmic{font-size:26px;line-height:1.1}.fmtx{flex:1;min-width:0}.fmh{margin-top:16px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
 .fmttl{display:flex;align-items:center;gap:8px}.fmttl img{width:26px;height:26px}img.hic{object-fit:contain}
+#eqv{position:fixed;inset:0;z-index:155;background:var(--bg);overflow:auto}#eqv.hide{display:none}#eqv .pzbar{position:sticky;top:0;z-index:2}
+.fmeq{background:linear-gradient(135deg,#eef4ff,#f7fbff);border-color:#a9c4ef}.fmeq .fmbmt{color:#1f4f9e}
+.eqtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:10px;border-bottom:2px solid var(--bd);position:sticky;top:52px;background:var(--bg);z-index:1}.eqtabs button{border:0;background:none;padding:12px 2px;font-weight:600;font-size:13.5px;color:var(--mu);border-bottom:3px solid transparent;margin-bottom:-2px}.eqtabs button.on{color:#d62839;border-bottom-color:#d62839}
+.eqh{font-weight:700;font-size:16px;margin-bottom:6px}.eqh small{font-weight:400;color:var(--mu);font-size:13px}
+.eqg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}.eqg input{margin:0}
+.eqsc{overflow-x:auto}.eqt{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}.eqt th{font-size:12px;color:var(--mu);text-align:left;padding:6px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}.eqt td{padding:6px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.eqx{min-height:32px;min-width:32px;padding:0 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card)}
+.eqres td{vertical-align:top}.eqv{font-size:20px;font-weight:800;color:var(--tx)}.eqv.pos{color:#1f6feb}.eqv.neg{color:#d62839}.eqe{color:var(--mu);font-size:13px}
+.eqchips{margin-top:10px}.eqfix{font-size:14px;padding:6px 0;color:#11643a;font-weight:600}.eqfix small{color:var(--mu);font-weight:400}.eqme{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0}.eqme input{width:20px;height:20px;margin:0}
+.eqgrp{border:1px solid var(--bd);border-radius:10px;padding:6px 10px;margin-top:8px}.eqgrp summary{font-weight:600;cursor:pointer;padding:4px 0}.eqgrp summary small{color:var(--mu);font-weight:400}
+.eqp{display:flex;gap:10px;align-items:center;padding:7px 2px;font-size:14px;border-top:1px solid var(--bd)}.eqp input{width:20px;height:20px;margin:0;flex:none}.eqp small{color:var(--mu)}.eqp.hide{display:none}
 #diary{position:fixed;inset:0;z-index:155;background:var(--bg);overflow:auto}#diary.hide{display:none}#diary .pzbar{position:sticky;top:0;z-index:2}
 .fmdy{margin-top:10px;background:linear-gradient(135deg,#eaf7ef,#f5fbff);border-color:#9fd8b5}.fmdyt{font-weight:700;font-size:17px;color:#0e6b45}
 .dyst{margin-top:8px;font-size:13.5px;font-weight:600;border-radius:8px;padding:6px 10px;background:#f1f3f6}.dyst:empty{display:none}.dy-ok{background:#e3f6ea;color:#11643a}.dy-todo{background:#fff1d6;color:#8a5a00}.dy-wait{background:#eef2f7;color:#425466}
@@ -438,8 +449,8 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <div class="gor">o con correo y contraseña</div>
   <div class="lbl">Nombre y apellidos</div><input id="gr-name" autocomplete="name"><div class="lbl">Club o federación</div><input id="gr-club" placeholder="Ej.: FEDHIELO"><div class="lbl">Función</div><select id="gr-role"><option value="">Función…</option><option>Técnico/a</option><option>Jugador/a</option><option>Estadístico/a</option><option>Otro</option></select><div class="lbl">Correo electrónico</div><input id="gr-mail" type="email" autocomplete="email" inputmode="email"><div class="lbl">Contraseña (mínimo 6 caracteres)</div><input id="gr-pass" type="password" autocomplete="new-password"><label class="gchk"><input type="checkbox" id="gr-ok"> He leído y acepto el aviso de privacidad</label><details class="gpriv"><summary>Aviso de privacidad</summary><div>
 <p><b>Responsable:</b> Mikel Unanue Zabala · mikel.unanue.zabala@gmail.com</p>
-<p><b>Para qué se usan tus datos:</b> (1) gestionar tu cuenta y tu acceso a Estadísticas y competición y al Benchmark (solicitud, aprobación, plan y fecha de acceso); (2) saber quién usa la aplicación y cómo (estadísticas de uso); (3) guardar tus benchmarks, mostrarte tu evolución y enviarte por correo tu informe PDF acumulado cada vez que envías uno; (4) el seguimiento deportivo y la planificación del Plan Nacional por parte del responsable y del equipo técnico de la Federación Española de Deportes de Hielo (FEDHIELO); (5) <b>Mi diario</b>: recordarte a las 20:00 (por correo y, si los activas, con avisos de la app) que lo rellenes, enviarte cada mes tu informe personal y que el responsable sepa cuántos días al mes lo rellena cada persona.</p>
-<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, foto de perfil y logo para los informes (solo si los subes), fechas de alta, de aceptación de este aviso y de último acceso, plan y fecha de acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. Del <b>Benchmark</b>: lugar, fecha, rotación, auxiliares, medición, repeticiones y resultados. De <b>Mi diario</b>: solo la fecha del último día rellenado, el número de días rellenados cada mes y, si activas los avisos, un código del dispositivo para enviártelos. No se guardan ni la ubicación ni la dirección IP.</p>
+<p><b>Para qué se usan tus datos:</b> (1) gestionar tu cuenta y tu acceso a Estadísticas y competición y al Benchmark (solicitud, aprobación, plan y fecha de acceso); (2) saber quién usa la aplicación y cómo (estadísticas de uso); (3) guardar tus benchmarks, mostrarte tu evolución y enviarte por correo tu informe PDF acumulado cada vez que envías uno; (4) el seguimiento deportivo y la planificación del Plan Nacional por parte del responsable y del equipo técnico de la Federación Española de Deportes de Hielo (FEDHIELO); (5) <b>Mi diario</b>: recordarte a las 20:00 (por correo y, si los activas, con avisos de la app) que lo rellenes, enviarte cada mes tu informe personal y que el responsable sepa cuántos días al mes lo rellena cada persona; (6) <b>Equivalencias</b>: guardar las calibraciones y enviarlas al administrador y a las personas que elijas. Para poder elegirlas, las personas del Plan Nacional ven el <b>nombre, el club y la función</b> de las demás (nunca su correo).</p>
+<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, foto de perfil y logo para los informes (solo si los subes), fechas de alta, de aceptación de este aviso y de último acceso, plan y fecha de acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. Del <b>Benchmark</b>: lugar, fecha, rotación, auxiliares, medición, repeticiones y resultados. De <b>Equivalencias</b>: los nombres, tiempos, rotaciones y posiciones que registres, el equipo, la fecha y a quién lo envías. De <b>Mi diario</b>: solo la fecha del último día rellenado, el número de días rellenados cada mes y, si activas los avisos, un código del dispositivo para enviártelos. No se guardan ni la ubicación ni la dirección IP.</p>
 <p><b>Lo que no sale de tu dispositivo:</b> los partidos, estadísticas, competiciones, pizarras, fotos y vídeos de Estadísticas y de la Pizarra se quedan solo en tu dispositivo. La Pizarra no necesita cuenta. El <b>contenido de Mi diario</b> (cómo te sientes, si has hecho curling, tus textos y audios) también se queda solo en tu dispositivo: nadie más puede verlo. Tu informe mensual se genera en tu dispositivo y se envía a tu correo, y la copia se borra al momento de la cuenta de envío de la app.</p>
 <p><b>Quién los ve:</b> tú (tus benchmarks e informes), el responsable y los técnicos y técnicas de la <b>FEDHIELO</b> que participan en el Plan Nacional, que los usan solo para el seguimiento deportivo, con deber de confidencialidad. Aparte de ellos, no se ceden a terceros, no se publican y no se usan con fines comerciales ni publicitarios.</p>
 <p><b>Base legal:</b> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras (sin que afecte a lo tratado antes).</p>
@@ -456,8 +467,8 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <h2>Completa tu solicitud</h2><div class="xt">Cuenta: <b id="gp-mail"></b></div>
   <div class="lbl">Nombre y apellidos</div><input id="gp-name" autocomplete="name"><div class="lbl">Club o federación</div><input id="gp-club" placeholder="Ej.: FEDHIELO"><div class="lbl">Función</div><select id="gp-role"><option value="">Función…</option><option>Técnico/a</option><option>Jugador/a</option><option>Estadístico/a</option><option>Otro</option></select><label class="gchk"><input type="checkbox" id="gp-ok"> He leído y acepto el aviso de privacidad</label><details class="gpriv"><summary>Aviso de privacidad</summary><div>
 <p><b>Responsable:</b> Mikel Unanue Zabala · mikel.unanue.zabala@gmail.com</p>
-<p><b>Para qué se usan tus datos:</b> (1) gestionar tu cuenta y tu acceso a Estadísticas y competición y al Benchmark (solicitud, aprobación, plan y fecha de acceso); (2) saber quién usa la aplicación y cómo (estadísticas de uso); (3) guardar tus benchmarks, mostrarte tu evolución y enviarte por correo tu informe PDF acumulado cada vez que envías uno; (4) el seguimiento deportivo y la planificación del Plan Nacional por parte del responsable y del equipo técnico de la Federación Española de Deportes de Hielo (FEDHIELO); (5) <b>Mi diario</b>: recordarte a las 20:00 (por correo y, si los activas, con avisos de la app) que lo rellenes, enviarte cada mes tu informe personal y que el responsable sepa cuántos días al mes lo rellena cada persona.</p>
-<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, foto de perfil y logo para los informes (solo si los subes), fechas de alta, de aceptación de este aviso y de último acceso, plan y fecha de acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. Del <b>Benchmark</b>: lugar, fecha, rotación, auxiliares, medición, repeticiones y resultados. De <b>Mi diario</b>: solo la fecha del último día rellenado, el número de días rellenados cada mes y, si activas los avisos, un código del dispositivo para enviártelos. No se guardan ni la ubicación ni la dirección IP.</p>
+<p><b>Para qué se usan tus datos:</b> (1) gestionar tu cuenta y tu acceso a Estadísticas y competición y al Benchmark (solicitud, aprobación, plan y fecha de acceso); (2) saber quién usa la aplicación y cómo (estadísticas de uso); (3) guardar tus benchmarks, mostrarte tu evolución y enviarte por correo tu informe PDF acumulado cada vez que envías uno; (4) el seguimiento deportivo y la planificación del Plan Nacional por parte del responsable y del equipo técnico de la Federación Española de Deportes de Hielo (FEDHIELO); (5) <b>Mi diario</b>: recordarte a las 20:00 (por correo y, si los activas, con avisos de la app) que lo rellenes, enviarte cada mes tu informe personal y que el responsable sepa cuántos días al mes lo rellena cada persona; (6) <b>Equivalencias</b>: guardar las calibraciones y enviarlas al administrador y a las personas que elijas. Para poder elegirlas, las personas del Plan Nacional ven el <b>nombre, el club y la función</b> de las demás (nunca su correo).</p>
+<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, foto de perfil y logo para los informes (solo si los subes), fechas de alta, de aceptación de este aviso y de último acceso, plan y fecha de acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. Del <b>Benchmark</b>: lugar, fecha, rotación, auxiliares, medición, repeticiones y resultados. De <b>Equivalencias</b>: los nombres, tiempos, rotaciones y posiciones que registres, el equipo, la fecha y a quién lo envías. De <b>Mi diario</b>: solo la fecha del último día rellenado, el número de días rellenados cada mes y, si activas los avisos, un código del dispositivo para enviártelos. No se guardan ni la ubicación ni la dirección IP.</p>
 <p><b>Lo que no sale de tu dispositivo:</b> los partidos, estadísticas, competiciones, pizarras, fotos y vídeos de Estadísticas y de la Pizarra se quedan solo en tu dispositivo. La Pizarra no necesita cuenta. El <b>contenido de Mi diario</b> (cómo te sientes, si has hecho curling, tus textos y audios) también se queda solo en tu dispositivo: nadie más puede verlo. Tu informe mensual se genera en tu dispositivo y se envía a tu correo, y la copia se borra al momento de la cuenta de envío de la app.</p>
 <p><b>Quién los ve:</b> tú (tus benchmarks e informes), el responsable y los técnicos y técnicas de la <b>FEDHIELO</b> que participan en el Plan Nacional, que los usan solo para el seguimiento deportivo, con deber de confidencialidad. Aparte de ellos, no se ceden a terceros, no se publican y no se usan con fines comerciales ni publicitarios.</p>
 <p><b>Base legal:</b> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras (sin que afecte a lo tratado antes).</p>
@@ -543,6 +554,11 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
    <div class="hm" id="fmbms"></div>
    <button class="big" id="fmbmgo" style="margin-top:10px">Entrar en el Benchmark</button>
   </div>
+  <div class="card fmbm fmeq" id="fmeq">
+   <div class="fmbmt">📐 Equivalencias</div>
+   <div class="hm">Calibra a un jugador de referencia y compara con él al resto del equipo: ajuste en décimas para in-turn y out-turn y back a hog por zona. Guárdalo y envíalo al equipo técnico y a los jugadores.</div>
+   <button class="big" id="fmeqgo" style="margin-top:10px">Entrar en Equivalencias</button>
+  </div>
   <div class="fmsec">🎓 Formación</div>
   <div id="fmclass" class="hide"></div>
   <div id="fmrec" class="hide"></div>
@@ -564,6 +580,15 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
   <div class="card dypriv">🔒 <b>Tu diario es privado.</b> Lo que escribes y grabas se guarda solo en este dispositivo: no llega a ningún servidor, ni al equipo técnico ni al administrador. Al servidor solo llega que hoy lo has rellenado (para no enviarte el aviso de las 20:00). El último día de cada mes recibirás en tu correo el resumen del mes en PDF.
    <div class="row" style="margin-top:8px"><button id="dybak">💾 Copia de seguridad</button><button id="dyrest">📂 Recuperar copia</button></div><input type="file" id="dyrestf" accept=".json,application/json" class="hide"><div class="xt" id="dybakm">Si cambias de móvil o borras los datos del navegador, el diario se pierde: haz una copia de vez en cuando.</div>
   </div>
+  <div class="xt" style="margin-top:14px">© 2026 Mikel Unanue. Todos los derechos reservados.</div>
+ </div>
+</div>
+<div id="eqv" class="hide">
+ <div class="pzbar"><button id="eqback" title="Volver">◀</button><b style="flex:1">📐 Equivalencias</b></div>
+ <div class="bmin">
+  <div class="eqtabs"><button id="eqt1">1 · Calibración</button><button id="eqt2">2 · Jugadores</button><button id="eqt3">3 · Resultados</button><button id="eqt4">📁 Guardadas</button></div>
+  <div class="hm" style="margin:8px 2px">Equipo de 5: el jugador 0 de referencia y cuatro jugadores más. En cada tiro se anota también dónde se queda la piedra. Mismo hielo y mismas condiciones para todos.</div>
+  <section id="eqp1"></section><section id="eqp2" class="hide"></section><section id="eqp3" class="hide"></section><section id="eqp4" class="hide"></section>
   <div class="xt" style="margin-top:14px">© 2026 Mikel Unanue. Todos los derechos reservados.</div>
  </div>
 </div>
@@ -646,8 +671,8 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  <div class="row" style="margin-top:8px"><button id="avno">Cancelar</button><button id="avok" class="pri">Guardar</button></div>
  <details class="gpriv" style="margin-top:12px"><summary>🔒 Aviso de privacidad</summary><div>
 <p><b>Responsable:</b> Mikel Unanue Zabala · mikel.unanue.zabala@gmail.com</p>
-<p><b>Para qué se usan tus datos:</b> (1) gestionar tu cuenta y tu acceso a Estadísticas y competición y al Benchmark (solicitud, aprobación, plan y fecha de acceso); (2) saber quién usa la aplicación y cómo (estadísticas de uso); (3) guardar tus benchmarks, mostrarte tu evolución y enviarte por correo tu informe PDF acumulado cada vez que envías uno; (4) el seguimiento deportivo y la planificación del Plan Nacional por parte del responsable y del equipo técnico de la Federación Española de Deportes de Hielo (FEDHIELO); (5) <b>Mi diario</b>: recordarte a las 20:00 (por correo y, si los activas, con avisos de la app) que lo rellenes, enviarte cada mes tu informe personal y que el responsable sepa cuántos días al mes lo rellena cada persona.</p>
-<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, foto de perfil y logo para los informes (solo si los subes), fechas de alta, de aceptación de este aviso y de último acceso, plan y fecha de acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. Del <b>Benchmark</b>: lugar, fecha, rotación, auxiliares, medición, repeticiones y resultados. De <b>Mi diario</b>: solo la fecha del último día rellenado, el número de días rellenados cada mes y, si activas los avisos, un código del dispositivo para enviártelos. No se guardan ni la ubicación ni la dirección IP.</p>
+<p><b>Para qué se usan tus datos:</b> (1) gestionar tu cuenta y tu acceso a Estadísticas y competición y al Benchmark (solicitud, aprobación, plan y fecha de acceso); (2) saber quién usa la aplicación y cómo (estadísticas de uso); (3) guardar tus benchmarks, mostrarte tu evolución y enviarte por correo tu informe PDF acumulado cada vez que envías uno; (4) el seguimiento deportivo y la planificación del Plan Nacional por parte del responsable y del equipo técnico de la Federación Española de Deportes de Hielo (FEDHIELO); (5) <b>Mi diario</b>: recordarte a las 20:00 (por correo y, si los activas, con avisos de la app) que lo rellenes, enviarte cada mes tu informe personal y que el responsable sepa cuántos días al mes lo rellena cada persona; (6) <b>Equivalencias</b>: guardar las calibraciones y enviarlas al administrador y a las personas que elijas. Para poder elegirlas, las personas del Plan Nacional ven el <b>nombre, el club y la función</b> de las demás (nunca su correo).</p>
+<p><b>Qué datos:</b> nombre y apellidos, club o federación, función, correo electrónico, foto de perfil y logo para los informes (solo si los subes), fechas de alta, de aceptación de este aviso y de último acceso, plan y fecha de acceso, y datos de uso: número de aperturas, días con actividad y, de cada dispositivo (identificado con un código anónimo), su tipo (por ejemplo Android o Windows), el navegador y si la app está instalada. Del <b>Benchmark</b>: lugar, fecha, rotación, auxiliares, medición, repeticiones y resultados. De <b>Equivalencias</b>: los nombres, tiempos, rotaciones y posiciones que registres, el equipo, la fecha y a quién lo envías. De <b>Mi diario</b>: solo la fecha del último día rellenado, el número de días rellenados cada mes y, si activas los avisos, un código del dispositivo para enviártelos. No se guardan ni la ubicación ni la dirección IP.</p>
 <p><b>Lo que no sale de tu dispositivo:</b> los partidos, estadísticas, competiciones, pizarras, fotos y vídeos de Estadísticas y de la Pizarra se quedan solo en tu dispositivo. La Pizarra no necesita cuenta. El <b>contenido de Mi diario</b> (cómo te sientes, si has hecho curling, tus textos y audios) también se queda solo en tu dispositivo: nadie más puede verlo. Tu informe mensual se genera en tu dispositivo y se envía a tu correo, y la copia se borra al momento de la cuenta de envío de la app.</p>
 <p><b>Quién los ve:</b> tú (tus benchmarks e informes), el responsable y los técnicos y técnicas de la <b>FEDHIELO</b> que participan en el Plan Nacional, que los usan solo para el seguimiento deportivo, con deber de confidencialidad. Aparte de ellos, no se ceden a terceros, no se publican y no se usan con fines comerciales ni publicitarios.</p>
 <p><b>Base legal:</b> tu consentimiento, que das al marcar la casilla y puedes retirar cuando quieras (sin que afecte a lo tratado antes).</p>
@@ -2358,7 +2383,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v47",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v48",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2563,13 +2588,13 @@ function fmSaveCache(){try{localStorage.setItem(fmKey(),JSON.stringify({items:FM
 function fmAdmin(){return!!GATE.ADM}
 function fmAud(){var r=(FM.d&&FM.d.role)||"";return r==="Jugador/a"?"dep":(r==="Técnico/a"||r==="Estadístico/a")?"tec":""}
 function fmVisible(x){if(fmAdmin())return true;var a=x.aud||"all";return a==="all"||a===fmAud()}
-function formEnter(u,d){FM.u=u;FM.d=d||{};DY.u=u;DY.d=d||{};$("form").className="";avPaint();fmLoadCache();fmDraw();fmSync();if(FM.openBench){FM.openBench=false;fmBench()}else if(FM.openDiary){FM.openDiary=false;dyOpen()}else dyBg()}
+function formEnter(u,d){FM.u=u;FM.d=d||{};DY.u=u;DY.d=d||{};EQ.u=u;EQ.d=d||{};EQ.dir=null;EQ.hist=null;$("form").className="";avPaint();fmLoadCache();fmDraw();fmSync();if(FM.openBench){FM.openBench=false;fmBench()}else if(FM.openDiary){FM.openDiary=false;dyOpen()}else dyBg()}
 function fmBench(){$("form").className="hide";benchEnter(FM.u,FM.d)}
 function fmBmStats(){var L=[];try{L=JSON.parse(localStorage.getItem("statsCurlingBench_"+(FM.u?FM.u.uid:"x"))||"[]")}catch(e){}
  if(!L.length)return"Aún no has registrado ningún benchmark.";var r=0,s=0;L.forEach(function(b){r+=b.reps||0;s+=(b.n1||0)*50+(b.n2||0)*100});
  return L.length+(L.length===1?" benchmark":" benchmarks")+" · "+r+" repeticiones · media "+(r?String(Math.round(s/r*10)/10).replace(".",","):"0")+" %"}
 $("fmbmgo").onclick=fmBench;
-function formClose(){$("form").className="hide";$("fed").className="hide";if($("diary"))$("diary").className="hide"}
+function formClose(){$("form").className="hide";$("fed").className="hide";if($("diary"))$("diary").className="hide";if($("eqv"))$("eqv").className="hide"}
 function fmSync(){if(!window.FBX||!FBX.formList)return;Promise.all([FBX.formList(),FBX.config().catch(function(){return{}})]).then(function(r){FM.items=r[0]||[];var c=r[1]||{};FM.cfg={classroomUrl:c.classroomUrl||"",classroomCode:c.classroomCode||"",classroomName:c.classroomName||"",vapid:c.vapid||""};fmSaveCache();fmDraw()}).catch(function(e){$("fmmsg").textContent=FM.items.length?"Sin conexión: se muestran los contenidos guardados en este dispositivo.":"No se han podido cargar los contenidos. Revisa la conexión."})}
 function fmWeak(){var L=[];try{L=JSON.parse(localStorage.getItem("statsCurlingBench_"+(FM.u?FM.u.uid:"x"))||"[]")}catch(e){}var by={};L.forEach(function(b){if(!b.reps)return;var o=by[b.meas]||(by[b.meas]={r:0,s:0});o.r+=b.reps;o.s+=(b.n1||0)*50+(b.n2||0)*100});
  return Object.keys(by).map(function(k){return{m:k,mean:by[k].s/by[k].r}}).filter(function(o){return o.mean<75}).sort(function(a,b){return a.mean-b.mean}).slice(0,3)}
@@ -2848,6 +2873,177 @@ $("fmdygo").onclick=dyOpen;
 // Abrir el diario desde la notificación (…#diario)
 (function(){if(location.hash==="#diario"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}FM.openDiary=true;setTimeout(function(){if(window.GATE)GATE.go("form")},300)}})();
 window.addEventListener("hashchange",function(){if(location.hash!=="#diario")return;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(window.FM&&FM.u&&$("form").className!=="hide"){dyOpen()}else{FM.openDiary=true;if(window.GATE)GATE.go("form")}});
+/* ---------- Equivalencias (Plan Nacional) ----------
+   Calibración del jugador 0 y comparación de otros cuatro jugadores (in-turn y out-turn por separado).
+   Modelo: distancia proporcional al cuadrado de la velocidad (aproximación, no dato medido). */
+var EQ={u:null,d:{},dir:null,hist:null,sel:{},busy:false};
+var EQ_D=28.35,EQ_HH=21.95,EQ_TL={in:"In-turn",out:"Out-turn"};
+var EQ_Z=[["Guardia 1",22.71],["Guardia 2",24.24],["Guardia 3",25.76],["Top 12",26.52],["Top 8",27.13],["Top 4",27.74],["T-line",28.35],["Back 4",28.96],["Back 8",29.57],["Back 12 / back line",30.18]];
+function eqNew(){return{k:0,cur:1,tab:1,zt:"in",names:["Jugador 0","Jugador 1","Jugador 2","Jugador 3","Jugador 4"],shots:[[],[],[],[],[]],done:[false,false,false,false,false]}}
+var EQS=eqNew();
+function eqKey(){return"statsCurlingEq_"+((EQ.u&&EQ.u.uid)||(GATE.cache()||{}).uid||"x")}
+function eqLoad(){EQS=eqNew();try{var t=localStorage.getItem(eqKey());if(t)EQS=Object.assign(EQS,JSON.parse(t))}catch(e){}}
+function eqSave(){try{localStorage.setItem(eqKey(),JSON.stringify(EQS))}catch(e){}}
+function eqF(n,d){return n.toFixed(d==null?2:d).replace(".",",")}
+function eqSg(n){var r=Math.round(n*10)/10;return r>0?"+"+eqF(r,1):r<0?"−"+eqF(-r,1):eqF(0,1)}
+function eqMean(a){return a.reduce(function(x,y){return x+y},0)/a.length}
+function eqDz(s){return EQ_Z[s.z][1]}
+/* --- Cálculo --- */
+function eqModel(t,S){S=S||EQS;var a=S.shots[0].filter(function(s){return s.t===t});if(!a.length)return null;
+ return{B0:eqMean(a.map(function(s){return s.bh/Math.sqrt(EQ_D/eqDz(s))})),K:eqMean(a.map(function(s){return s.hh/(Math.sqrt(eqDz(s))-Math.sqrt(eqDz(s)-EQ_HH))})),R0:eqMean(a.map(function(s){return s.r})),m:a.length}}
+function eqAdj(pi,t,M,S){S=S||EQS;var a=S.shots[pi].filter(function(s){return s.t===t}),res=a.map(function(s){return s.bh-M.B0*Math.sqrt(EQ_D/eqDz(s))-0.1*S.k*(s.r-M.R0)});
+ if(!res.length)return{m:0};var m=res.length,mu=eqMean(res),err=null;
+ if(m>1)err=Math.sqrt(res.reduce(function(x,y){return x+(y-mu)*(y-mu)},0)/(m-1))/Math.sqrt(m)/0.1;
+ return{m:m,n:-mu/0.1,err:err,rot:eqMean(a.map(function(s){return s.r}))}}
+function eqResults(S){S=S||EQS;var Ms={in:eqModel("in",S),out:eqModel("out",S)},R={M:Ms,P:{}};
+ [1,2,3,4].forEach(function(pi){R.P[pi]={};["in","out"].forEach(function(t){R.P[pi][t]=Ms[t]?eqAdj(pi,t,Ms[t],S):null})});return R}
+function eqZone(M,d){return{s0:M.B0*Math.sqrt(EQ_D/d),hh:M.K*(Math.sqrt(d)-Math.sqrt(d-EQ_HH))}}
+/* --- Pantalla --- */
+function eqOpen(){eqLoad();$("eqv").className="";eqShow(EQS.tab||1)}
+function eqClose(){$("eqv").className="hide";if(window.fmDraw)fmDraw()}
+function eqForm(p){return'<div class="eqg"><div><div class="lbl">Hog a hog (s)</div><input id="'+p+'hh" type="number" step="0.01" inputmode="decimal"></div><div><div class="lbl">Back a hog (s)</div><input id="'+p+'bh" type="number" step="0.01" inputmode="decimal"></div><div><div class="lbl">Rotaciones</div><input id="'+p+'r" type="number" step="1" min="1" inputmode="numeric" value="6"></div></div>'+
+ '<div class="lbl">Giro</div><div class="chips" id="'+p+'t"><button data-v="in" class="on">In-turn</button><button data-v="out">Out-turn</button></div>'+
+ '<div class="lbl">¿Dónde se queda la piedra?</div><select id="'+p+'z">'+EQ_Z.map(function(z,i){return'<option value="'+i+'"'+(i===6?" selected":"")+'>'+z[0]+'</option>'}).join("")+'</select><div class="msg" id="'+p+'e"></div>'}
+function eqWire(p){var c=$(p+"t");c.querySelectorAll("button").forEach(function(b){b.onclick=function(){c.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)})}})}
+function eqTurn(p){var b=$(p+"t").querySelector("button.on");return b?b.dataset.v:"in"}
+function eqAdd(p,pi){var hh=parseFloat(($(p+"hh").value||"").replace(",",".")),bh=parseFloat(($(p+"bh").value||"").replace(",",".")),r=parseFloat($(p+"r").value),e=$(p+"e");
+ if(!(hh>0&&bh>0&&r>=1)){e.textContent="Rellena hog a hog, back a hog y rotaciones.";return false}
+ if(hh<5||hh>40||bh<1||bh>10){e.textContent="Revisa los tiempos: parecen fuera de lo normal (hog a hog entre 5 y 40 s, back a hog entre 1 y 10 s).";return false}
+ e.textContent="";EQS.shots[pi].push({hh:hh,bh:bh,r:r,t:eqTurn(p),z:+$(p+"z").value});$(p+"hh").value="";$(p+"bh").value="";eqSave();return true}
+function eqList(pi,el){var a=EQS.shots[pi];
+ el.innerHTML=a.length?'<table class="eqt"><tr><th>#</th><th>Giro</th><th>Posición</th><th>Hog a hog</th><th>Back a hog</th><th>Rot.</th><th></th></tr>'+a.map(function(s,i){return'<tr><td>'+(i+1)+'</td><td>'+EQ_TL[s.t]+'</td><td>'+EQ_Z[s.z][0]+'</td><td>'+eqF(s.hh)+' s</td><td>'+eqF(s.bh)+' s</td><td>'+s.r+'</td><td><button class="eqx" data-p="'+pi+'" data-i="'+i+'" title="Quitar tiro '+(i+1)+'">×</button></td></tr>'}).join("")+'</table>':'<div class="hm">Aún no hay tiros.</div>';
+ el.querySelectorAll(".eqx").forEach(function(b){b.onclick=function(){EQS.shots[+b.dataset.p].splice(+b.dataset.i,1);eqSave();eqShow(EQS.tab)}})}
+function eqCnt(pi,t){return EQS.shots[pi].filter(function(s){return s.t===t}).length}
+function eqShow(n){EQS.tab=n;eqSave();[1,2,3,4].forEach(function(i){$("eqp"+i).className=i===n?"":"hide";var b=$("eqt"+i);if(b)b.classList.toggle("on",i===n)});
+ if(n===1)eqR1();if(n===2)eqR2();if(n===3)eqR3();if(n===4)eqR4();$("eqv").scrollTop=0}
+function eqR1(){var b=$("eqp1");
+ b.innerHTML='<div class="card"><div class="eqh">Jugador 0 (referencia)</div><div class="lbl">Nombre</div><input id="eqn0" maxlength="40">'+
+  '<div class="hm" style="margin-top:8px">Mide al menos un tiro <b>in-turn</b> y uno <b>out-turn</b>: cada giro tiene su propia calibración. Puedes añadir varios tiros.</div>'+eqForm("eqa")+
+  '<button class="big" id="eqadd1" style="margin-top:10px">Añadir tiro</button></div>'+
+  '<div class="card"><div class="eqh">Tiros del jugador 0 <small>· In-turn: '+eqCnt(0,"in")+' · Out-turn: '+eqCnt(0,"out")+'</small></div><div id="eql1" class="eqsc"></div><button class="big" id="eqgo2" style="margin-top:10px">Ir a los jugadores ▶</button></div>';
+ $("eqn0").value=EQS.names[0];$("eqn0").oninput=function(){EQS.names[0]=this.value||"Jugador 0";eqSave()};
+ eqWire("eqa");eqList(0,$("eql1"));$("eqadd1").onclick=function(){if(eqAdd("eqa",0))eqR1()};$("eqgo2").onclick=function(){eqShow(2)}}
+function eqR2(){var b=$("eqp2"),c=EQS.cur;
+ b.innerHTML='<div class="chips eqchips">'+[1,2,3,4].map(function(i){return'<button data-c="'+i+'"'+(i===c?' class="on"':'')+'>'+esc(EQS.names[i])+' · '+EQS.shots[i].length+(EQS.done[i]?' ✓':'')+'</button>'}).join("")+'</div>'+
+  '<div class="card"><div class="eqh">Jugador '+c+' de 4</div><div class="lbl">Nombre</div><input id="eqn2" maxlength="40">'+
+  '<div class="hm" style="margin-top:8px">Registra un tiro y podrás añadir otro, hasta que termines con este jugador. Cuantos más tiros, más fiable la equivalencia.</div>'+eqForm("eqb")+
+  '<div class="row" style="margin-top:10px"><button class="big" id="eqadd2">Guardar tiro</button></div><button class="big sec" id="eqfin2" style="margin-top:8px">'+(c<4?'Terminar jugador y pasar al siguiente ▶':'Terminar y ver resultados ▶')+'</button></div>'+
+  '<div class="card"><div class="eqh">Tiros de este jugador <small>· In-turn: '+eqCnt(c,"in")+' · Out-turn: '+eqCnt(c,"out")+'</small></div><div id="eql2" class="eqsc"></div></div>';
+ b.querySelectorAll(".eqchips button").forEach(function(k){k.onclick=function(){EQS.cur=+k.dataset.c;eqSave();eqR2()}});
+ $("eqn2").value=EQS.names[c];$("eqn2").oninput=function(){EQS.names[c]=this.value||"Jugador "+c;eqSave()};$("eqn2").onchange=eqR2;
+ eqWire("eqb");eqList(c,$("eql2"));$("eqadd2").onclick=function(){if(eqAdd("eqb",c))eqR2()};
+ $("eqfin2").onclick=function(){EQS.done[c]=true;if(c<4){EQS.cur=c+1;eqSave();eqR2()}else eqShow(3)}}
+function eqResTable(S,R){var h='<table class="eqt eqres"><tr><th>Jugador</th><th>In-turn</th><th>Out-turn</th></tr>';
+ [1,2,3,4].forEach(function(pi){h+='<tr><td><b>'+esc(S.names[pi])+'</b></td>';["in","out"].forEach(function(t){var A=R.P[pi][t];
+  if(!R.M[t]){h+='<td><small>falta calibrar al jugador 0</small></td>';return}if(!A||!A.m){h+='<td><small>sin datos</small></td>';return}
+  h+='<td><span class="eqv'+(A.n>=0.05?' pos':A.n<=-0.05?' neg':'')+'">'+eqSg(A.n)+'</span>'+(A.err!==null?' <span class="eqe">±'+eqF(A.err,1)+'</span>':'')+'<br><small>'+A.m+(A.m>1?' tiros':' tiro')+' · '+eqF(A.rot,1)+' rot.</small></td>'});h+='</tr>'});return h+'</table>'}
+function eqZoneTable(S,R,t){var M=R.M[t];if(!M)return'<div class="msg">Calibra al jugador 0 en '+EQ_TL[t]+' (pestaña 1).</div>';
+ return'<table class="eqt"><tr><th>Zona</th><th>Hog a hog</th><th>'+esc(S.names[0])+'</th>'+[1,2,3,4].map(function(i){return'<th>'+esc(S.names[i])+'</th>'}).join("")+'</tr>'+
+  EQ_Z.map(function(z){var q=eqZone(M,z[1]);return'<tr><td>'+z[0]+'</td><td>'+eqF(q.hh)+' s</td><td><b>'+eqF(q.s0)+' s</b></td>'+[1,2,3,4].map(function(pi){var A=R.P[pi][t];return'<td>'+(A&&A.m?eqF(q.s0-0.1*A.n)+' s':'—')+'</td>'}).join("")+'</tr>'}).join("")+'</table>'}
+function eqR3(){var b=$("eqp3"),R=eqResults(),ok=R.M.in||R.M.out;
+ b.innerHTML='<div class="card"><div class="eqh">Ajuste de cada jugador</div><div class="hm">Décimas respecto a <b>'+esc(EQS.names[0])+'</b> con el mismo hog a hog: <b>+1</b> es una décima menos de back a hog (más rápido); <b>−1</b>, una décima más (más lento). In-turn y out-turn se calculan por separado.</div><div class="eqsc">'+eqResTable(EQS,R)+'</div></div>'+
+  '<div class="card"><div class="eqh">Rotaciones</div><div class="lbl">Décimas de back a hog por cada rotación de más</div><input id="eqkk" type="number" step="0.1" inputmode="decimal" style="max-width:160px">'+
+  '<div class="hm" style="margin-top:6px">Todavía no se conoce. En 0, las rotaciones no corrigen nada; con un valor, los ajustes se llevan a las rotaciones del jugador 0 (más rotaciones, más lento).</div></div>'+
+  '<div class="card"><div class="eqh">Back a hog por zona</div><div class="chips" id="eqzt" style="margin-bottom:8px"><button data-v="in"'+(EQS.zt==="in"?' class="on"':'')+'>In-turn</button><button data-v="out"'+(EQS.zt==="out"?' class="on"':'')+'>Out-turn</button></div><div class="eqsc" id="eqztb">'+eqZoneTable(EQS,R,EQS.zt)+'</div>'+
+  '<div class="hm">Aproximación en la que la distancia es proporcional al cuadrado de la velocidad: no es un dato medido.</div></div>'+
+  (ok?'<div class="card eqsend"><div class="eqh">💾 Guardar y enviar</div><div class="hm">Se guarda en tu cuenta y se envía en PDF al administrador del Plan Nacional y a las personas que elijas.</div><button class="big" id="eqsv">Guardar y enviar las equivalencias</button><div id="eqsvb"></div></div>':'')+
+  '<div class="card"><button class="del" id="eqnew">🔄 Empezar una calibración nueva</button><div class="xt" id="eqnewm"></div></div>';
+ $("eqkk").value=EQS.k;$("eqkk").oninput=function(){var n=parseFloat((this.value||"").replace(",","."));EQS.k=isNaN(n)?0:n;eqSave();var R2=eqResults();b.querySelector(".eqres").outerHTML=eqResTable(EQS,R2);$("eqztb").innerHTML=eqZoneTable(EQS,R2,EQS.zt)};
+ $("eqzt").querySelectorAll("button").forEach(function(k){k.onclick=function(){EQS.zt=k.dataset.v;eqSave();$("eqzt").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===k)});$("eqztb").innerHTML=eqZoneTable(EQS,eqResults(),EQS.zt)}});
+ if($("eqsv"))$("eqsv").onclick=eqSaveUI;
+ var nw=0;$("eqnew").onclick=function(){if(!nw){nw=1;this.textContent="¿Seguro? Pulsa otra vez para borrar los tiros actuales";$("eqnewm").textContent="Las equivalencias ya guardadas no se borran.";return}EQS=eqNew();eqSave();eqShow(1)}}
+/* --- Guardar y enviar --- */
+function eqUrl(){var url=null;try{url=localStorage.getItem("statsCurlingBenchUrl")}catch(e){}return FBX.config().then(function(c){return(c&&c.benchUrl)||url}).catch(function(){return url})}
+function eqPost(body){return eqUrl().then(function(url){if(!url)throw new Error("falta la dirección del servicio de envío");return FBX.idToken().then(function(tk){body.idToken=tk;
+ var post=function(){return fetch(url,{method:"POST",body:JSON.stringify(body)}).then(function(x){return x.json()})};
+ return post().then(function(j){if(j&&!j.ok&&/sesion-no-valida/.test(j.error||""))return FBX.idToken(true).then(function(t2){body.idToken=t2;return post()});return j})})})}
+function eqDir(){if(EQ.dir)return Promise.resolve(EQ.dir);return eqPost({action:"directorio"}).then(function(j){if(!j||!j.ok)throw new Error((j&&j.error)||"respuesta no válida");EQ.dir=j.people||[];return EQ.dir})}
+function eqSaveUI(){var b=$("eqsvb");$("eqsv").className="big hide";
+ b.innerHTML='<div class="lbl">Nombre del equipo</div><input id="eqteam" maxlength="60" placeholder="Ej.: España masculino">'+
+  '<div class="lbl">Fecha de las equivalencias</div><input id="eqdate" type="date">'+
+  '<div class="lbl">Enviar a</div><div class="eqfix">✓ Administrador del Plan Nacional <small>(siempre)</small></div><label class="eqme"><input type="checkbox" id="eqme" checked> Enviarme una copia a mí</label>'+
+  '<div id="eqdir"><div class="hm">Cargando las personas del Plan Nacional…</div></div>'+
+  '<div class="msg" id="eqsvm"></div><button class="big" id="eqgo">Guardar y enviar</button>';
+ $("eqdate").value=todayISO();EQ.sel={};
+ eqDir().then(function(L){var me=(EQ.u&&EQ.u.uid)||"",T=L.filter(function(p){return p.uid!==me&&/^T[eé]cnic/i.test(p.role||"")}),J=L.filter(function(p){return p.uid!==me&&/^Jugador/i.test(p.role||"")}),O=L.filter(function(p){return p.uid!==me&&T.indexOf(p)<0&&J.indexOf(p)<0});
+  var grp=function(t,A,open){return A.length?'<details class="eqgrp"'+(open?" open":"")+'><summary>'+t+' <small>('+A.length+')</small> <span class="eqcnt" data-g="'+t+'"></span></summary>'+A.map(function(p){return'<label class="eqp"><input type="checkbox" data-u="'+esc(p.uid)+'"> '+esc(p.name||"(sin nombre)")+(p.club?' <small>· '+esc(p.club)+'</small>':'')+'</label>'}).join("")+'</details>':''};
+  $("eqdir").innerHTML='<input id="eqq" type="search" placeholder="🔍 Buscar por nombre o club">'+grp("Técnicos/as",T,true)+grp("Deportistas",J,true)+grp("Otras personas del Plan Nacional",O,false)+(!L.length?'<div class="hm">No hay más personas dadas de alta en el Plan Nacional.</div>':'');
+  $("eqdir").querySelectorAll("input[data-u]").forEach(function(c){c.onchange=function(){if(c.checked)EQ.sel[c.dataset.u]=1;else delete EQ.sel[c.dataset.u];eqCount()}});
+  $("eqq").oninput=function(){var q=this.value.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");$("eqdir").querySelectorAll(".eqp").forEach(function(l){l.classList.toggle("hide",q&&l.textContent.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").indexOf(q)<0)})}})
+ .catch(function(e){$("eqdir").innerHTML='<div class="msg">No se ha podido cargar la lista de personas ('+esc((e&&e.message)||e)+'). Se enviará al administrador'+'; puedes reenviarlo más tarde desde «Guardadas».</div>'});
+ $("eqgo").onclick=eqDoSave}
+function eqCount(){var n=Object.keys(EQ.sel).length;$("eqgo").textContent="Guardar y enviar"+(n?" ("+n+(n===1?" persona + administrador)":" personas + administrador)"):"")}
+function eqDoSave(){var team=$("eqteam").value.trim(),date=$("eqdate").value,m=$("eqsvm");if(!team){m.textContent="Escribe el nombre del equipo.";return}if(!date){m.textContent="Indica la fecha.";return}
+ var R=eqResults(),to=Object.keys(EQ.sel),names={};(EQ.dir||[]).forEach(function(p){if(EQ.sel[p.uid])names[p.uid]=p.name});
+ var rec={id:"eq"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),team:team,date:date,names:EQS.names.slice(),shots:JSON.parse(JSON.stringify(EQS.shots)),k:EQS.k,to:to,toN:to.map(function(u){return names[u]||""}),me:$("eqme").checked,by:(EQ.d&&EQ.d.name)||"",mailed:false};
+ $("eqgo").disabled=true;m.textContent="Guardando…";
+ FBX.eqSave(rec).then(function(){m.textContent="Guardado. Enviando…";return eqSend(rec)}).then(function(j){m.textContent=j&&j.ok?"✓ Guardado y enviado"+(j.n?" a "+j.n+(j.n===1?" persona":" personas"):"")+".":"Guardado, pero no se ha podido enviar: "+((j&&j.error)||"respuesta no válida")+". Puedes reenviarlo desde «Guardadas».";EQ.hist=null;$("eqgo").className="big hide"})
+ .catch(function(e){$("eqgo").disabled=false;m.textContent="No se ha podido guardar: "+((e&&(e.code||e.message))||e)})}
+function eqSend(rec){return lgPrep(lgUser()).then(function(){var P=eqPdf(rec);return eqPost({action:"equiv",id:rec.id,team:rec.team,date:rec.date,to:rec.to,me:rec.me,name:rec.by,pdf:btoa(P.bin),pdfName:P.name})})
+ .then(function(j){if(j&&j.ok){rec.mailed=true;FBX.eqMailed(rec.id).catch(function(){})}return j}).catch(function(e){return{ok:false,error:(e&&e.message)||String(e)}})}
+/* --- Guardadas --- */
+function eqR4(){var b=$("eqp4");b.innerHTML='<div class="card"><div class="eqh">📁 Equivalencias guardadas</div><div id="eqhl"><div class="hm">Cargando…</div></div></div>';
+ (EQ.hist?Promise.resolve(EQ.hist):FBX.eqList().then(function(L){EQ.hist=L;return L})).then(function(L){var h=$("eqhl");if(!h)return;if(!L.length){h.innerHTML='<div class="hm">Todavía no has guardado ninguna. Se guardan desde la pestaña Resultados.</div>';return}
+  L.sort(function(a,c){return(c.date||"").localeCompare(a.date||"")||(c.id>a.id?1:-1)});h.innerHTML="";
+  L.forEach(function(r){var it=document.createElement("div");it.className="hitem";
+   it.innerHTML='<div class="hs"><b>'+esc(r.team)+'</b> · '+esc((r.date||"").split("-").reverse().join("/"))+'</div><div class="hm">Referencia: '+esc((r.names||[])[0]||"")+' · '+((r.shots||[]).reduce(function(x,a){return x+a.length},0))+' tiros · '+(r.mailed?'✓ enviado':'⚠️ sin enviar')+(r.toN&&r.toN.length?' · a: '+esc(r.toN.filter(Boolean).join(", ")):'')+'</div><div class="hb"><button class="eqpdf">📄 PDF</button><button class="eqre">📧 Reenviar</button><button class="eqld">Ver resultados</button><button class="del eqdel">Borrar</button></div><div class="xt eqm"></div>';
+   it.querySelector(".eqpdf").onclick=function(){lgPrep(lgUser()).then(function(){var P=eqPdf(r);dl(P.blob,P.name)})};
+   it.querySelector(".eqre").onclick=function(){var k=this;k.disabled=true;it.querySelector(".eqm").textContent="Enviando…";eqSend(r).then(function(j){k.disabled=false;it.querySelector(".eqm").textContent=j&&j.ok?"✓ Enviado de nuevo"+(j.n?" a "+j.n+(j.n===1?" persona":" personas"):"")+".":"No se ha podido enviar: "+((j&&j.error)||"")})};
+   it.querySelector(".eqld").onclick=function(){var w=it.querySelector(".eqm"),S={names:r.names,shots:r.shots,k:r.k||0},R=eqResults(S);w.innerHTML='<div class="eqsc" style="margin-top:8px">'+eqResTable(S,R)+'</div>'};
+   var dc=0;it.querySelector(".eqdel").onclick=function(){if(!dc){dc=1;this.textContent="¿Borrar? Pulsa otra vez";return}FBX.eqDel(r.id).then(function(){EQ.hist=EQ.hist.filter(function(x){return x.id!==r.id});eqR4()}).catch(function(e){it.querySelector(".eqm").textContent="No se ha podido borrar: "+(e.code||e.message)})};
+   h.appendChild(it)})}).catch(function(e){var h=$("eqhl");if(h)h.innerHTML='<div class="msg">No se ha podido cargar: '+esc((e&&(e.code||e.message))||e)+'</div>'})}
+/* --- Informe PDF --- */
+function eqPdf(rec){var S={names:rec.names,shots:rec.shots,k:rec.k||0},R=eqResults(S),pages=[],cur,y;
+ function wa(t){return String(t==null?"":t).replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,"-").replace(/−/g,"-").replace(/[^\x00-\xff]/g,"").replace(/[\\()]/g,"\\$&")}
+ function fx(n){return(Math.round(n*100)/100).toString()}function rgb(h){return[1,3,5].map(function(i){return(parseInt(h.substr(i,2),16)/255).toFixed(3)}).join(" ")}
+ var P={fill:function(h){cur.push(rgb(h)+" rg")},stk:function(h){cur.push(rgb(h)+" RG")},lw:function(w){cur.push(fx(w)+" w")},rect:function(x,yy,w,h,m){cur.push([fx(x),fx(yy),fx(w),fx(h),"re",m||"f"].join(" "))},
+  line:function(a,b,c,d){cur.push(fx(a)+" "+fx(b)+" m "+fx(c)+" "+fx(d)+" l S")},
+  txt:function(x,yy,t,sz,b,col){cur.push((col?rgb(col):"0.1 0.1 0.1")+" rg BT /"+(b?"F2":"F1")+" "+sz+" Tf "+fx(x)+" "+fx(yy)+" Td ("+wa(t)+") Tj ET")},
+  rtxt:function(x,yy,t,sz,b,col){P.txt(x-String(t).length*sz*(b?0.56:0.52),yy,t,sz,b,col)}};
+ function np(){cur=[];pages.push(cur);y=790}function need(h){if(y-h<60)np()}
+ function h2(t){need(60);y-=8;P.txt(40,y,t,14,1,"#14324f");y-=6;P.stk("#1f6feb");P.lw(1);P.line(40,y,555,y);y-=20}
+ function cut(t,n){t=String(t);return t.length>n?t.slice(0,n-1)+".":t}
+ function wrapT(t,mx){var out=[],line="";String(t).split(/\s+/).forEach(function(w){if((line+" "+w).trim().length>mx){out.push(line);line=w}else line=(line?line+" ":"")+w});if(line)out.push(line);return out}
+ function para(t,sz,col){wrapT(t,Math.floor(515/(sz*0.5))).forEach(function(l){need(14);P.txt(40,y,l,sz,0,col||"#333333");y-=sz+3.5})}
+ np();P.txt(40,y,"Equivalencias",24,1,"#14324f");y-=22;P.txt(40,y,rec.team+"  ·  "+(rec.date||"").split("-").reverse().join("/"),13,1,"#333333");y-=16;
+ P.txt(40,y,"Jugador de referencia (0): "+S.names[0]+(rec.by?"  ·  Registrado por: "+rec.by:""),10,0,"#555555");y-=14;
+ P.txt(40,y,"Plan Nacional de Curling · Stats Curling",9,0,"#777777");y-=10;
+ h2("Ajuste de cada jugador (décimas respecto al jugador 0)");
+ para("Con el mismo hog a hog: +1 es una décima menos de back a hog (lanza más rápido); -1 es una décima más (lanza más lento). Si el jugador 0 necesita 4,0 s, un +1 necesita 3,9 s y un -1, 4,1 s. In-turn y out-turn se calculan por separado.",9.5);y-=6;
+ var cx=[40,210,385],rh=30;P.fill("#eef3fa");P.rect(36,y-6,523,18);P.txt(cx[0]+4,y,"Jugador",9.5,1);P.txt(cx[1],y,"In-turn",9.5,1);P.txt(cx[2],y,"Out-turn",9.5,1);y-=rh-6;
+ [1,2,3,4].forEach(function(pi,k){if(k%2){P.fill("#f7f9fc");P.rect(36,y-14,523,rh)}P.txt(cx[0]+4,y,cut(S.names[pi],28),11,1);
+  ["in","out"].forEach(function(t,j){var A=R.P[pi][t],x=cx[1+j];if(!R.M[t]){P.txt(x,y,"falta calibrar al jugador 0",8.5,0,"#888888");return}if(!A||!A.m){P.txt(x,y,"sin datos",8.5,0,"#888888");return}
+   P.txt(x,y,eqSg(A.n).replace("−","-"),15,1,A.n>=0.05?"#1f6feb":A.n<=-0.05?"#d62839":"#333333");if(A.err!==null)P.txt(x+44,y+1,"± "+eqF(A.err,1),9,0,"#666666");
+   P.txt(x,y-11,A.m+(A.m>1?" tiros":" tiro")+" · "+eqF(A.rot,1)+" rot.",7.5,0,"#777777")});y-=rh});
+ y-=4;para("El margen de error (±) aparece cuando hay al menos dos tiros. Si es grande comparado con el ajuste, faltan datos o los tiros son muy irregulares.",8.5,"#666666");
+ h2("Rotaciones");para("Décimas de back a hog por cada rotación de más: "+eqF(S.k||0,1)+(S.k?". Los ajustes se llevan a las rotaciones medias del jugador 0 (más rotaciones, más lento).":". Todavía no se conoce: con 0, las rotaciones no corrigen nada."),9.5);
+ ["in","out"].forEach(function(t){var M=R.M[t];need(M?70+EQ_Z.length*15:60);h2("Back a hog por zona · "+EQ_TL[t]);if(!M){para("El jugador 0 no tiene tiros "+EQ_TL[t]+": no se puede calcular.",9.5);return}
+  need(20+EQ_Z.length*15);var col=[40,148,212,282,350,418,486],hd=["Zona","Hog a hog",cut(S.names[0],11)].concat([1,2,3,4].map(function(i){return cut(S.names[i],11)}));
+  P.fill("#eef3fa");P.rect(36,y-5,523,17);hd.forEach(function(t2,i){P.txt(col[i]+2,y,t2,8.5,1)});y-=17;
+  EQ_Z.forEach(function(z,k){var q=eqZone(M,z[1]);if(k%2){P.fill("#f7f9fc");P.rect(36,y-4,523,15)}P.txt(col[0]+2,y,z[0],8.5);P.txt(col[1]+2,y,eqF(q.hh)+" s",8.5);P.txt(col[2]+2,y,eqF(q.s0)+" s",8.5,1);
+   [1,2,3,4].forEach(function(pi,i){var A=R.P[pi][t];P.txt(col[3+i]+2,y,A&&A.m?eqF(q.s0-0.1*A.n)+" s":"-",8.5)});y-=15});y-=4});
+ para("Aproximación en la que la distancia es proporcional al cuadrado de la velocidad: no es un dato medido.",8.5,"#666666");
+ h2("Tiros registrados");
+ [0,1,2,3,4].forEach(function(pi){var a=S.shots[pi]||[];need(40);P.txt(40,y,(pi?"Jugador "+pi:"Jugador 0 (referencia)")+": "+S.names[pi]+"  ·  "+a.length+(a.length===1?" tiro":" tiros"),10,1,"#14324f");y-=14;
+  if(!a.length){P.txt(52,y,"Sin tiros.",8.5,0,"#888888");y-=14;return}
+  var c2=[52,80,140,270,350,430];["#","Giro","Posición","Hog a hog","Back a hog","Rot."].forEach(function(t2,i){P.txt(c2[i],y,t2,8,1,"#666666")});y-=12;
+  a.forEach(function(s,i){need(12);P.txt(c2[0],y,String(i+1),8.5);P.txt(c2[1],y,EQ_TL[s.t],8.5);P.txt(c2[2],y,EQ_Z[s.z][0],8.5);P.txt(c2[3],y,eqF(s.hh)+" s",8.5);P.txt(c2[4],y,eqF(s.bh)+" s",8.5);P.txt(c2[5],y,String(s.r),8.5);y-=12});y-=8});
+ h2("Cómo leer estos resultados");
+ ["Son una aproximación de partida, no un dato medido: la tabla es comparativa entre los jugadores de este grupo, no genérica.","In-turn y out-turn pueden dar ajustes distintos para el mismo jugador.","Una línea muy transitada puede acelerar o frenar las piedras: conviene repetir la calibración cuando cambie el hielo o la sesión.","Con pocos tiros el ajuste puede moverse mucho. Cuantos más tiros por jugador y por giro, menor el margen de error, aunque nunca desaparece.","El hog a hog es la medida más fiable; el back a hog es una distancia corta y concentra más discrepancias (presión, release, rotaciones, hielo, piedra y cronometraje)."].forEach(function(t){var L=wrapT(t,96);need(L.length*13+4);P.fill("#1f6feb");P.rect(42,y+2,3,3);L.forEach(function(l){P.txt(52,y,l,9.5,0,"#333333");y-=13});y-=3});
+ var LGs=lgImgs(),n=pages.length,IB=5+2*n;if(LGs.length)pages[0]=lgWrap(pages[0],LGs);
+ var objs=[];objs[1]="<</Type/Catalog/Pages 2 0 R>>";var kids=[];for(var i=0;i<n;i++)kids.push((5+2*i)+" 0 R");
+ objs[2]="<</Type/Pages/Kids["+kids.join(" ")+"]/Count "+n+">>";objs[3]="<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>";objs[4]="<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>";
+ pages.forEach(function(c,i){c.push("0.45 0.45 0.45 rg BT /F1 6.5 Tf 40 22 Td ("+wa("© 2026 Mikel Unanue. Todos los derechos reservados. Prohibido compartir esta aplicación, su enlace o sus documentos sin el consentimiento del autor.")+") Tj ET","0.45 0.45 0.45 rg BT /F1 7 Tf 530 22 Td ("+(i+1)+"/"+n+") Tj ET");
+  var s=c.join("\n"),xo=i===0?lgRefs(LGs,IB):"";objs[5+2*i]="<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>"+(xo?"/XObject<<"+xo+">>":"")+">>/Contents "+(6+2*i)+" 0 R>>";objs[6+2*i]="<</Length "+s.length+">>\nstream\n"+s+"\nendstream"});
+ lgObjs(LGs,IB).forEach(function(o,j){objs[IB+j]=o});
+ var out="%PDF-1.4\n",offs=[];for(var k=1;k<objs.length;k++){offs[k]=out.length;out+=k+" 0 obj\n"+objs[k]+"\nendobj\n"}
+ var xr=out.length;out+="xref\n0 "+objs.length+"\n0000000000 65535 f \n";for(k=1;k<objs.length;k++)out+=("000000000"+offs[k]).slice(-10)+" 00000 n \n";
+ out+="trailer\n<</Size "+objs.length+"/Root 1 0 R>>\nstartxref\n"+xr+"\n%%EOF";
+ var u=new Uint8Array(out.length);for(k=0;k<out.length;k++)u[k]=out.charCodeAt(k)&255;
+ var fn="Equivalencias_"+String(rec.team).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,"")+"_"+rec.date+".pdf";
+ return{bin:out,blob:new Blob([u],{type:"application/pdf"}),name:fn}}
+[1,2,3,4].forEach(function(i){$("eqt"+i).onclick=function(){eqShow(i)}});
+$("eqback").onclick=eqClose;$("fmeqgo").onclick=eqOpen;
 /* ---------- Informes: filtros (equipo, modalidad, sexo, competición, fechas) y descarga en PDF, Excel y HTML ---------- */
 var RP={team:"",mode:"",sex:"",comp:"",from:"",to:"",opt:{charts:true,detail:true,boards:true,notes:true,att:false}},REPNOTES=null;
 try{var _ro=JSON.parse(localStorage.getItem("statsCurlingRepOpt")||"null");if(_ro)Object.assign(RP.opt,_ro)}catch(e){}
@@ -3344,7 +3540,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v47";
+const APPV="v48";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
@@ -3392,6 +3588,10 @@ window.FBX={
  listBench:async()=>{const u=auth.currentUser,qs=await getDocs(collection(db,"users",u.uid,"bench")),L=[];qs.forEach(s=>{const x=s.data();delete x.createdAt;L.push(x)});return L},
  diaryMark:async(day)=>{const u=auth.currentUser;if(!u)throw new Error("sin-sesion");const ref=doc(db,"users",u.uid),s=await getDoc(ref);const d=s.exists()?s.data():{};if(d.diaryLast===day)return;
   const v={diaryLast:day};v["diaryM."+day.slice(0,7)]=increment(1);await updateDoc(ref,v)},
+ eqSave:async(r)=>{const u=auth.currentUser;if(!u)throw new Error("sin-sesion");await setDoc(doc(db,"users",u.uid,"equiv",r.id),Object.assign({},r,{shots:JSON.stringify(r.shots),createdAt:serverTimestamp()}))},
+ eqList:async()=>{const u=auth.currentUser,qs=await getDocs(collection(db,"users",u.uid,"equiv")),L=[];qs.forEach(s=>{const x=s.data();delete x.createdAt;try{x.shots=JSON.parse(x.shots)}catch(e){x.shots=[[],[],[],[],[]]}L.push(x)});return L},
+ eqDel:async(id)=>{const u=auth.currentUser;await deleteDoc(doc(db,"users",u.uid,"equiv",id))},
+ eqMailed:async(id)=>{const u=auth.currentUser;await updateDoc(doc(db,"users",u.uid,"equiv",id),{mailed:true})},
  diaryStatus:async()=>{const u=auth.currentUser;if(!u)throw new Error("sin-sesion");const s=await getDoc(doc(db,"users",u.uid));const d=s.exists()?s.data():{};const m=Object.assign({},d.diaryM||{});Object.keys(d).forEach(k=>{if(k.indexOf("diaryM.")===0)m[k.slice(7)]=d[k]});return{last:d.diaryLast||"",m:m}},
  pushOn:async()=>{const u=auth.currentUser;if(!u)throw new Error("sin-sesion");const c=await getDoc(doc(db,"config","app"));const vk=c.exists()&&c.data().vapid;if(!vk)throw new Error("el administrador aún no ha configurado los avisos");
   const M=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging.js");if(!(await M.isSupported()))throw new Error("este navegador no admite avisos");
