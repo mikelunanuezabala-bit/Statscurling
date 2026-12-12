@@ -2383,7 +2383,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v49",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v50",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2655,7 +2655,7 @@ $("fevkok").onclick=function(){var v=$("fevk").value.trim();if(v&&!/^B[A-Za-z0-9
    Al servidor solo llega la marca «diario hecho hoy» (fecha) para los avisos de las 20:00
    y el recuento de días rellenados del mes. */
 var DY={u:null,d:{},mood:0,curl:false,off:false,audio:null,dur:0,rec:null,recT:null,E:{},month:null,open:{},sr:null,busy:false};
-var DY_M=[null,{t:"Muy mal",c:"#e5484d"},{t:"Normal",c:"#f2b01e"},{t:"Bien",c:"#34b764"},{t:"Muy bien",c:"#0e9f6e"}];
+var DY_M=[null,{t:"Muy mal",c:"#e5484d"},{t:"Normal",c:"#f2b01e"},{t:"Bien",c:"#97C459",k:"#173404"},{t:"Muy bien",c:"#0F6E56",k:"#04342C"}];
 var DY_MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 var DY_FROM=18; // disponible de 18:00 a 24:00
 function dyUid(){return DY.u?DY.u.uid:(GATE.cache()||{}).uid||"x"}
@@ -2670,8 +2670,8 @@ function dyStar(cx,cy,r,fill){var p=[];for(var i=0;i<10;i++){var a=-Math.PI/2+i*
 function dyFace(k,sz){var c=DY_M[k].c,s='<svg viewBox="0 0 64 64" width="'+(sz||56)+'" height="'+(sz||56)+'" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="'+c+'"/><circle cx="32" cy="32" r="29" fill="none" stroke="rgba(0,0,0,.12)" stroke-width="2"/>';
  if(k===1)s+='<path d="M15 20 L27 25 M49 20 L37 25" stroke="#3b0d0e" stroke-width="3.4" stroke-linecap="round"/><circle cx="23" cy="30" r="3.4" fill="#3b0d0e"/><circle cx="41" cy="30" r="3.4" fill="#3b0d0e"/><path d="M20 48 Q32 36 44 48" fill="none" stroke="#3b0d0e" stroke-width="3.6" stroke-linecap="round"/>';
  else if(k===2)s+='<circle cx="23" cy="27" r="3.6" fill="#4a3500"/><circle cx="41" cy="27" r="3.6" fill="#4a3500"/><path d="M21 42 L43 42" stroke="#4a3500" stroke-width="3.6" stroke-linecap="round"/>';
- else if(k===3)s+='<circle cx="23" cy="26" r="3.6" fill="#0b3b1d"/><circle cx="41" cy="26" r="3.6" fill="#0b3b1d"/><path d="M19 38 Q32 51 45 38" fill="none" stroke="#0b3b1d" stroke-width="3.6" stroke-linecap="round"/>';
- else s+=dyStar(22,26,7.5,"#ffd43b")+dyStar(42,26,7.5,"#ffd43b")+'<path d="M17 37 Q32 58 47 37 Z" fill="#06331f"/><path d="M22 39 Q32 47 42 39 Z" fill="#fff" opacity=".9"/>'+dyStar(56,8,4.2,"#ffd43b")+dyStar(8,12,3.2,"#ffd43b")+dyStar(57,52,3,"#ffd43b");
+ else if(k===3)s+='<circle cx="23" cy="26" r="3.6" fill="#173404"/><circle cx="41" cy="26" r="3.6" fill="#173404"/><path d="M19 38 Q32 51 45 38" fill="none" stroke="#173404" stroke-width="3.6" stroke-linecap="round"/>';
+ else s+=dyStar(22,26,7.5,"#ffd43b")+dyStar(42,26,7.5,"#ffd43b")+'<path d="M17 37 Q32 58 47 37 Z" fill="#04342C"/><path d="M22 39 Q32 47 42 39 Z" fill="#fff" opacity=".9"/>'+dyStar(56,8,4.2,"#ffd43b")+dyStar(8,12,3.2,"#ffd43b")+dyStar(57,52,3,"#ffd43b");
  return s+'</svg>'}
 function dyGym(sz,on){var c=on?"#1f6feb":"#4b5563",l=on?"#5b9dff":"#9aa3ad";return'<svg viewBox="0 0 64 64" width="'+(sz||48)+'" height="'+(sz||48)+'" aria-hidden="true"><rect x="16" y="29" width="32" height="6" rx="3" fill="'+l+'"/><rect x="9" y="18" width="8" height="28" rx="3" fill="'+c+'"/><rect x="47" y="18" width="8" height="28" rx="3" fill="'+c+'"/><rect x="3" y="24" width="7" height="16" rx="3" fill="'+c+'"/><rect x="54" y="24" width="7" height="16" rx="3" fill="'+c+'"/></svg>'}
 function dyStone(sz,on){return'<svg viewBox="0 0 64 64" width="'+(sz||48)+'" height="'+(sz||48)+'" aria-hidden="true"><ellipse cx="32" cy="46" rx="25" ry="9" fill="rgba(0,0,0,.12)"/><path d="M8 38 Q8 26 32 26 Q56 26 56 38 L56 42 Q56 50 32 50 Q8 50 8 42 Z" fill="#8a929c"/><ellipse cx="32" cy="34" rx="24" ry="8.5" fill="#b9c0c8"/><path d="M8 40 Q32 48 56 40" stroke="'+(on?"#e5484d":"#6b7480")+'" stroke-width="4" fill="none"/><path d="M24 33 Q24 18 34 18 L44 18" stroke="'+(on?"#e5484d":"#4b5563")+'" stroke-width="6" stroke-linecap="round" fill="none"/></svg>'}
@@ -2752,7 +2752,7 @@ function dyMonth(){var m=DY.month,S=dyStats(m),b=$("dymonth"),cur=dyMonthOf(dyNo
  var bar=function(arr,tot){return[1,2,3,4].map(function(k){return'<div class="dyrow">'+dyFace(k,26)+'<span class="dyrl">'+DY_M[k].t+'</span><span class="dybar"><i style="width:'+(tot?Math.round(arr[k]/tot*100):0)+'%;background:'+DY_M[k].c+'"></i></span><b>'+arr[k]+'</b></div>'}).join("")};
  var p=m.split("-"),first=(new Date(+p[0],+p[1]-1,1).getDay()+6)%7,cal='<div class="dycal">'+["L","M","X","J","V","S","D"].map(function(d){return'<span class="dch">'+d+'</span>'}).join("");
  for(var i=0;i<first;i++)cal+='<span></span>';
- for(var d=1;d<=dyDaysIn(m);d++){var iso=m+"-"+("0"+d).slice(-2),e=DY.E[iso];cal+='<span class="dcd'+(e?' has':'')+(iso===dyNowISO()?' today':'')+'"'+(e?' style="background:'+DY_M[e.mood].c+'"':'')+'>'+d+(e&&e.curl?'<i>🥌</i>':'')+(e&&e.off?'<i class="io">🏋️</i>':'')+'</span>'}
+ for(var d=1;d<=dyDaysIn(m);d++){var iso=m+"-"+("0"+d).slice(-2),e=DY.E[iso];cal+='<span class="dcd'+(e?' has':'')+(iso===dyNowISO()?' today':'')+'"'+(e?' style="background:'+DY_M[e.mood].c+(DY_M[e.mood].k&&e.mood===3?';color:'+DY_M[e.mood].k:'')+'"':'')+'>'+d+(e&&e.curl?'<i>🥌</i>':'')+(e&&e.off?'<i class="io">🏋️</i>':'')+'</span>'}
  cal+='</div>';
  b.innerHTML='<div class="dymh"><button class="tbtn" id="dympv">◀</button><b>'+dyMonthTxt(m).replace(/^./,function(c){return c.toUpperCase()})+'</b><button class="tbtn" id="dymnx"'+(m>=cur?' disabled':'')+'>▶</button></div>'+
   '<div class="hm">'+S.filled+(S.filled===1?' día rellenado':' días rellenados')+(S.el?' de '+S.el:'')+(S.miss?' · '+S.miss+' sin rellenar':'')+'</div>'+bar(S.n,S.filled)+
@@ -2779,7 +2779,7 @@ function dyPdf(m){var S=dyStats(m),pages=[],cur,y;
  function np(){cur=[];pages.push(cur);y=790}
  function need(h){if(y-h<60)np()}
  function star(cx,cy,r,col){var p=[];for(var i=0;i<10;i++){var a=Math.PI/2+i*Math.PI/5,rr=i%2?r*0.45:r;p.push(fx(cx+rr*Math.cos(a))+" "+fx(cy+rr*Math.sin(a)))}P.fill(col);cur.push(p[0]+" m "+p.slice(1).map(function(q){return q+" l"}).join(" ")+" h f")}
- function face(x,yy,r,k){var dk=["","#3b0d0e","#4a3500","#0b3b1d","#06331f"][k];P.fill(DY_M[k].c);P.circ(x,yy,r);P.fill(dk);P.stk(dk);P.lw(r*0.11);cur.push("1 J");
+ function face(x,yy,r,k){var dk=["","#3b0d0e","#4a3500","#173404","#04342C"][k];P.fill(DY_M[k].c);P.circ(x,yy,r);P.fill(dk);P.stk(dk);P.lw(r*0.11);cur.push("1 J");
   if(k===4){star(x-r*0.32,yy+r*0.2,r*0.24,"#ffd43b");star(x+r*0.32,yy+r*0.2,r*0.24,"#ffd43b");P.fill(dk);cur.push(fx(x-r*0.5)+" "+fx(yy-r*0.15)+" m "+fx(x)+" "+fx(yy-r*0.95)+" "+fx(x+r*0.5)+" "+fx(yy-r*0.15)+" v h f")}
   else{P.circ(x-r*0.3,yy+r*(k===1?0.06:0.18),r*0.11);P.circ(x+r*0.3,yy+r*(k===1?0.06:0.18),r*0.11);
    if(k===1){P.line(x-r*0.55,yy+r*0.38,x-r*0.17,yy+r*0.22);P.line(x+r*0.55,yy+r*0.38,x+r*0.17,yy+r*0.22);cur.push(fx(x-r*0.38)+" "+fx(yy-r*0.5)+" m "+fx(x)+" "+fx(yy-r*0.12)+" "+fx(x+r*0.38)+" "+fx(yy-r*0.5)+" v S")}
@@ -2803,7 +2803,7 @@ function dyPdf(m){var S=dyStats(m),pages=[],cur,y;
  y-=12;need(190);P.txt(40,y,"Calendario",14,1,"#14324f");y-=6;P.stk("#1f6feb");P.lw(1);P.line(40,y,555,y);y-=20;
  var pm=m.split("-"),first=(new Date(+pm[0],+pm[1]-1,1).getDay()+6)%7,cw=70,ch=24;["L","M","X","J","V","S","D"].forEach(function(d,i){P.txt(48+i*cw+cw/2-4,y,d,9,1,"#777777")});y-=8;
  for(var dd=1;dd<=dyDaysIn(m);dd++){var idx=first+dd-1,col=idx%7,row=Math.floor(idx/7),x=48+col*cw,yy=y-row*(ch+4)-ch,iso=m+"-"+("0"+dd).slice(-2),e=DY.E[iso];
-  P.fill(e?DY_M[e.mood].c:"#f1f3f6");P.rect(x+4,yy,cw-8,ch);P.txt(x+9,yy+8,String(dd),9,1,e?"#ffffff":"#9aa3ad");if(e&&e.curl){P.fill("#ffffff");P.circ(x+cw-16,yy+ch/2,4.5);P.fill("#e5484d");P.circ(x+cw-16,yy+ch/2,2.2)}if(e&&e.off){P.fill("#ffffff");P.circ(x+cw-29,yy+ch/2,4.5);P.fill("#1f6feb");P.circ(x+cw-29,yy+ch/2,2.2)}}
+  P.fill(e?DY_M[e.mood].c:"#f1f3f6");P.rect(x+4,yy,cw-8,ch);P.txt(x+9,yy+8,String(dd),9,1,e?(e.mood===3?"#173404":"#ffffff"):"#9aa3ad");if(e&&e.curl){P.fill("#ffffff");P.circ(x+cw-16,yy+ch/2,4.5);P.fill("#e5484d");P.circ(x+cw-16,yy+ch/2,2.2)}if(e&&e.off){P.fill("#ffffff");P.circ(x+cw-29,yy+ch/2,4.5);P.fill("#1f6feb");P.circ(x+cw-29,yy+ch/2,2.2)}}
  y-=(Math.ceil((first+dyDaysIn(m))/7))*(ch+4)+10;P.fill("#e5484d");P.circ(52,y+3,2.6);P.txt(60,y,"= día de curling",8.5,0,"#555555");P.fill("#1f6feb");P.circ(152,y+3,2.6);P.txt(160,y,"= entrenamiento fuera del hielo",8.5,0,"#555555");y-=26;
  // Notas
  var withN=S.E.filter(function(e){return e.text||e.audio});
@@ -3540,7 +3540,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v49";
+const APPV="v50";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
