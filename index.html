@@ -17,7 +17,7 @@
 body{margin:0;font:16px system-ui,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:110px}
 header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--bd);z-index:5}
 /* Zona segura (barra de estado, cámara frontal): móviles plegables y Android 15 con pantalla de borde a borde */
-:root{--sat:env(safe-area-inset-top,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px)}
 body{padding-top:var(--sat);padding-left:var(--sal);padding-right:var(--sar)}header{top:var(--sat)}
 #hub,#gate,#form,#eqv,#diary,#bench,#pz,#start,#vidm,#guide,#tform,#hist,#cform,#cdsc,#uadmv,#attv,#fed,#dlg,.pzpop{border-top:var(--sat) solid var(--bg);border-left:var(--sal) solid var(--bg);border-right:var(--sar) solid var(--bg)}
 #fed,#dlg,.pzpop{border-color:transparent}
@@ -81,7 +81,7 @@ td input{padding:8px;text-align:center}
 .xr span{font-size:13px;color:var(--mu)}.xr b{font-size:13px;color:var(--mu);font-weight:500}
 .xt{font-size:13px;color:var(--mu);margin-top:6px}
 #board{width:100%;height:72vh;max-height:900px;touch-action:none;display:block;border:1px solid var(--bd);border-radius:10px;background:#fff;user-select:none;-webkit-user-select:none}
-#copy{pointer-events:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--bd);color:var(--mu);font-size:10.5px;line-height:1.3;text-align:center;padding:5px 10px calc(5px + env(safe-area-inset-bottom))}
+#copy{pointer-events:none;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--bd);color:var(--mu);font-size:10.5px;line-height:1.3;text-align:center;padding:5px 10px calc(5px + var(--sab))}
 .flipb{width:100%;margin-top:8px;padding:9px;border:1px solid var(--ac);border-radius:10px;background:var(--ac2);color:var(--ac);font-size:15px;font-weight:600}
 #vidm{position:fixed;inset:0;z-index:25;background:var(--bg);overflow:auto;padding:10px 10px 80px}
 #vidm .in{max-width:640px;margin:auto}
@@ -672,6 +672,9 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  <div class="lgbox"><div class="lgpv"><img id="lgprev" class="hide" alt=""><span id="lgnone">Sin logo</span></div><div><button id="lgpick">🖼️ Elegir logo</button><button id="lgdel">Quitar logo</button></div></div>
  <input type="file" id="lgfile" accept="image/*" class="hide">
  <div class="xt">Logo de tu club, federación, asociación o equipo. Sale arriba a la derecha en los informes PDF y HTML (no en Excel), sin fondo; arriba a la izquierda va siempre el de Stats Curling.</div>
+ <div class="lbl">Margen superior de la pantalla</div>
+ <select id="avtop"><option value="auto">Automático</option><option value="on">Añadir margen (si la barra del móvil tapa la parte de arriba)</option><option value="off">Sin margen</option></select>
+ <div class="xt">En algunos móviles (por ejemplo, Samsung plegables) la barra de estado tapa la parte de arriba de la app. Elige «Añadir margen» si te pasa.</div>
  <div class="xt" id="avmail"></div>
  <div class="msg" id="avmsg"></div>
  <div class="row" style="margin-top:8px"><button id="avno">Cancelar</button><button id="avok" class="pri">Guardar</button></div>
@@ -864,6 +867,19 @@ var COLS={rojo:["Rojo","#d62828","#f08080"],amarillo:["Amarillo","#f2c500","#fbe
 var COLK=Object.keys(COLS);
 var KEY="statsCurling2";
 var COPYR="© 2026 Mikel Unanue. Todos los derechos reservados.";
+
+/* Margen de la barra de estado: si el móvil dibuja la app por debajo de la barra (p. ej. Samsung plegables)
+   y el navegador no informa de la zona segura, se añade un margen. Ajustable en Mi perfil. */
+function safeTop(){var de=document.documentElement,mode="auto";try{mode=localStorage.getItem("statsCurlingTopPad")||"auto"}catch(e){}
+ var pr=document.createElement("div");pr.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";document.body.appendChild(pr);
+ var cs=getComputedStyle(pr),et=parseFloat(cs.paddingTop)||0,eb=parseFloat(cs.paddingBottom)||0;pr.remove();
+ var sa=window.matchMedia&&(matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches),
+  pt=innerHeight>innerWidth,sh=pt?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height),
+  full=sa&&(sh-innerHeight)<30,top=0,bot=0;
+ if(mode==="on"||(mode==="auto"&&full&&et<1)){top=Math.max(et,40);bot=Math.max(eb,16)}
+ if(top){de.style.setProperty("--sat",top+"px");de.style.setProperty("--sab",bot+"px")}else{de.style.removeProperty("--sat");de.style.removeProperty("--sab")}
+ window.SAFE={mode:mode,env:et,full:full,applied:top,sh:sh,ih:innerHeight}}
+safeTop();addEventListener("resize",function(){clearTimeout(safeTop.t);safeTop.t=setTimeout(safeTop,250)});
 // Geometría de la hoja (pies): tee en 0, backline en -6, zona de piedras fuera de juego hasta -13, hog en 21
 var YB=-6,YOUT=-6.6,YMIN=-9.5,YHOG=21,YMAX=22.5;
 var ZM=1;try{ZM=+localStorage.getItem("statsCurlingZoom")||1}catch(e){}
@@ -2389,7 +2405,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v51",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v52",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2464,7 +2480,8 @@ function avCur(){var d=GATE.D||{},c=GATE.cache()||{},a=d.avatar;if(!a){try{a=loc
 function avPaint(){var src=avCur();document.querySelectorAll(".avimg").forEach(function(i){i.src=src});var d=GATE.D||{},c=GATE.cache()||{};$("bmwho").textContent=d.name||c.name||c.email||""}
 var LGD={data:null};
 function lgPrev(u){$("lgprev").src=u||"";$("lgprev").className=u?"":"hide";$("lgnone").className=u?"hide":""}
-function avOpen(){var d=GATE.D||{},c=GATE.cache()||{};AV.data=d.avatar||null;LGD.data=null;lgPrev(lgUser());$("avprev").src=avCur();$("avname").value=d.name||c.name||"";$("avclub").value=d.club||c.club||"";$("avmail").textContent="Cuenta: "+(c.email||(GATE.U&&GATE.U.email)||"");$("avmsg").textContent="";var ab=$("avbaja");ab.href=ab.href.split("Correo%20de%20la%20cuenta%3A%20")[0]+"Correo%20de%20la%20cuenta%3A%20"+encodeURIComponent(c.email||(GATE.U&&GATE.U.email)||"");$("avm").className="pzpop"}
+$("avtop").onchange=function(){try{localStorage.setItem("statsCurlingTopPad",this.value)}catch(e){}safeTop()};
+function avOpen(){try{$("avtop").value=localStorage.getItem("statsCurlingTopPad")||"auto"}catch(e){}var d=GATE.D||{},c=GATE.cache()||{};AV.data=d.avatar||null;LGD.data=null;lgPrev(lgUser());$("avprev").src=avCur();$("avname").value=d.name||c.name||"";$("avclub").value=d.club||c.club||"";$("avmail").textContent="Cuenta: "+(c.email||(GATE.U&&GATE.U.email)||"");$("avmsg").textContent="";var ab=$("avbaja");ab.href=ab.href.split("Correo%20de%20la%20cuenta%3A%20")[0]+"Correo%20de%20la%20cuenta%3A%20"+encodeURIComponent(c.email||(GATE.U&&GATE.U.email)||"");$("avm").className="pzpop"}
 $("bmav").onclick=avOpen;$("hav").onclick=avOpen;
 $("avclose").onclick=$("avno").onclick=function(){$("avm").className="hide pzpop"};
 $("avpick").onclick=function(){$("avfile").value="";$("avfile").click()};
@@ -3546,7 +3563,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v51";
+const APPV="v52";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
