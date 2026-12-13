@@ -186,7 +186,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .dymh{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:16px}.dyrow{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13.5px}.dyrl{width:72px}.dybar{flex:1;height:10px;background:#eef1f5;border-radius:6px;overflow:hidden}.dybar i{display:block;height:100%}
 .dycal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:12px}.dycal span{text-align:center;font-size:12px;padding:6px 0;border-radius:8px;position:relative}.dch{color:var(--mu);font-weight:700}.dcd{background:#f1f3f6;color:#9aa3ad}.dcd.has{color:#fff;font-weight:700}.dcd.today{outline:2px solid #1f6feb}.dcd i{position:absolute;right:1px;top:-3px;font-style:normal;font-size:10px}
 .dyitem{border-top:1px solid var(--bd);padding:6px 0}.dyitem summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13.5px}.dyitem summary span b{text-transform:capitalize}.dyib{padding:6px 0 4px 34px}.dytx{white-space:normal;font-size:14px;line-height:1.45}.dyib audio{width:100%;margin-top:6px}
-.dyshare{margin-top:10px;font-size:13px;background:#fff6dd;border-radius:10px;padding:8px 10px;color:#6b4a00}.dypush{font-size:13.5px}.dypriv{font-size:13px;background:#f7f9fc}
+.dyshare{margin-top:10px;font-size:13px;background:#fff6dd;border-radius:10px;padding:8px 10px;color:#6b4a00}.dypush{font-size:13.5px}.dyh2{font-weight:700;font-size:16px;margin-bottom:8px}.dycr button{flex:1}#dychart svg{display:block;margin-top:6px}.dypriv{font-size:13px;background:#f7f9fc}
 .fmbm{margin-top:10px;background:linear-gradient(135deg,#fff7e0,#fffbf0);border-color:#f2d27a}.fmbmt{font-weight:700;font-size:17px;color:#8a5a00}.fmsec{margin:18px 0 4px;font-weight:700;font-size:16px;color:#14532d}
 .fmcl{margin-top:10px;background:linear-gradient(135deg,#e7f6ee,#f2fbf6);border-color:#bfe5cc}.fmclt{font-weight:700;font-size:17px;color:#14532d}.fmcats{margin-top:10px;flex-wrap:wrap}
 .cbh{display:flex;align-items:center;gap:8px;grid-column:1/-1}.cbh .now{flex:1 1 auto;min-width:0}.cbody{display:contents}.cbh .csum{flex:1;min-width:0;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctog{white-space:nowrap}.mini .cbody{display:none!important}.card.mini{padding-top:10px;padding-bottom:10px}:not(.mini)>.cbh .csum{display:none}:not(.mini)>.cbh{margin-bottom:8px}#cmorew .csum{font-weight:400;color:var(--mu)}
@@ -580,6 +580,7 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  <div class="pzbar"><button id="dyback" title="Volver">◀</button><b style="flex:1">📔 Mi diario</b></div>
  <div class="bmin">
   <div class="dyhd" id="dydate"></div>
+  <div class="card" id="dychart"></div>
   <div class="card" id="dytoday"></div>
   <div class="card dypush" id="dypush"></div>
   <div class="card" id="dymonth"></div>
@@ -2405,7 +2406,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v52",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v53",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -2725,7 +2726,7 @@ function dyDraw(){var t=dyNowISO(),h=new Date().getHours(),e=DY.E[t],box=$("dyto
  else if(dyElse()){box.innerHTML='<div class="dydone"><div style="font-size:40px">📱</div><div><b>Hoy ya has rellenado tu diario en otro dispositivo.</b><div class="hm">Tus notas se quedan en ese dispositivo y aquí no se pueden ver. Usa siempre el mismo dispositivo para tu diario, o junta los dos con «Copia de seguridad» y «Recuperar copia».</div></div></div>'}
  else if(h<DY_FROM){box.innerHTML='<div class="dywait">🕕 El diario de hoy se abre a las <b>18:00</b> y puedes rellenarlo hasta las <b>24:00</b>.</div>'}
  else dyForm();
- dyMonth()}
+ dyMonth();dyChart()}
 function dyForm(){var box=$("dytoday");DY.mood=DY.mood||0;
  box.innerHTML='<div class="lbl" style="margin-top:0">¿Cómo te sientes hoy?</div><div class="dyfaces">'+[1,2,3,4].map(function(k){return'<button class="dyf'+(DY.mood===k?' on':'')+'" data-k="'+k+'">'+dyFace(k,58)+'<span>'+DY_M[k].t+'</span></button>'}).join("")+'</div>'+
   '<div class="dytg"><button class="dycurl'+(DY.curl?' on':'')+'" id="dycurl">'+dyStone(42,DY.curl)+'<span><b>'+(DY.curl?'Curling ✓':'Curling')+'</b><small>'+(DY.curl?'Hoy he practicado curling':'¿Has practicado curling hoy?')+'</small></span></button>'+
@@ -2896,6 +2897,45 @@ $("fmdygo").onclick=dyOpen;
 // Abrir el diario desde la notificación (…#diario)
 (function(){if(location.hash==="#diario"){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}FM.openDiary=true;setTimeout(function(){if(window.GATE)GATE.go("form")},300)}})();
 window.addEventListener("hashchange",function(){if(location.hash!=="#diario")return;try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}if(window.FM&&FM.u&&$("form").className!=="hide"){dyOpen()}else{FM.openDiary=true;if(window.GATE)GATE.go("form")}});
+/* --- Gráfica de evolución (semana, mes, año, todo) --- */
+DY.cr={r:"w",o:0};
+function dyISO(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function dyD(iso){var p=iso.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function dyRange(){var r=DY.cr.r,o=DY.cr.o,now=dyD(dyNowISO()),a,b,lab;
+ if(r==="w"){var dw=(now.getDay()+6)%7;a=new Date(now);a.setDate(now.getDate()-dw+7*o);b=new Date(a);b.setDate(a.getDate()+6);lab=a.getDate()+" "+DY_MES[a.getMonth()].slice(0,3)+" – "+b.getDate()+" "+DY_MES[b.getMonth()].slice(0,3)+" "+b.getFullYear()}
+ else if(r==="m"){a=new Date(now.getFullYear(),now.getMonth()+o,1);b=new Date(a.getFullYear(),a.getMonth()+1,0);lab=DY_MES[a.getMonth()].replace(/^./,function(c){return c.toUpperCase()})+" "+a.getFullYear()}
+ else if(r==="y"){a=new Date(now.getFullYear()+o,0,1);b=new Date(a.getFullYear(),11,31);lab=String(a.getFullYear())}
+ else{var ks=Object.keys(DY.E).sort();a=ks.length?dyD(ks[0]):new Date(now);b=new Date(now);lab="Desde "+a.getDate()+" "+DY_MES[a.getMonth()].slice(0,3)+" "+a.getFullYear()}
+ return{a:a,b:b,lab:lab}}
+function dyChart(){var box=$("dychart");if(!box)return;var R=dyRange(),days=[],d=new Date(R.a);
+ while(d<=R.b){days.push(dyISO(d));d.setDate(d.getDate()+1)}
+ var n=days.length,agg=n>120,pts=[];
+ if(!agg)days.forEach(function(iso,i){var e=DY.E[iso];pts.push({i:i,v:e?e.mood:null,iso:iso,e:e})});
+ else{for(var i=0;i<n;i+=7){var sl=days.slice(i,i+7),v=sl.map(function(x){return DY.E[x]}).filter(Boolean);pts.push({i:i+Math.min(3,sl.length-1),v:v.length?v.reduce(function(s,e){return s+e.mood},0)/v.length:null,iso:sl[0],k:v.length})}}
+ var W=400,H=190,L=34,Rr=10,T=12,B=26,pw=W-L-Rr,ph=H-T-B,X=function(i){return L+(n>1?i/(n-1):0.5)*pw},Y=function(v){return T+ph-(v-1)/3*ph};
+ var s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Evolución del ánimo">';
+ [1,2,3,4].forEach(function(k){var y=Y(k);s+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+y+'" y2="'+y+'" stroke="'+DY_M[k].c+'" stroke-opacity=".35" stroke-dasharray="3 4"/>'+dyFace(k,22).replace('<svg ','<svg x="4" y="'+(y-11)+'" ')});
+ // etiquetas eje X
+ var lbl=[];if(DY.cr.r==="w")days.forEach(function(iso,i){lbl.push([i,["L","M","X","J","V","S","D"][(dyD(iso).getDay()+6)%7]+dyD(iso).getDate()])});
+ else if(DY.cr.r==="m")days.forEach(function(iso,i){var dd=dyD(iso).getDate();if(dd===1||dd%5===0&&dd<30)lbl.push([i,String(dd)])});
+ else{var step=n>800?2:1;days.forEach(function(iso,i){var dt=dyD(iso);if(dt.getDate()===1&&(DY.cr.r==="y"||dt.getMonth()%(n>400?3:1)===0)&&(DY.cr.r!=="y"||true))lbl.push([i,DY.cr.r==="y"?DY_MES[dt.getMonth()].slice(0,1).toUpperCase():DY_MES[dt.getMonth()].slice(0,3)+(dt.getMonth()===0||lbl.length===0?" "+String(dt.getFullYear()).slice(2):"")])})}
+ lbl.forEach(function(l){s+='<text x="'+X(l[0]).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle" font-size="'+(DY.cr.r==="w"?12:11)+'" fill="#6b7686">'+l[1]+'</text>'});
+ // línea (se corta en los días sin rellenar)
+ var seg=[],cur=[];pts.forEach(function(p){if(p.v==null){if(cur.length)seg.push(cur);cur=[]}else cur.push(p)});if(cur.length)seg.push(cur);
+ seg.forEach(function(sg){if(sg.length>1)s+='<polyline fill="none" stroke="#5b6b7c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="'+sg.map(function(p){return X(p.i).toFixed(1)+","+Y(p.v).toFixed(1)}).join(" ")+'"/>'});
+ var r=n<=10?7:n<=40?4.5:2.6;
+ pts.forEach(function(p){if(p.v==null)return;var k=Math.min(4,Math.max(1,Math.round(p.v))),x=X(p.i),y=Y(p.v);
+  s+='<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r+'" fill="'+DY_M[k].c+'" stroke="#fff" stroke-width="1.5"><title>'+(agg?"Semana del "+dyD(p.iso).getDate()+" "+DY_MES[dyD(p.iso).getMonth()].slice(0,3)+": media "+eqF2(p.v)+" ("+p.k+(p.k===1?" día":" días")+")":dyD(p.iso).getDate()+" "+DY_MES[dyD(p.iso).getMonth()]+": "+DY_M[p.v].t+(p.e.curl?" · curling":"")+(p.e.off?" · fuera del hielo":""))+'</title></circle>';
+  if(!agg&&n<=40&&p.e){if(p.e.curl)s+='<circle cx="'+x.toFixed(1)+'" cy="'+(y-r-4).toFixed(1)+'" r="2.6" fill="#e5484d"/>';if(p.e.off)s+='<circle cx="'+(x+(p.e.curl?6:0)).toFixed(1)+'" cy="'+(y-r-4).toFixed(1)+'" r="2.6" fill="#1f6feb"/>'}});
+ s+='</svg>';
+ var fl=pts.filter(function(p){return p.v!=null}),ent=days.map(function(x){return DY.E[x]}).filter(Boolean),avg=ent.length?ent.reduce(function(a,e){return a+e.mood},0)/ent.length:0;
+ var tabs=[["w","Semana"],["m","Mes"],["y","Año"],["t","Todo"]];
+ box.innerHTML='<div class="dyh2">📈 Tu evolución</div><div class="chips dycr">'+tabs.map(function(t){return'<button data-r="'+t[0]+'"'+(DY.cr.r===t[0]?' class="on"':'')+'>'+t[1]+'</button>'}).join("")+'</div>'+
+  '<div class="dymh" style="margin-top:6px">'+(DY.cr.r!=="t"?'<button class="tbtn" id="dycp">◀</button>':'<span></span>')+'<b style="font-size:14.5px">'+R.lab+'</b>'+(DY.cr.r!=="t"?'<button class="tbtn" id="dycn"'+(DY.cr.o>=0?' disabled':'')+'>▶</button>':'<span></span>')+'</div>'+
+  (ent.length?s+'<div class="hm">'+ent.length+(ent.length===1?' día rellenado':' días rellenados')+' de '+n+' · ánimo medio: <b>'+DY_M[Math.round(avg)].t+'</b> ('+eqF2(avg)+' sobre 4)'+(agg?' · cada punto es la media de una semana':'')+(!agg&&n<=40?' · <span style="color:#e5484d">●</span> curling <span style="color:#1f6feb">●</span> fuera del hielo':'')+'</div>':'<div class="hm" style="padding:18px 0">No hay días rellenados en este periodo.</div>');
+ box.querySelectorAll(".dycr button").forEach(function(b){b.onclick=function(){DY.cr={r:b.dataset.r,o:0};dyChart()}});
+ if($("dycp"))$("dycp").onclick=function(){DY.cr.o--;dyChart()};if($("dycn"))$("dycn").onclick=function(){if(DY.cr.o<0){DY.cr.o++;dyChart()}}}
+function eqF2(n){return(Math.round(n*10)/10).toFixed(1).replace(".",",")}
 /* ---------- Equivalencias (Plan Nacional) ----------
    Calibración del jugador 0 y comparación de otros cuatro jugadores (in-turn y out-turn por separado).
    Modelo: distancia proporcional al cuadrado de la velocidad (aproximación, no dato medido). */
@@ -3563,7 +3603,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v52";
+const APPV="v53";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
