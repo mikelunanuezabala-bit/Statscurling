@@ -580,10 +580,10 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
  <div class="pzbar"><button id="dyback" title="Volver">◀</button><b style="flex:1">📔 Mi diario</b></div>
  <div class="bmin">
   <div class="dyhd" id="dydate"></div>
-  <div class="card" id="dychart"></div>
   <div class="card" id="dytoday"></div>
   <div class="card dypush" id="dypush"></div>
   <div class="card" id="dymonth"></div>
+  <div class="card" id="dychart"></div>
   <div class="card dypriv">🔒 <b>Tu diario es privado.</b> Lo que escribes y grabas se guarda solo en este dispositivo: no llega a ningún servidor, ni al equipo técnico ni al administrador. Al servidor solo llega que hoy lo has rellenado (para no enviarte el aviso de las 20:00). El último día de cada mes recibirás en tu correo el resumen del mes en PDF.
    <div class="row" style="margin-top:8px"><button id="dybak">💾 Copia de seguridad</button><button id="dyrest">📂 Recuperar copia</button></div><input type="file" id="dyrestf" accept=".json,application/json" class="hide"><div class="xt" id="dybakm">Si cambias de móvil o borras los datos del navegador, el diario se pierde: haz una copia de vez en cuando.</div>
   </div>
@@ -2406,7 +2406,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v53",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v54",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -3603,7 +3603,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v53";
+const APPV="v54";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
