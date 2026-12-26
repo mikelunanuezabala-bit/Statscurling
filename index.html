@@ -196,7 +196,10 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .dycurl span small{display:block;color:var(--mu);font-size:12px;font-weight:400}
 .dynote{margin-top:12px;border:1px solid var(--bd);border-radius:12px;padding:8px 10px}.dynote summary{font-weight:600;cursor:pointer}.dynote summary small{color:var(--mu);font-weight:400}.dynote textarea{margin-top:8px}
 .dyrec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.dyrec button.on{background:#e5484d;color:#fff;border-color:#e5484d}.dyaudio{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.dyaudio audio{flex:1;min-width:200px}
-.dydone{display:flex;gap:14px;align-items:center}.dyrpe{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card)}.dyrpet{font-weight:700;margin-bottom:2px}
+.dydone{display:flex;gap:14px;align-items:center}.dyrpe{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card)}.dyrpet{font-weight:700;margin-bottom:2px;display:flex;align-items:center;gap:8px}.dyrpet span{flex:1}
+.dyr-c{border-left:4px solid #e5484d}.dyr-f{border-left:4px solid #1f6feb}.dyr-x{border-left:4px solid #8e44ad}
+.dyrdel{border:1px solid var(--bd);background:var(--bg);color:var(--mu);border-radius:8px;width:32px;height:32px;font-size:15px;flex:none}
+.dytg3{grid-template-columns:repeat(3,1fr)!important}.dytg3 .dycurl{flex-direction:column;text-align:center;gap:4px;padding:8px 4px}.dytg3 .dycurl span small{font-size:11px}.dycurl.dycomb.on{border-color:#8e44ad;background:#f6eefb}.dycombi{display:flex;gap:2px}
 .dyborg{display:grid;grid-template-columns:repeat(11,1fr);gap:3px}.dyborg button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;padding:9px 0;font-size:15px;font-weight:700;min-width:0}
 .dyborg button.on{background:hsl(var(--h),62%,42%);border-color:hsl(var(--h),62%,36%);color:#fff}.dyborgt{min-height:18px;margin:4px 0 0}
 .dymin{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.dymin input{width:88px}.dymin button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:9px;padding:8px 12px;font-size:14px}.dymin button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
@@ -2701,7 +2704,7 @@ function rpeNeedFrom(){var t=new Date(),a=rpeAdd(t,-7*12),m=new Date(t.getFullYe
 function rpeLoad(force){var f=rpeNeedFrom();if(!force&&RPE.data&&RPE.from&&RPE.from<=f)return Promise.resolve(RPE.data);
  if(!window.FBX||!FBX.rpeList)return Promise.reject(new Error(LL("Necesitas conexión a internet.","You need an internet connection.")));
  RPE.busy=true;return(RPE.self?FBX.rpeMine().then(function(L){f="0000-00-00";return L}):FBX.rpeList(f)).then(function(L){RPE.data=L.filter(function(x){return x&&x.uid&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)});RPE.from=f;RPE.busy=false;return RPE.data},function(e){RPE.busy=false;throw e})}
-function rpeSessions(x){var o=[];[["cur",x.cur],["off",x.off]].forEach(function(p){var s=p[1];if(s&&s.b>=0&&s.b<=10&&s.m>0)o.push({t:p[0],b:s.b,m:s.m,l:s.b*s.m})});return o}
+function rpeSessions(x){var o=[],L=[];if(Array.isArray(x.s))L=x.s.map(function(z){return[z&&z.t,z]});else L=[["c",x.cur],["f",x.off]];L.forEach(function(p){var s=p[1];if(s&&s.b>=0&&s.b<=10&&s.m>0)o.push({t:p[0],b:s.b,m:s.m,l:s.b*s.m})});return o}
 function rpeAthletes(){var A={};(RPE.data||[]).forEach(function(x){var a=A[x.uid]||(A[x.uid]={uid:x.uid,name:"",sex:"",last:""});if(x.d>=a.last){a.last=x.d;a.name=x.name||a.name;a.sex=x.sex||a.sex}});
  return Object.keys(A).map(function(k){return A[k]}).sort(function(a,b){return(a.name||"").localeCompare(b.name||"",LANG==="en"?"en":"es")})}
 function rpeFiltered(){if(RPE.self){var M=rpeAthletes().filter(function(a){return a.uid===RPE.me}),o={};if(M.length)o[RPE.me]=1;RPE.ath=M.length?RPE.me:"";return{A:M,ids:o,n:M.length}}
@@ -2915,7 +2918,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v61",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v62",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -3243,15 +3246,14 @@ function dyDraw(){var t=dyNowISO(),h=new Date().getHours(),e=DY.E[t],box=$("dyto
  $("dydate").textContent=dyDayTxt(T&&T.late?T.d:t).replace(/^./,function(c){return c.toUpperCase()});
  if(T&&T.late){dyForm(T);dyMonth();dyChart();return}
  if(!e&&h<DY_FROM&&DY.E[dyYest()]&&DY.lateSaved===dyYest()){box.innerHTML='<div class="dydone">'+dyFace(DY.E[dyYest()].mood,64)+'<div><b>'+LL("Diario de ayer guardado","Yesterday's journal saved")+'</b><div class="hm">'+LL("El de hoy se abre a las 18:00 y puedes rellenarlo hasta las 24:00.","Today's opens at 18:00 and you can fill it in until 24:00.")+'</div></div></div>';dyMonth();dyChart();return}
- if(e){box.innerHTML='<div class="dydone">'+dyFace(e.mood,64)+'<div><b>Diario de hoy guardado</b><div class="hm">'+DY_M[e.mood].t+(e.curl?' · 🥌 Día de curling':'')+(e.off?' · 🏋️ Fuera del hielo':'')+(e.text?' · 📝 nota':'')+(e.audio?' · 🎤 nota de voz':'')+'</div><div class="hm">Podrás volver a escribir mañana a partir de las 18:00.</div></div></div>'}
+ if(e){box.innerHTML='<div class="dydone">'+dyFace(e.mood,64)+'<div><b>Diario de hoy guardado</b><div class="hm">'+DY_M[e.mood].t+(e.curl?' · 🥌 Día de curling':'')+(e.off?' · 🏋️ Fuera del hielo':'')+(e.ses&&e.ses.length>1?' · '+e.ses.length+' '+LL('entrenamientos','sessions'):'')+(e.text?' · 📝 nota':'')+(e.audio?' · 🎤 nota de voz':'')+'</div><div class="hm">Podrás volver a escribir mañana a partir de las 18:00.</div></div></div>'}
  else if(dyElse()){box.innerHTML='<div class="dydone"><div style="font-size:40px">📱</div><div><b>Hoy ya has rellenado tu diario en otro dispositivo.</b><div class="hm">Tus notas se quedan en ese dispositivo y aquí no se pueden ver. Usa siempre el mismo dispositivo para tu diario, o junta los dos con «Copia de seguridad» y «Recuperar copia».</div></div></div>'}
  else if(h<DY_FROM){box.innerHTML='<div class="dywait">🕕 El diario de hoy se abre a las <b>18:00</b> y puedes rellenarlo hasta las <b>24:00</b>.</div>'}
  else dyForm();
  dyMonth();dyChart()}
 function dyForm(T){var box=$("dytoday");DY.mood=DY.mood||0;T=T||dyTarget()||{};var Y=!!T.late;
  box.innerHTML=(Y?'<div class="dylate">⏰ '+LL("No rellenaste el diario de ayer","You didn't fill in yesterday's journal")+' ('+dyDayTxt(T.d)+'). '+LL("Tienes hasta las <b>12:00</b> para hacerlo.","You have until <b>12:00</b> to do it.")+'</div>':'')+'<div class="lbl" style="margin-top:0">'+(Y?'¿Cómo te sentiste ayer?':'¿Cómo te sientes hoy?')+'</div><div class="dyfaces">'+[1,2,3,4].map(function(k){return'<button class="dyf'+(DY.mood===k?' on':'')+'" data-k="'+k+'">'+dyFace(k,58)+'<span>'+DY_M[k].t+'</span></button>'}).join("")+'</div>'+
-  '<div class="dytg"><button class="dycurl'+(DY.curl?' on':'')+'" id="dycurl">'+dyStone(42,DY.curl)+'<span><b>'+(DY.curl?'Curling ✓':'Curling')+'</b><small>'+(Y?(DY.curl?'Ayer practiqué curling':'¿Practicaste curling ayer?'):(DY.curl?'Hoy he practicado curling':'¿Has practicado curling hoy?'))+'</small></span></button>'+
-  '<button class="dycurl dyoff'+(DY.off?' on':'')+'" id="dyoff">'+dyGym(42,DY.off)+'<span><b>'+(DY.off?'Fuera del hielo ✓':'Fuera del hielo')+'</b><small>'+(Y?(DY.off?'Ayer entrené fuera del hielo':'¿Entrenaste fuera del hielo ayer?'):(DY.off?'Hoy he entrenado fuera del hielo':'¿Has entrenado fuera del hielo?'))+'</small></span></button></div><div id="dyrpe"></div>'+
+  dyTgHtml(Y)+'<div id="dyrpe"></div>'+
   '<details class="dynote" id="dynote"'+(DY.open.note?" open":"")+'><summary>📝 '+(Y?'Tus pensamientos de ayer':'Tus pensamientos de hoy')+' <small>(opcional)</small></summary>'+
    '<textarea id="dytext" rows="5" maxlength="4000" placeholder="Escribe cómo ha ido el día, qué has sentido, qué has aprendido…"></textarea>'+
    '<div class="dyrec"><button id="dyrec">🎤 Grabar audio</button>'+(dySR()?'<button id="dysr">🗣️ Dictar</button>':'')+'<span id="dyrecs" class="xt"></span></div><div id="dyaud"></div></details>'+
@@ -3259,7 +3261,7 @@ function dyForm(T){var box=$("dytoday");DY.mood=DY.mood||0;T=T||dyTarget()||{};v
  $("dytext").value=DY.text||"";$("dytext").oninput=function(){DY.text=this.value};
  $("dynote").ontoggle=function(){DY.open.note=this.open};
  box.querySelectorAll(".dyf").forEach(function(b){b.onclick=function(){DY.mood=+b.dataset.k;box.querySelectorAll(".dyf").forEach(function(x){x.classList.toggle("on",x===b)});$("dymsg").textContent=""}});
- $("dycurl").onclick=function(){DY.curl=!DY.curl;dyForm(T)};$("dyoff").onclick=function(){DY.off=!DY.off;dyForm(T)};dyRpeUI(Y);
+ [["dycurl","c"],["dyoff","f"],["dycomb","x"]].forEach(function(z){$(z[0]).onclick=function(){DY.S=DY.S||[];if(DY.S.length>=6){$("dymsg").textContent=LL("Máximo 6 entrenamientos por día.","Maximum 6 training sessions per day.");return}DY.S.push({t:z[1],b:null,m:null});$("dymsg").textContent="";dyTgUpd(Y);dyRpeUI(Y);var c=document.querySelectorAll(".dyrpe[data-i]");if(c.length)c[c.length-1].scrollIntoView({block:"nearest",behavior:"smooth"})}});dyRpeUI(Y);
  $("dyrec").onclick=dyRecToggle;if($("dysr"))$("dysr").onclick=dyDictate;
  dyAudUI();$("dysave").onclick=dySave}
 function dyAudUI(){var b=$("dyaud");if(!b)return;if(!DY.audio){b.innerHTML="";return}
@@ -3285,9 +3287,10 @@ function dyDictate(){var R=dySR();if(!R)return;if(DY.sr){DY.sr.stop();return}var
 function dySave(){var T=dyTarget();if(!T){dyDraw();return}var t=T.d;if(DY.E[t]){dyDraw();return}if(!DY.chkd){$("dysave").disabled=true;dySrv().then(function(){if(dyElseD(t)){dyDraw();return}DY.chkd=true;if($("dysave"))$("dysave").disabled=false;dySave()});return}DY.chkd=false;
  if(!DY.mood){$("dymsg").textContent="Elige primero cómo te sientes hoy.";return}if(DY.rec){$("dymsg").textContent="Para la grabación antes de guardar.";return}
  var rv=dyRpeCheck();if(rv){$("dymsg").textContent=rv;return}
- var e={k:dyUid()+"|"+t,uid:dyUid(),date:t,mood:DY.mood,curl:!!DY.curl,off:!!DY.off,text:(DY.text||"").trim(),audio:DY.audio||null,dur:DY.dur||0,at:Date.now()};var rp=dyRpeRec(t);if(rp)e.rpe={cur:rp.cur,off:rp.off};
+ var SS=DY.S||[];DY.curl=SS.some(function(x){return x.t!=="f"});DY.off=SS.some(function(x){return x.t!=="c"});
+ var e={k:dyUid()+"|"+t,uid:dyUid(),date:t,mood:DY.mood,curl:!!DY.curl,off:!!DY.off,text:(DY.text||"").trim(),audio:DY.audio||null,dur:DY.dur||0,at:Date.now()};var rp=dyRpeRec(t);if(rp)e.ses=rp.s;
  $("dysave").disabled=true;
- dyPut(e).then(function(){DY.E[t]=e;if(rp)dyRpeQueue(rp);if(T.late)DY.lateSaved=t;DY.mood=0;DY.curl=false;DY.off=false;DY.text="";DY.audio=null;DY.dur=0;DY.open={};DY.rc={};DY.ro={};
+ dyPut(e).then(function(){DY.E[t]=e;if(rp)dyRpeQueue(rp);if(T.late)DY.lateSaved=t;DY.mood=0;DY.curl=false;DY.off=false;DY.text="";DY.audio=null;DY.dur=0;DY.open={};DY.S=[];
   try{localStorage.setItem(dyMarkKey(),t)}catch(x){}dyMarkFlush();dyDraw();if(dyIsLastDay(t)){if(DY.srv&&DY.srv.m){var mm=dyMonthOf(t);DY.srv.m[mm]=Math.max(dySrvN(mm),dyStats(mm).filled)}if(dyShare(dyMonthOf(t))>=0.5)dySend(dyMonthOf(t),true)}})
  .catch(function(err){$("dysave").disabled=false;$("dymsg").textContent="No se ha podido guardar en este dispositivo: "+((err&&err.message)||err)})}
 /* --- Resumen del mes --- */
@@ -3464,27 +3467,37 @@ function eqF2(n){return(Math.round(n*10)/10).toFixed(1).replace(".",DSEP())}
 var DY_BORG=["Reposo","Muy, muy suave","Suave","Moderado","Algo duro","Duro","Duro +","Muy duro","Muy duro +","Casi máximo","Máximo"];
 var DY_BORG_EN=["Rest","Very, very easy","Easy","Moderate","Somewhat hard","Hard","Hard +","Very hard","Very hard +","Near maximal","Maximal"];
 function dyBorgTxt(b){return LANG==="en"?DY_BORG_EN[b]:DY_BORG[b]}
-function dyRpeUI(Y){var box=$("dyrpe");if(!box)return;DY.rc=DY.rc||{};DY.ro=DY.ro||{};var h="";
- function blk(k,on,name,S){if(!on)return"";var x='<div class="dyrpe" data-k="'+k+'"><div class="dyrpet">'+name+'</div><div class="lbl">'+LL("¿Qué tan duro ha sido? Escala de Borg (0-10)","How hard was it? Borg scale (0-10)")+'</div><div class="dyborg">';
-  for(var i=0;i<=10;i++)x+='<button class="'+(S.b===i?"on":"")+'" data-b="'+i+'" style="--h:'+(120-i*12)+'">'+i+'</button>';
-  x+='</div><div class="xt dyborgt">'+(S.b==null?"":S.b+" · "+esc(dyBorgTxt(S.b)))+'</div><div class="lbl">'+LL("Duración (minutos)","Duration (minutes)")+'</div><div class="dymin"><input type="number" inputmode="numeric" min="5" max="600" step="5" value="'+(S.m||"")+'" aria-label="'+LL("Duración (minutos)","Duration (minutes)")+'">'+[30,60,90,120].map(function(v){return'<button data-m="'+v+'" class="'+(S.m===v?"on":"")+'">'+v+'</button>'}).join("")+'</div></div>';return x}
- h+=blk("c",DY.curl,"🥌 "+LL("Curling","Curling"),DY.rc)+blk("o",DY.off,"🏋️ "+LL("Fuera del hielo (físico)","Off-ice (physical)"),DY.ro);
- if((DY.curl||DY.off)){var sx=(GATE.D&&GATE.D.sex)||"";
+function dyTN(t){return t==="c"?"🥌 "+LL("Curling","Curling"):t==="f"?"🏋️ "+LL("Gimnasio / fuera del hielo","Gym / off-ice"):"🔀 "+LL("Combinado (gimnasio + específico)","Combined (gym + specific)")}
+function dyTgHtml(Y){var S=DY.S||[],n=function(t){return S.filter(function(x){return x.t===t}).length};
+ function bt(id,cls,t,ic,ti,sub){var k=n(t);return'<button class="dycurl '+cls+(k?' on':'')+'" id="'+id+'">'+ic+'<span><b>'+ti+(k?' ✓'+(k>1?' ×'+k:''):'')+'</b><small>'+(k?LL("+ Añadir otro","+ Add another"):sub)+'</small></span></button>'}
+ return'<div class="lbl">'+(Y?LL("Entrenamientos de ayer","Yesterday's training"):LL("Entrenamientos de hoy","Today's training"))+' <small class="xt" style="display:inline">'+LL("(toca para añadir; puedes añadir varios)","(tap to add; you can add several)")+'</small></div><div class="dytg dytg3" id="dytgb">'+
+  bt("dycurl","","c",dyStone(36,n("c")>0),LL("Curling","Curling"),LL("Específico en hielo","On-ice specific"))+
+  bt("dyoff","dyoff","f",dyGym(36,n("f")>0),LL("Gimnasio","Gym"),LL("Fuera del hielo","Off-ice"))+
+  bt("dycomb","dycomb","x",'<span class="dycombi">'+dyGym(24,n("x")>0)+dyStone(24,n("x")>0)+'</span>',LL("Combinado","Combined"),LL("Gimnasio + específico","Gym + specific"))+'</div>'}
+function dyTgUpd(Y){var b=$("dytgb");if(!b)return;var t=document.createElement("div");t.innerHTML=dyTgHtml(Y);var nb=t.querySelector("#dytgb");
+ ["dycurl","dyoff","dycomb"].forEach(function(id){var o=$(id),nw=nb.querySelector("#"+id);o.className=nw.className;o.innerHTML=nw.innerHTML})}
+function dyRpeUI(Y){var box=$("dyrpe");if(!box)return;DY.S=DY.S||[];var S=DY.S,h="";
+ S.forEach(function(x,i){h+='<div class="dyrpe dyr-'+x.t+'" data-i="'+i+'"><div class="dyrpet"><span>'+LL("Entrenamiento ","Session ")+(i+1)+' · '+dyTN(x.t)+'</span><button class="dyrdel" data-del="'+i+'" title="'+LL("Quitar","Remove")+'" aria-label="'+LL("Quitar","Remove")+'">✕</button></div><div class="lbl">'+LL("¿Qué tan duro ha sido? Escala de Borg (0-10)","How hard was it? Borg scale (0-10)")+'</div><div class="dyborg">';
+  for(var k=0;k<=10;k++)h+='<button class="'+(x.b===k?"on":"")+'" data-b="'+k+'" style="--h:'+(120-k*12)+'">'+k+'</button>';
+  h+='</div><div class="xt dyborgt">'+(x.b==null?"":x.b+" · "+esc(dyBorgTxt(x.b)))+'</div><div class="lbl">'+LL("Duración (minutos)","Duration (minutes)")+'</div><div class="dymin"><input type="number" inputmode="numeric" min="5" max="600" step="5" value="'+(x.m||"")+'" aria-label="'+LL("Duración (minutos)","Duration (minutes)")+'">'+[30,60,90,120].map(function(v){return'<button data-m="'+v+'" class="'+(x.m===v?"on":"")+'">'+v+'</button>'}).join("")+'</div></div>'});
+ if(S.length){var sx=(GATE.D&&GATE.D.sex)||"";
   if(!sx)h+='<div class="dyrpe"><div class="lbl" style="margin-top:0">'+LL("Sexo (se pide una sola vez)","Sex (asked only once)")+'</div><select id="dysex" class="notr"><option value="">'+LL("Sexo…","Sex…")+'</option><option value="M">'+LL("Masculino","Male")+'</option><option value="F">'+LL("Femenino","Female")+'</option></select></div>';
-  h+='<div class="xt dyrpen">🔒 '+LL("Solo la escala de Borg y la duración se envían a los técnicos del Plan Nacional autorizados. El resto del diario se queda en tu móvil.","Only the Borg scale and the duration are sent to the authorised National Programme coaches. The rest of the journal stays on your phone.")+'</div>'}
+  h+='<div class="xt dyrpen">🔒 '+LL("Solo la escala de Borg, la duración y el tipo de cada entrenamiento se envían a los técnicos del Plan Nacional autorizados. El resto del diario se queda en tu móvil.","Only the Borg scale, duration and type of each session are sent to the authorised National Programme coaches. The rest of the journal stays on your phone.")+'</div>'}
  box.innerHTML=h;if($("dysex")){$("dysex").value=DY.sex||"";$("dysex").onchange=function(){DY.sex=this.value;$("dymsg").textContent=""}}
- box.querySelectorAll(".dyrpe[data-k]").forEach(function(el){var S=el.dataset.k==="c"?DY.rc:DY.ro;
-  el.querySelectorAll("[data-b]").forEach(function(b){b.onclick=function(){S.b=+b.dataset.b;$("dymsg").textContent="";dyRpeUI(Y)}});
-  el.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){S.m=+b.dataset.m;$("dymsg").textContent="";dyRpeUI(Y)}});
-  el.querySelector("input").oninput=function(){var v=parseInt(this.value,10);S.m=isNaN(v)?null:v;$("dymsg").textContent="";el.querySelectorAll("[data-m]").forEach(function(b){b.classList.toggle("on",+b.dataset.m===S.m)})}})}
-function dyRpeCheck(){DY.rc=DY.rc||{};DY.ro=DY.ro||{};var L=[[DY.curl,DY.rc,LL("curling","curling")],[DY.off,DY.ro,LL("fuera del hielo","off-ice")]];
- for(var i=0;i<L.length;i++){if(!L[i][0])continue;var S=L[i][1];
-  if(S.b==null)return LL("Marca la escala de Borg de ","Choose the Borg scale for ")+L[i][2]+".";
-  if(!S.m||S.m<5||S.m>600)return LL("Indica la duración de ","Enter the duration for ")+L[i][2]+LL(" (de 5 a 600 minutos).", " (5 to 600 minutes).")}
- if((DY.curl||DY.off)&&!((GATE.D&&GATE.D.sex)||DY.sex))return LL("Indica tu sexo (solo se pide una vez).","Choose your sex (asked only once).");return""}
-function dyRpeRec(t){if(!DY.curl&&!DY.off)return null;var f=function(on,S){return on?{b:S.b,m:Math.round(S.m)}:null};
+ box.querySelectorAll(".dyrpe[data-i]").forEach(function(el){var x=S[+el.dataset.i];
+  el.querySelector("[data-del]").onclick=function(){S.splice(+el.dataset.i,1);$("dymsg").textContent="";dyTgUpd(Y);dyRpeUI(Y)};
+  el.querySelectorAll("[data-b]").forEach(function(b){b.onclick=function(){x.b=+b.dataset.b;$("dymsg").textContent="";el.querySelectorAll("[data-b]").forEach(function(o){o.classList.toggle("on",o===b)});el.querySelector(".dyborgt").textContent=x.b+" · "+dyBorgTxt(x.b)}});
+  var inp=el.querySelector("input");
+  el.querySelectorAll("[data-m]").forEach(function(b){b.onclick=function(){x.m=+b.dataset.m;inp.value=x.m;$("dymsg").textContent="";el.querySelectorAll("[data-m]").forEach(function(o){o.classList.toggle("on",o===b)})}});
+  inp.oninput=function(){var v=parseInt(this.value,10);x.m=isNaN(v)?null:v;$("dymsg").textContent="";el.querySelectorAll("[data-m]").forEach(function(b){b.classList.toggle("on",+b.dataset.m===x.m)})}})}
+function dyRpeCheck(){var S=DY.S||[];
+ for(var i=0;i<S.length;i++){var x=S[i],nm=LL("del entrenamiento ","for session ")+(i+1);
+  if(x.b==null)return LL("Marca la escala de Borg ","Choose the Borg scale ")+nm+".";
+  if(!x.m||x.m<5||x.m>600)return LL("Indica la duración ","Enter the duration ")+nm+LL(" (de 5 a 600 minutos).", " (5 to 600 minutes).")}
+ if(S.length&&!((GATE.D&&GATE.D.sex)||DY.sex))return LL("Indica tu sexo (solo se pide una vez).","Choose your sex (asked only once).");return""}
+function dyRpeRec(t){var S=DY.S||[];if(!S.length)return null;
  var sx=(GATE.D&&GATE.D.sex)||DY.sex||"",c=GATE.cache()||{};
- return{d:t,cur:f(DY.curl,DY.rc),off:f(DY.off,DY.ro),sex:sx,newSex:!(GATE.D&&GATE.D.sex)&&!!DY.sex,name:(GATE.D&&GATE.D.name)||c.name||""}}
+ return{d:t,s:S.map(function(x){return{t:x.t,b:x.b,m:Math.round(x.m)}}),sex:sx,newSex:!(GATE.D&&GATE.D.sex)&&!!DY.sex,name:(GATE.D&&GATE.D.name)||c.name||""}}
 function dyRpeKey(){return"statsCurlingRpeQ_"+dyUid()}
 function dyRpeQueue(r){var Q=[];try{Q=JSON.parse(localStorage.getItem(dyRpeKey())||"[]")}catch(e){}Q=Q.filter(function(x){return x.d!==r.d});Q.push(r);try{localStorage.setItem(dyRpeKey(),JSON.stringify(Q))}catch(e){}dyRpeFlush()}
 function dyRpeFlush(){if(!window.FBX||!FBX.rpeSave||dyRpeFlush.on)return;var Q=[];try{Q=JSON.parse(localStorage.getItem(dyRpeKey())||"[]")}catch(e){}if(!Q.length)return;dyRpeFlush.on=1;
@@ -4159,7 +4172,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v61";
+const APPV="v62";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
@@ -4218,7 +4231,8 @@ window.FBX={
   const reg=await navigator.serviceWorker.ready;const tk=await M.getToken(M.getMessaging(app),{vapidKey:vk,serviceWorkerRegistration:reg});if(!tk)throw new Error("sin-token");
   const ref=doc(db,"users",u.uid),s=await getDoc(ref),old=(s.exists()&&s.data().push)||[];await updateDoc(ref,{push:[tk].concat(old.filter(x=>x!==tk)).slice(0,5)});return tk},
  rpeSave:async(r)=>{const u=auth.currentUser;if(!u)throw new Error("sin-sesion");const ok=x=>x&&Number.isInteger(x.b)&&x.b>=0&&x.b<=10&&Number.isInteger(x.m)&&x.m>=5&&x.m<=600?{b:x.b,m:x.m}:null;
-  await setDoc(doc(db,"rpe",u.uid+"_"+r.d),{uid:u.uid,d:r.d,name:String(r.name||"").slice(0,100),sex:r.sex==="M"||r.sex==="F"?r.sex:"",cur:ok(r.cur),off:ok(r.off),at:serverTimestamp()})},
+  const s=(Array.isArray(r.s)?r.s:[]).slice(0,6).map(x=>{const o=ok(x);return o&&["c","f","x"].includes(x.t)?{t:x.t,b:o.b,m:o.m}:null}).filter(Boolean);
+  await setDoc(doc(db,"rpe",u.uid+"_"+r.d),{uid:u.uid,d:r.d,name:String(r.name||"").slice(0,100),sex:r.sex==="M"||r.sex==="F"?r.sex:"",s:s,at:serverTimestamp()})},
  rpeMine:async()=>{const u=auth.currentUser;if(!u)throw new Error("sin-sesion");const qs=await getDocs(query(collection(db,"rpe"),where("uid","==",u.uid))),L=[];qs.forEach(s=>{const x=s.data();delete x.at;L.push(x)});return L},
  rpeList:async(from)=>{const qs=await getDocs(query(collection(db,"rpe"),where("d",">=",from))),L=[];qs.forEach(s=>{const x=s.data();delete x.at;L.push(x)});return L},
  config:async()=>{const s=await getDoc(doc(db,"config","app"));return s.exists()?s.data():{}},
