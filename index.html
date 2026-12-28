@@ -196,7 +196,9 @@ textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;b
 .dycurl span small{display:block;color:var(--mu);font-size:12px;font-weight:400}
 .dynote{margin-top:12px;border:1px solid var(--bd);border-radius:12px;padding:8px 10px}.dynote summary{font-weight:600;cursor:pointer}.dynote summary small{color:var(--mu);font-weight:400}.dynote textarea{margin-top:8px}
 .dyrec{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.dyrec button.on{background:#e5484d;color:#fff;border-color:#e5484d}.dyaudio{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}.dyaudio audio{flex:1;min-width:200px}
-.dydone{display:flex;gap:14px;align-items:center}.dyrpe{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card)}.dyrpet{font-weight:700;margin-bottom:2px;display:flex;align-items:center;gap:8px}.dyrpet span{flex:1}
+.dydone{display:flex;gap:14px;align-items:center}#edbar{background:#fff4e0;border:1px solid #f0c36d;border-radius:12px;padding:9px 12px;margin:0 0 10px;display:flex;gap:10px;align-items:center;font-size:14px}#edbar.hide{display:none}#edbar span{flex:1}#edbar button{border:1px solid #d9a441;background:#fff;color:#7a4b00;border-radius:9px;padding:7px 12px;font-size:14px;font-weight:700}
+.shot.editing{outline:2px solid #f0c36d;background:#fff8ea}.edtag{display:inline-block;background:#fff1d6;color:#7a4b00;border-radius:6px;padding:0 6px;margin-left:4px;font-size:11px;font-weight:700}.shot .edb{background:none;border:1px solid var(--bd);border-radius:9px;margin-right:4px;font-size:16px;width:38px;height:38px;padding:0;flex:none}
+.dyrpe{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:10px 0;background:var(--card)}.dyrpet{font-weight:700;margin-bottom:2px;display:flex;align-items:center;gap:8px}.dyrpet span{flex:1}
 .dyr-c{border-left:4px solid #e5484d}.dyr-f{border-left:4px solid #1f6feb}.dyr-x{border-left:4px solid #8e44ad}
 .dyrdel{border:1px solid var(--bd);background:var(--bg);color:var(--mu);border-radius:8px;width:32px;height:32px;font-size:15px;flex:none}
 .dytg3{grid-template-columns:repeat(3,1fr)!important}.dytg3 .dycurl{flex-direction:column;text-align:center;gap:4px;padding:8px 4px}.dytg3 .dycurl span small{font-size:11px}.dycurl.dycomb.on{border-color:#8e44ad;background:#f6eefb}.dycombi{display:flex;gap:2px}
@@ -848,6 +850,7 @@ body.swon #langsw{display:none}
  </div>
 
  <div class="card c-sel" id="csel">
+  <div id="edbar" class="hide"></div>
   <div class="cbh"><div class="now" id="now" style="flex:1;margin:0"></div><button class="tbtn ctog" data-c="sel"></button></div>
   <div class="cbody">
   <div class="lbl">End</div><div class="chips" id="c-end"></div>
@@ -1185,15 +1188,17 @@ function draw(){
  $("exchint").style.display=isExc(s.score)?"block":"none";
  [["rot"],["tp"]].forEach(function(k){$("o-"+k[0]).value=s[k[0]]||""});drawMulti();
  if(document.activeElement!==$("o-otras"))$("o-otras").value=s.otras||"";
- $("now").innerHTML="Ahora: End "+s.end+" · "+dot(s.team)+esc(tn(s.team))+" · Piedra "+s.stone+" · "+esc(pname(s.team,s.player));
+ edBar();
+ $("now").innerHTML=(S.ed?LL("Editando: End ","Editing: End "):"Ahora: End ")+s.end+" · "+dot(s.team)+esc(tn(s.team))+" · Piedra "+s.stone+" · "+esc(pname(s.team,s.player));
  $("tsum").innerHTML=dot(0)+esc(tn(0))+' <span style="color:var(--mu);font-weight:400">vs</span> '+dot(1)+esc(tn(1));miniApply();
  // lista de tiros
  $("n").textContent=S.shots.length;
  var l=$("list");l.innerHTML="";
  S.shots.slice().reverse().forEach(function(x,ri){var i=S.shots.length-1-ri;
   var d=document.createElement("div");d.className="shot";
-  d.innerHTML="<div><b>End "+esc(x.end)+"</b> · "+dot(x.t)+esc(tn(x.t))+" · "+esc(x.name?x.player+" ("+x.name+")":x.player)+" · P"+esc(x.stone)+"<small>"+esc(x.type)+" → "+(isExc(x.score)?"5 ★ excepcional (100%)":esc(x.score)+(pct(x.score)?" ("+pct(x.score)+")":""))+(x.rot?" · "+(x.rot.indexOf("IN")===0?"IN":"OUT"):"")+(x.otras?"<br>📝 "+esc(x.otras):"")+"</small></div>";
+  d.innerHTML="<div><b>End "+esc(x.end)+"</b> · "+dot(x.t)+esc(tn(x.t))+" · "+esc(x.name?x.player+" ("+x.name+")":x.player)+" · P"+esc(x.stone)+"<small>"+esc(x.type)+" → "+(isExc(x.score)?"5 ★ excepcional (100%)":esc(x.score)+(pct(x.score)?" ("+pct(x.score)+")":""))+(x.rot?" · "+(x.rot.indexOf("IN")===0?"IN":"OUT"):"")+(x.otras?"<br>📝 "+esc(x.otras):"")+(x.edP?'<span class="edtag">🖊️ '+LL("dibujo editado","drawing edited")+'</span>':"")+"</small></div>";if(S.ed&&S.ed.i===i)d.className="shot editing";
   if(x.att&&x.att.length){var ab=document.createElement("button");ab.className="attb";ab.textContent="📎 "+x.att.length;ab.title="Ver anexos";ab.onclick=function(){attView(i)};d.appendChild(ab)}
+  var eb=document.createElement("button");eb.className="edb";eb.textContent="✏️";eb.title=LL("Editar este tiro","Edit this shot");eb.setAttribute("aria-label",eb.title);eb.onclick=function(){edStart(i)};d.appendChild(eb);
   var b=document.createElement("button");b.textContent="✕";b.onclick=function(){removeShot(i)};
   d.appendChild(b);l.appendChild(d)});
  drawResult();drawSetup();drawBoard();drawStats();drawLineup();
@@ -1224,6 +1229,7 @@ function saveResult(e,a,b){
  save();draw();drawEnds()
 }
 function removeShot(i){
+ if(S.ed)edCancel(true);
  var x=S.shots[i],e=x.end,isLast=true;(x.att||[]).forEach(function(a){mDel(a.id)});
  for(var j=i+1;j<S.shots.length;j++)if(S.shots[j].end===e)isLast=false;
  S.shots.splice(i,1);
@@ -1269,7 +1275,37 @@ function drawStats(){
 }
 
 /* ---------- Añadir / deshacer ---------- */
+/* ---------- Editar un tiro ya registrado ---------- */
+function cp(o){return JSON.parse(JSON.stringify(o==null?null:o))}
+function edStart(i){var x=S.shots[i];if(!x)return;if(S.ed)edCancel(true);
+ S.ed={i:i,sel:cp(S.sel),board:cp(S.boards[x.end]||[]),be:x.end,bsel:S.bsel,pos0:JSON.stringify(x.pos||[])};
+ S.sel=Object.assign({},S.sel,{end:x.end,team:x.t,stone:String(x.stone),player:x.player,cat:SLOWT.indexOf(x.type)>=0?"slow":"fast",type:x.type,score:x.score,rot:x.rot||"",nj:x.nj||"",nb:x.nb||"",ns:x.ns||"",tp:x.tp||"",otras:x.otras||"",att:(x.att||[]).slice()});
+ S.boards[x.end]=cp(x.pos||[]);S.bsel=-1;if(MINI.sel){MINI.sel=false;try{localStorage.setItem("statsCurlingMini",JSON.stringify(MINI))}catch(_){}}save();draw();
+ var m=$("addmsg");m.className="msg";m.textContent="";$("edbar").scrollIntoView({behavior:"smooth",block:"start"})}
+function edRestore(){var E=S.ed;S.sel=E.sel;S.boards[E.be]=E.board;S.bsel=E.bsel==null?-1:E.bsel;delete S.ed}
+function edCancel(silent){if(!S.ed)return;micStop&&micStop();edRestore();save();if(!silent){draw();var m=$("addmsg");m.className="msg";m.textContent=LL("Edición cancelada: el tiro no se ha cambiado.","Edit cancelled: the shot has not been changed.")}}
+function edBar(){var b=$("edbar");if(!b)return;if(!S.ed||!S.shots[S.ed.i]){b.className="hide";$("add").textContent=LL("Añadir tiro","Add shot");return}
+ var x=S.shots[S.ed.i];b.className="";b.innerHTML='<span>✏️ <b>'+LL("Editando el tiro ","Editing shot ")+(S.ed.i+1)+'</b> · End '+esc(x.end)+' · '+esc(tn(x.t))+' · '+LL("piedra ","stone ")+esc(x.stone)+'<br><small>'+LL("Corrige los datos, la puntuación o el dibujo y pulsa Guardar cambios.","Correct the data, the score or the drawing and press Save changes.")+'</small></span><button id="edcancel">'+LL("Cancelar","Cancel")+'</button>';
+ $("edcancel").onclick=function(){edCancel(false)};$("add").textContent="💾 "+LL("Guardar cambios","Save changes")}
+function edSave(){var E=S.ed,s=S.sel,m=$("addmsg"),x=S.shots[E.i];m.className="msg";
+ if(!x){edCancel(false);return}
+ if(!s.player||!s.type||s.score===""){m.textContent="Falta tipo de tiro o puntuación.";return}
+ var dup=S.shots.some(function(y,j){return j!==E.i&&y.end===s.end&&y.t===s.team&&String(y.stone)===String(s.stone)});
+ if(dup){m.textContent=LL("Ya hay otro tiro de ese equipo con esa piedra en ese end.","There is already another shot by that team with that stone in that end.");return}
+ var newPos=cp(S.boards[s.end]||[]),draw0=E.pos0,drawCh=JSON.stringify(newPos)!==draw0;
+ var F=["end","t","player","name","stone","rot","type","score","nj","nb","ns","tp","otras"],old={};F.forEach(function(k){old[k]=x[k]});
+ var nx={end:s.end,t:s.team,player:s.player,name:pn(s.team,s.player),stone:String(s.stone),rot:s.rot,type:s.type,score:s.score,nj:s.nj,nb:s.nb,ns:s.ns,tp:s.tp,otras:(s.otras||"").trim()};
+ var dataCh=F.some(function(k){return String(old[k]==null?"":old[k])!==String(nx[k]==null?"":nx[k])})||JSON.stringify(x.att||[])!==JSON.stringify(s.att||[]);
+ var isLast=x.end===s.end&&!S.shots.some(function(y,j){return j>E.i&&y.end===x.end});
+ Object.assign(x,nx,{cat:cat(s.type),att:(s.att||[]).slice(),pos:newPos});
+ if(drawCh){x.edP=1;x.edAt=Date.now()}
+ var n=E.i+1;micStop&&micStop();edRestore();
+ if(isLast)S.boards[x.end]=cp(newPos);
+ save();draw();m.className="msg ok";
+ m.textContent=!dataCh&&!drawCh?LL("No había cambios en el tiro ","No changes in shot ")+n+".":LL("Cambios guardados en el tiro ","Changes saved in shot ")+n+" (End "+x.end+")"+(drawCh?" · "+LL("dibujo editado","drawing edited"):"")+"."}
+
 $("add").onclick=function(){
+ if(S.ed){edSave();return}
  var s=S.sel,m=$("addmsg");m.className="msg";
  if(!s.player||!s.type||s.score===""){m.textContent="Falta tipo de tiro o puntuación.";return}
  var L=S.boards[s.end]||[],placed=L.some(function(x){return x.t===s.team&&x.n===+s.stone});
@@ -1392,7 +1428,7 @@ function thrownPath(prev,cur,key,rot){
 function drawBoard(){
  var s=S.sel,v=bview(),y0=v[0],y1=v[1],L=S.boards[s.end]||[];
  if(S.bsel>=L.length)S.bsel=-1;
- var h=sheetSVG(L,{y0:y0,y1:y1,flip:!!S.flip,moves:linesOn()?moves(basePos(s.end),L):[],path:linesOn()?thrownPath(basePos(s.end),L,{t:s.team,n:+s.stone},s.rot):null,sel:S.bsel,cur:{t:s.team,n:+s.stone}});
+ var h=sheetSVG(L,{y0:y0,y1:y1,flip:!!S.flip,moves:linesOn()?moves(basePos(s.end,S.ed?S.ed.i:null),L):[],path:linesOn()?thrownPath(basePos(s.end,S.ed?S.ed.i:null),L,{t:s.team,n:+s.stone},s.rot):null,sel:S.bsel,cur:{t:s.team,n:+s.stone}});
  $("bflip").textContent=S.flip?"⟲ Casa abajo":"⟲ Casa arriba";
  var bd=$("board"),zw=14.5/ZM,zh=(y1-y0)/ZM,hc=S.flip?(y0+y1):0,zy=Math.min(Math.max(hc-zh/2,y0),y1-zh);bd.setAttribute("viewBox",(-zw/2)+" "+zy+" "+zw+" "+zh);bd.innerHTML=h;
  $("bzout").disabled=ZM<=1;$("bzin").disabled=ZM>=3;$("bzlv").textContent=ZM>1?"×"+String(ZM).replace(".",DSEP()):"";
@@ -1605,7 +1641,7 @@ function vData(k){
  var d=S.ends[s.end]||{},last=pos===inEnd.length&&endDone(s.end),endRes=null;
  if(last&&(d.a||d.b))endRes={t:(+d.a>0)?0:(+d.b>0)?1:-1,pts:+d.a||+d.b||0,a:a+(+d.a||0),b:b+(+d.b||0)};
  return{s:s,end:s.end,pos:pos,n:inEnd.length,a:a,b:b,h:hammerOf(s.end),who:s.name?s.player+" ("+s.name+")":s.player,
-  rot:s.rot?(s.rot.indexOf("IN")===0?"IN":"OUT"):"",catn:s.cat===FAST?"Fast stones":"Slow stones",notes:[s.nj,s.nb,s.ns,s.tp,(s.otras&&(!REC.on||notesOn()))?"Nota: "+s.otras:""].filter(Boolean).join(" · "),
+  rot:s.rot?(s.rot.indexOf("IN")===0?"IN":"OUT"):"",catn:s.cat===FAST?"Fast stones":"Slow stones",notes:[s.nj,s.nb,s.ns,s.tp,(s.otras&&(!REC.on||notesOn()))?"Nota: "+s.otras:"",s.edP?"✏️ "+LL("Dibujo editado","Drawing edited"):""].filter(Boolean).join(" · "),
   boxes:[[(s.name||s.player)+" en el partido",pl?pl.p+"%":"—",pl?tiros(pl.n):""],[s.type.replace(/ \(\w\)$/,"")+" · "+LB(s.t),ty?ty.p+"%":"—",ty?tiros(ty.n):""],[LB(0),t0?t0.p+"%":"—","equipo"],[LB(1),t1?t1.p+"%":"—","equipo"]],
   sr:shotRock(vCur(k)),endRes:endRes}
 }
@@ -2918,7 +2954,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v63",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v64",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -4175,7 +4211,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v63";
+const APPV="v64";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
