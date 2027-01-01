@@ -867,6 +867,7 @@ body.swon #langsw{display:none}
   <div class="lbl">Tipo de end</div><div class="chips" id="c-spp"></div>
   <div id="sidew"><div class="lbl">Lado del power play (visto desde quien lanza)</div><div class="chips" id="c-sside"></div></div>
   <div class="msg" id="setmsg"></div>
+  <div id="setfix"></div>
  </div>
  <div class="card res hide" id="rescard">
   <div class="lbl" id="restit" style="font-weight:600;color:var(--tx)"></div>
@@ -1355,18 +1356,20 @@ function edSave(){var E=S.ed,s=S.sel,m=$("addmsg"),x=S.shots[E.i];m.className="m
 $("add").onclick=function(){
  if(S.ed){edSave();return}
  var s=S.sel,m=$("addmsg");m.className="msg";
+ if(S.mode==="2"&&!endHasShots(s.end)&&!(S.base&&S.base[s.end]&&S.base[s.end].length)){m.textContent="Dobles mixto: antes del primer tiro del End "+s.end+" marca quién tiene el hammer (y si es normal o power play) en «Preparación del End» para colocar las piedras.";$("setcard").scrollIntoView({behavior:"smooth",block:"center"});return}
  var lv=lvOn();if(lv&&!Object.keys(lvOwnK()).length){m.textContent=LL("Elige arriba, en «Partido compartido», qué bloques llevas.","Choose above, in «Shared game», which blocks you take.");return}
  if(!s.player||((!lv||lvOwn("st"))&&(!s.type||s.score===""))){m.textContent="Falta tipo de tiro o puntuación.";return}
  var L=S.boards[s.end]||[],placed=L.some(function(x){return x.t===s.team&&x.n===+s.stone});
  var nx0={end:s.end,t:s.team,player:s.player,name:pn(s.team,s.player),stone:s.stone,rot:s.rot,cat:cat(s.type),type:s.type,score:s.score,nj:s.nj,nb:s.nb,ns:s.ns,tp:s.tp,otras:(s.otras||"").trim(),att:(s.att||[]).slice(),pos:JSON.parse(JSON.stringify(L))};
  if(s.bp)nx0.bp={x:s.bp.x,y:s.bp.y};if(s.swz&&(s.swz[0]||s.swz[1]||s.swz[2]))nx0.swz=s.swz.slice();
  if(lv){var ok=lvOwnK(),ex=S.shots.find(function(x){return x.end===s.end&&x.t===s.team&&x.stone===String(s.stone)});nx0.k=ok;
-  if(ex){Object.keys(ok).forEach(function(b){LVB[b].forEach(function(f){if(nx0[f]===undefined)delete ex[f];else ex[f]=nx0[f]})});ex.k=Object.assign({},ex.k||{},ok);if(ok.st)ex.cat=nx0.cat}
+  if(s.rotAuto&&ok.mp&&!ok.cp&&nx0.rot)ok.rt=1;nx0.k=ok;
+  if(ex){Object.keys(ok).forEach(function(b){LVB[b].forEach(function(f){if(f==="rot"&&!nx0.rot&&ex.rot)return;if(nx0[f]===undefined)delete ex[f];else ex[f]=nx0[f]})});ex.k=Object.assign({},ex.k||{},ok);if(ok.st)ex.cat=nx0.cat}
   else{if(!ok.pz)nx0.pos=JSON.parse(JSON.stringify(basePos(s.end)||(S.base&&S.base[s.end])||[]));S.shots.push(nx0);lvSort()}LIVE.last=lvId(nx0)}
  else S.shots.push(nx0);HZB.bpm=false;
  var msg="Añadido: "+tn(s.team)+" · piedra "+s.stone+(S.draw!==0&&perm("pDraw")&&!placed?" (sin piedra en la hoja)":"");
  var pe=s.end;
- s.cat="";s.type="";s.score="";s.rot="";s.nj="";s.nb="";s.ns="";s.tp="";s.otras="";s.att=[];s.bp=null;s.swz=[0,0,0];micStop();
+ s.cat="";s.type="";s.score="";s.rot="";s.nj="";s.nb="";s.ns="";s.tp="";s.otras="";s.att=[];s.bp=null;s.swz=[0,0,0];s.rotAuto=false;micStop();
  S.bsel=-1;advanceFrom(pe);
  if(endDone(pe)&&s.end!==pe)msg+=". End "+pe+" completo.";
  save();draw();m.textContent=msg;m.className="msg ok";
@@ -1382,7 +1385,7 @@ $("o-type").onchange=function(){S.sel.type=this.value;checkScore();save();draw()
 ["rot","tp"].forEach(function(k){
  var o={rot:ROT,tp:TP}[k],el=$("o-"+k);
  el.innerHTML='<option value="">—</option>'+o.map(function(v){return'<option value="'+esc(v)+'">'+esc(v)+"</option>"}).join("");
- el.onchange=function(){S.sel[k]=this.value;save()}});
+ el.onchange=function(){S.sel[k]=this.value;if(k==="rot"){S.sel.rotAuto=false;var t=hzRotSync("rot");if(t){hzRotMsg(t);drawBoard()}}save()}});
 // Fecha: el calendario trabaja en aaaa-mm-dd; se guarda y exporta como dd/mm/aaaa
 function toISO(d){var m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(d||"");return m?m[3]+"-"+("0"+m[2]).slice(-2)+"-"+("0"+m[1]).slice(-2):(/^\d{4}-\d{2}-\d{2}$/.test(d||"")?d:"")}
 function fromISO(v){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||"");return m?m[3]+"/"+m[2]+"/"+m[1]:""}
@@ -1511,7 +1514,7 @@ function drawBoard(){
  bd.addEventListener("pointerdown",function(e){
   e.preventDefault();var q=pt(e),s=S.sel,L=curBoard(),best=-1,bs=0.65;
   if(lvOn()&&!S.ed&&!lvOwn("pz")&&!HZB.bpm){var hm=$("bhint");if(hm)hm.innerHTML="👥 "+LL("La pizarra la lleva otro técnico. Si quieres dibujar tú, marca 🖊️ Pizarra en «Mis bloques».","Another coach takes the board. To draw yourself, tick 🖊️ Board in «My blocks».");return}
-  if(HZB.bpm){var by=hzDi(q.y);if(by<0)by=0;S.sel.bp={x:rnd(clamp(q.x,-6.75,6.75)),y:Math.round(Math.min(HZ.HOGF,by)*20)/20};save();drawBoard();return}
+  if(HZB.bpm){var by=hzDi(q.y);if(by<0)by=0;S.sel.bp={x:rnd(clamp(q.x,-6.75,6.75)),y:Math.round(Math.min(HZ.HOGF,by)*20)/20};save();hzRotMsg(hzRotSync("bp"));drawBoard();return}
   L.forEach(function(st,i){var d=Math.hypot(st.x-q.x,st.y-q.y);if(d<bs){bs=d;best=i}});
   if(best<0){
    var ex=-1;L.forEach(function(st,i){if(st.t===s.team&&st.n===+s.stone)ex=i});
@@ -1521,7 +1524,7 @@ function drawBoard(){
   drawBoard()});
  bd.addEventListener("pointermove",function(e){
   if(drag<0)return;var L=S.boards[S.sel.end];if(!L||!L[drag])return;setPos(L[drag],pt(e));moved=true;drawBoard()});
- function up(){if(drag>=0){drag=-1;save();drawBoard()}}
+ function up(){if(drag>=0){drag=-1;save();if(S.sel.bp)hzRotMsg(hzRotSync("bp"));drawBoard()}}
  bd.addEventListener("pointerup",up);bd.addEventListener("pointercancel",up);
  $("bflip").onclick=function(){S.flip=!S.flip;save();drawBoard()};
  $("bdel").onclick=function(){var L=S.boards[S.sel.end];if(L&&S.bsel>=0&&L[S.bsel]){L.splice(S.bsel,1);S.bsel=-1;save();drawBoard()}};
@@ -1670,6 +1673,7 @@ function drawSetup(){
  c.className="card";$("settit").textContent="Preparación del End "+e+" (dobles mixto)";
  // Coloca automáticamente la posición normal al empezar un end nuevo
  if(!cfg&&(h===0||h===1)&&!endHasShots(e)){S.endset[e]={pp:0};placeSet(e);save();cfg=S.endset[e]}
+ if((h===0||h===1)&&!endHasShots(e)&&S.sel.stone==="1"&&!S.ed&&S.sel.team!==firstTeam(e)){S.sel.team=firstTeam(e);S.sel.player=role(1);save()}
  cfg=cfg||{pp:0};
  chips("c-sham",[[0,dot(0)+esc(tn(0))],[1,dot(1)+esc(tn(1))]],h,function(v){S.hammer[e]=v;S.endset[e]=S.endset[e]||{pp:0};placeSet(e);
   if(!endHasShots(e))setSel(e,firstTeam(e),1);save();draw()});
@@ -1682,7 +1686,15 @@ function drawSetup(){
  else if(cfg.pp){var u=ppUsed(h,e);msg="Power play de "+tn(h)+(u?" · ¡Ojo! ya lo usó en el End "+u+" (solo hay uno por partido)":"")}
  else msg="Piedras colocadas: "+tn(h)+" en el 4 pies, "+tn(1-h)+" de guardia central. Empieza "+tn(1-h)+".";
  $("setmsg").textContent=msg;
+ var fx=$("setfix");fx.innerHTML="";
+ if(endHasShots(e)&&!(S.base&&S.base[e]&&S.base[e].length)){
+  if(h!==0&&h!==1)fx.innerHTML='<div class="msg" style="color:#b8860b">⚠️ '+esc("Este end se empezó sin las piedras colocadas. Marca quién tenía el hammer para añadirlas.")+'</div>';
+  else{fx.innerHTML='<div class="msg" style="color:#b8860b">⚠️ '+esc("Este end se empezó sin las piedras colocadas.")+'</div><button class="big sec" id="setfixb">'+esc("Añadir ahora las piedras colocadas a los tiros de este end")+'</button>';
+   $("setfixb").onclick=function(){placeRetro(e);save();draw()}}}
 }
+// Añade las piedras colocadas de dobles mixto a un end que ya tiene tiros (si se empezó sin marcar el hammer)
+function placeRetro(e){var keep=(S.boards[e]||[]).slice();S.endset[e]=S.endset[e]||{pp:0};if(!placeSet(e))return;var B=S.base[e];S.boards[e]=B.concat(keep.filter(function(x){return x.n!==0}));
+ S.shots.forEach(function(x){if(x.end!==e)return;var L=x.pos||[];B.forEach(function(b){if(!L.some(function(q){return q.t===b.t&&q.n===0}))L.unshift({t:b.t,n:0,x:b.x,y:b.y})});x.pos=L})}
 
 /* ---------- DSC (Last Stone Draw) y condiciones del hielo ---------- */
 var DSCMAX=199.6,ST=null;
@@ -3103,7 +3115,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v70",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v71",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -4463,6 +4475,12 @@ function hzSWHtml(L,us){var o=1-us,grp=[["fav","🟢 "+LL("A nuestro favor: el r
  return h||'<p>'+LL("Todavía no hay zonas con al menos 2 tiros de cada equipo y diferencias claras.","There are no zones yet with at least 2 shots per team and clear differences.")+'</p>'}
 /* ---------- En la pizarra: breakpoint, trazada y tramos ---------- */
 function hzCurShot(){var s=S.sel;return{end:s.end,t:s.team,stone:String(s.stone),type:s.type,rot:s.rot,bp:s.bp||null,swz:s.swz||[0,0,0],pos:S.boards[s.end]||[]}}
+// Giro y breakpoint coherentes: el breakpoint marcado indica el giro (se pone solo) y, si se cambia el giro, el breakpoint pasa al otro lado
+function hzRotSync(src){if(!heatOn())return"";var s=S.sel;if(!s.bp)return"";var x=hzCurShot(),a=hzAim(x,S.ed?S.ed.i:S.shots.length);if(!a)return"";var dx=s.bp.x-a.E.x;if(Math.abs(dx)<0.25)return"";
+ var geo=dx<0?"IN TURN (CLOCK)":"OUT TURN (COUNTER)";if(s.rot===geo)return"";
+ if(src==="rot"&&s.rot){s.bp={x:Math.round(Math.max(-6.75,Math.min(6.75,a.E.x-dx))*20)/20,y:s.bp.y};s.rotAuto=false;save();return LL("Breakpoint pasado al lado del ","Breakpoint moved to the side of the ")+(s.rot.indexOf("IN")===0?"in-turn":"out-turn")+"."}
+ s.rot=geo;s.rotAuto=true;var el=$("o-rot");if(el)el.value=geo;save();return LL("Giro puesto automáticamente por el breakpoint: ","Turn set automatically from the breakpoint: ")+(geo.indexOf("IN")===0?"in-turn":"out-turn")+"."}
+function hzRotMsg(t){if(!t)return;var m=$("addmsg");if(m){m.className="msg ok";m.textContent="🔄 "+t}}
 function hzBoardExtra(y1){if(!heatOn())return"";var s=S.sel,x=hzCurShot(),i=S.ed?S.ed.i:S.shots.length,p=hzPath(x,i),h="",big=HZB.bpm,top=big?hzD(HZ.CEN):y1;
  if(big){var y0=HZ.KY,yc=hzD(HZ.CEN);h+='<rect x="-7.25" y="'+y0+'" width="14.5" height="'+(yc-y0)+'" fill="#e3ebf3"/>';for(var k=-7.25;k<6.05;k+=1.2)h+='<line x1="'+k+'" y1="'+y0+'" x2="'+(k+1.2)+'" y2="'+yc+'" stroke="#c9d3df" stroke-width="0.05"/>';
   h+='<line x1="-7.25" y1="'+yc+'" x2="7.25" y2="'+yc+'" stroke="#7a8fa8" stroke-width="0.12" stroke-dasharray="0.4 0.3"/><text x="0" y="'+(yc-0.35)+'" font-size="0.55" text-anchor="middle" fill="#5b6b7b" style="pointer-events:none"'+(S.flip?' transform="rotate(180 0 '+(yc-0.5)+')"':'')+'>'+esc(LL("línea central · franja del breakpoint (escala reducida)","centre line · breakpoint strip (reduced scale)"))+'</text>'}
@@ -4557,19 +4575,19 @@ function hzImg(w){var cv=document.createElement("canvas"),G=hzGrid(function(){re
 // Varios técnicos conectados al mismo partido. Cada uno elige libremente los bloques que lleva:
 // 🖊️ pizarra (dónde quedan las piedras), 🔥 mapa (breakpoint y tramos), 📊 estadística (tipo y puntuación) y ➕ complementarios (rotación, turning point, notas).
 // Cada tiro es un documento (end_equipo_piedra): cada técnico escribe solo los campos de sus bloques, y cualquiera puede corregir o borrar.
-var LVB={pz:["pos"],mp:["bp","swz"],st:["player","name","cat","type","score"],cp:["rot","tp","nj","nb","ns","otras"]};
+var LVB={rt:["rot"],pz:["pos"],mp:["bp","swz"],st:["player","name","cat","type","score"],cp:["rot","tp","nj","nb","ns","otras"]};
 var LVF=["end","t","stone","player","name","cat","type","score","rot","tp","nj","nb","ns","otras","pos","bp","swz","k"];
 var LVMETA=["teams","players","reserves","colors","info","countries","coaches","teamIds","mode","endset","hammer","ends","subs","dscMode","dsc","ice","base","draw","phase"];
 var LIVE={code:null,owner:false,unsub:null,seenShots:{},seenMeta:{},lastBoard:{},doc:null,applying:false,pendShots:null,st:"",pend:false,t:null,join:false,last:null,err:""};
 try{LIVE.blocks=JSON.parse(localStorage.getItem("statsCurlingLiveB")||"null")}catch(e){}if(!LIVE.blocks)LIVE.blocks={pz:true,mp:true,st:true,cp:true};
 function lvOn(){return!!LIVE.code}
 function lvOwn(b){return!lvOn()||(!!LIVE.blocks[b]&&(b!=="mp"||heatOn()))}
-function lvOwnK(){var k={};Object.keys(LVB).forEach(function(b){if(lvOwn(b))k[b]=1});return k}
+function lvOwnK(){var k={};Object.keys(LVB).forEach(function(b){if(b!=="rt"&&lvOwn(b))k[b]=1});return k}
 function lvId(x){return String(x.end).replace(/[^A-Za-z0-9]/g,"")+"_"+x.t+"_"+x.stone}
 function lvCl(v){return v===undefined?null:JSON.parse(JSON.stringify(v))}
 function lvSer(x){var o={};LVF.forEach(function(f){o[f]=lvCl(x[f]==null?null:x[f])});o.t=+x.t;o.stone=String(x.stone);o.end=String(x.end);return o}
 // ¿He hecho yo mis bloques en este tiro? (los tiros de antes de compartir cuentan como hechos)
-function lvMine(x){if(!x.k)return true;return Object.keys(LVB).every(function(b){return!lvOwn(b)||x.k[b]})}
+function lvMine(x){if(!x.k)return true;return Object.keys(LVB).every(function(b){return b==="rt"||!lvOwn(b)||x.k[b]})}
 function lvSort(){S.shots.sort(function(a,b){var d=ENDS.indexOf(a.end)-ENDS.indexOf(b.end);if(d)return d;d=(+a.stone)-(+b.stone);if(d)return d;var f=firstTeam(a.end);return(a.t===f?0:1)-(b.t===f?0:1)})}
 function lvName(){var d=GATE.D||GATE.cache()||{};return d.name||d.email||LL("Técnico","Coach")}
 function lvCode(){var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",c="";for(var i=0;i<6;i++)c+=A[Math.floor(Math.random()*A.length)];return c}
@@ -4675,7 +4693,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v70";
+const APPV="v71";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
