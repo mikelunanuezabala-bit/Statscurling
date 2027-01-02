@@ -176,8 +176,9 @@ nav button.lk::after,#srep.lk::after{content:" 🔒"}#informes.locked>.card:not(
 #hzv{position:fixed;inset:0;z-index:160;background:var(--bg);overflow:auto}#hzv.hide{display:none}#hzv .pzbar{position:sticky;top:0;z-index:2}#hzv .swin{max-width:1100px;margin:auto;padding:12px 14px 40px}#hzv #hzbig{display:none}
 #board.blk{touch-action:pan-y pinch-zoom}.lnb.blkb{top:auto;bottom:8px;font-size:20px}.lnb.blkb.on{background:#fff4d6;border-color:#e0a100;color:#7a4b00}
 .hzempty{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff8e6;border:1px solid #f0d48a;font-size:14px;color:#5a4500}
-.qkp{margin:8px 0 4px;padding:10px;border:2px solid var(--ac);border-radius:12px;background:#f4f8ff}.qkp.ok{border-color:#0aac23;background:#f1fbf3}.qkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.qkh .qx{border:0;background:none;font-size:18px;color:#5b6b7b;padding:2px 6px}
-.qr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.qr span{width:100%;font-size:13px;color:#5b6b7b}.qb{min-width:44px;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:#fff;font-size:15px}.qb.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}.qb:disabled{opacity:.35}.qadd{width:100%;margin-top:8px}
+.qkp{position:absolute;left:0;right:0;top:0;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;align-items:center;padding:4px 3px;border-bottom:1.5px solid var(--ac);border-radius:10px 10px 0 0;background:rgba(244,248,255,.95)}.qkp.ok{border-bottom-color:#0aac23;background:rgba(241,251,243,.95)}
+.bwrap.qkon .zmb,.bwrap.qkon .lnb:not(.blkb){transform:translateY(var(--qkh,36px))}
+.qbr{flex-basis:100%;height:0}.qg:last-of-type{border-right:0}@media (max-width:520px){.qkp .qb{font-size:10px;padding:0 2px;min-width:19px}.qkp .qg{gap:1px;padding-right:2px}}.qg{display:inline-flex;gap:2px;padding-right:3px;border-right:1px solid #d5dde7}.qb{min-width:22px;height:23px;padding:0 4px;border:1px solid var(--bd);border-radius:6px;background:#fff;font-size:11px;line-height:21px;white-space:nowrap;color:#14324f}.qs .qb{color:#1f6feb}.qf .qb{color:#b96a00}.qb.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:700}.qf .qb.on{background:#e08a00;border-color:#e08a00}.qb:disabled{opacity:.3}.qb.qadd{background:#0aac23;border-color:#0aac23;color:#fff;font-weight:700;padding:0 7px}.qb.qadd:disabled{background:#fff;border-color:var(--bd);color:#999}.qb.qx{border:0;background:none;color:#5b6b7b;min-width:20px}
 .lstog{width:100%;margin-top:6px;padding:9px;border:1px dashed var(--bd);border-radius:10px;background:var(--bg);color:var(--ac);font-size:14px;font-weight:600}
 .bdrow{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bd,#e3e8ef)}
 .bmhi{position:relative}.bmhi .hs{padding-right:92px}.bmdel{position:absolute;right:10px;top:10px;color:#b3261e;border-color:#f1c4c0}
@@ -930,7 +931,7 @@ body.swon #langsw{display:none}
   <div class="row" style="align-items:center"><div class="lbl" style="margin:0">Jugada · End <span id="bend"></span></div><div class="chips" id="c-bview" style="justify-content:flex-end"></div></div>
   <button class="flipb" id="bflip">⟲ Casa arriba</button>
   <div class="msg" id="bhint" style="margin:6px 0 8px"></div>
-  <div class="bwrap"><div class="zmb"><button id="bzin" title="Acercar">+</button><button id="bzout" title="Alejar">−</button><span id="bzlv"></span></div><svg id="board" viewBox="-7.25 -13 14.5 35.5" preserveAspectRatio="xMidYMid meet"></svg><button class="lnb" id="blines" title="Mostrar u ocultar trayectorias"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 21 C5 13 9 9 15 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2.4" stroke-linecap="round"/><circle cx="17.5" cy="5" r="3.3" fill="currentColor"/><line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="lnb hzic" id="bbp" style="top:60px" aria-label="Breakpoint">📍</button><button class="lnb hzic" id="bheat" style="top:112px" aria-label="Mapa de calor">🔥</button><button class="lnb blkb hide" id="block" aria-label="Bloqueo de la pizarra">🔓</button></div><div class="qkp hide" id="qkp"></div>
+  <div class="bwrap"><div class="zmb"><button id="bzin" title="Acercar">+</button><button id="bzout" title="Alejar">−</button><span id="bzlv"></span></div><svg id="board" viewBox="-7.25 -13 14.5 35.5" preserveAspectRatio="xMidYMid meet"></svg><button class="lnb" id="blines" title="Mostrar u ocultar trayectorias"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 21 C5 13 9 9 15 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2.4" stroke-linecap="round"/><circle cx="17.5" cy="5" r="3.3" fill="currentColor"/><line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="lnb hzic" id="bbp" style="top:60px" aria-label="Breakpoint">📍</button><button class="lnb hzic" id="bheat" style="top:112px" aria-label="Mapa de calor">🔥</button><button class="lnb blkb hide" id="block" aria-label="Bloqueo de la pizarra">🔓</button><div class="qkp hide" id="qkp"></div></div>
   <div class="msg" id="bcount"></div>
   <div class="hzsw hide" id="bswz"></div>
   <div class="row"><button class="big sec" id="bout">Sacar del juego</button><button class="big sec" id="bdel">Borrar seleccionada</button></div>
@@ -1230,7 +1231,7 @@ function draw(){
  var ot=$("o-type"),lst=s.cat==="slow"?SLOWT:s.cat==="fast"?FASTT:[];
  ot.innerHTML='<option value="">'+(s.cat?"— elige tipo —":"Elige antes la categoría")+'</option>'+lst.map(function(t){return'<option value="'+t+'">'+t+"</option>"}).join("");
  ot.disabled=!s.cat;ot.value=lst.indexOf(s.type)>=0?s.type:"";
- chips("c-score",["x","0","1","2","3","4","5"].map(function(v){return[v,(isExc(v)?"5 ★":v)+"<small>"+(isExc(v)?"excepcional":(pct(v)||"—"))+"</small>"]}),s.score,function(v){s.score=s.score===v?"":v;$("scmsg").style.display="none";save();draw()});
+ chips("c-score",["x","0","1","2","3","4","5"].map(function(v){return[v,(isExc(v)?"5 ★":v)+"<small>"+(isExc(v)?"excepcional":(pct(v)||"—"))+"</small>"]}),s.score,function(v){s.score=s.score===v?"":v;$("scmsg").style.display="none";if(s.score!=="")BL.lock=true;save();draw()});
  var off=scoreOff(s.type);document.querySelectorAll("#c-score button").forEach(function(b,i){var v=["x","0","1","2","3","4","5"][i];if(off.indexOf(v)>=0){b.classList.add("off");b.title="Esta puntuación no existe para este tiro según la guía"}});
  $("gbtn").className=s.type?"gbtn":"gbtn hide";
  $("exchint").style.display=isExc(s.score)?"block":"none";
@@ -1494,22 +1495,18 @@ function thrownPath(prev,cur,key,rot){
  return{t:key.t,pts:pts}
 }
 var BL={k:null,lock:false},QK={hide:""};
-// Datos obligatorios del tiro en la propia pizarra (categoría, tipo y puntuación): se guardan en el formulario de la izquierda
-function qkDraw(on){var q=$("qkp");if(!q)return;var s=S.sel,key=BL.k;if(!on||QK.hide===key||S.draw===0){q.className="qkp hide";q.innerHTML="";return}
- var done=s.cat&&s.type&&s.score!=="";var off=scoreOff(s.type),lst=s.cat==="slow"?SLOWT:s.cat==="fast"?FASTT:[];
- var B=function(id,v,t,sel,dis){return'<button class="qb'+(sel?" on":"")+'" data-g="'+id+'" data-v="'+esc(v)+'"'+(dis?" disabled":"")+'>'+t+'</button>'};
+// Datos obligatorios del tiro dentro de la pizarra, en una sola línea compacta: tipo (la categoría sale sola), puntuación y añadir
+function qkDraw(on){var q=$("qkp");if(!q)return;var s=S.sel,key=BL.k;if(!on||QK.hide===key||S.draw===0){q.className="qkp hide";q.innerHTML="";q.parentNode.classList.remove("qkon");return}
+ var done=s.type&&s.score!=="",off=scoreOff(s.type),QN={"Front (F)":"Front","Guard (G)":"Guard","Draw (D)":"Draw","Raise (R)":"Raise","Freeze (Z)":"Freeze","Wick (W)":"Wick","Take-out (T)":"Take-out","Hit and Roll (H)":"Hit & Roll","Promotion Take-out (P)":"Promotion","Clearing (C)":"Clearing","Double Take-out (S)":"Double"},ab=function(t){return QN[t]||t.replace(/ \(.\)$/,"")};
+ var B=function(g,v,t,sel,dis,tt){return'<button class="qb'+(sel?" on":"")+'" data-g="'+g+'" data-v="'+esc(v)+'"'+(tt?' title="'+esc(tt)+'"':'')+(dis?" disabled":"")+'>'+t+'</button>'};
  q.className="qkp"+(done?" ok":"");
- q.innerHTML='<div class="qkh"><b>'+(done?"✓ "+LL("Datos del tiro completos","Shot data complete"):"⚡ "+LL("Datos del tiro","Shot data"))+'</b><button class="qx" data-g="x" title="'+esc(LL("Ocultar","Hide"))+'">✕</button></div>'+
-  '<div class="qr"><span>'+LL("Categoría","Category")+'</span>'+B("cat","slow","Slow",s.cat==="slow")+B("cat","fast","Fast",s.cat==="fast")+'</div>'+
-  (lst.length?'<div class="qr"><span>'+LL("Tipo","Type")+'</span>'+lst.map(function(t){return B("type",t,esc(t.replace(/ \(.\)$/,"")),s.type===t)}).join("")+'</div>':'')+
-  '<div class="qr"><span>'+LL("Puntuación","Score")+'</span>'+["0","1","2","3","4","5"].map(function(v){return B("score",v,isExc(v)?"5★":v,String(s.score)===v,off.indexOf(v)>=0||off.indexOf(+v)>=0)}).join("")+'</div>'+
-  (done?'<button class="big qadd" data-g="add">'+LL("Añadir tiro","Add shot")+'</button>':'');
- q.onclick=function(e){var b=e.target.closest("button");if(!b)return;var g=b.getAttribute("data-g"),v=b.getAttribute("data-v");
+ q.innerHTML='<span class="qg qs">'+SLOWT.map(function(t){return B("type",t,ab(t),s.type===t,0,t)}).join("")+'</span><span class="qg qsc">'+["0","1","2","3","4","5"].map(function(v){return B("score",v,isExc(v)?"5★":v,String(s.score)===v,off.indexOf(v)>=0)}).join("")+'</span><span class="qbr"></span><span class="qg qf">'+FASTT.map(function(t){return B("type",t,ab(t),s.type===t,0,t)}).join("")+'</span>'+
+  '<button class="qb qadd"'+(done?"":" disabled")+' data-g="add" title="'+esc(LL("Añadir tiro","Add shot"))+'">＋</button><button class="qb qx" data-g="x" title="'+esc(LL("Ocultar","Hide"))+'">✕</button>';
+ q.onclick=function(e){var b=e.target.closest("button");if(!b||b.disabled)return;e.stopPropagation();var g=b.getAttribute("data-g"),v=b.getAttribute("data-v");
   if(g==="x"){QK.hide=key;qkDraw(false);return}if(g==="add"){$("add").click();return}
-  if(g==="cat"){s.cat=v;if((v==="slow"?SLOWT:FASTT).indexOf(s.type)<0)s.type=""}
-  else if(g==="type"){s.type=v;if(typeof checkScore==="function")checkScore()}
-  else if(g==="score"){s.score=String(s.score)===v?"":v;var sm=$("scmsg");if(sm)sm.style.display="none"}
-  save();draw()}}
+  if(g==="type"){s.type=v;s.cat=SLOWT.indexOf(v)>=0?"slow":"fast";if(typeof checkScore==="function")checkScore()}
+  else if(g==="score"){s.score=String(s.score)===v?"":v;var sm=$("scmsg");if(sm)sm.style.display="none";if(s.score!=="")BL.lock=true}
+  save();draw()};q.onpointerdown=function(e){e.stopPropagation()};var w=q.parentNode;w.classList.add("qkon");requestAnimationFrame(function(){w.style.setProperty("--qkh",(q.offsetHeight+2)+"px")})}
 function drawBoard(){
  var hon=heatOn();if(!hon)HZB.bpm=false;var s=S.sel,v=HZB.bpm?[YMIN,YMAX]:bview(),y0=v[0],y1=v[1],L=S.boards[s.end]||[];
  if(S.bsel>=L.length)S.bsel=-1;
@@ -1522,7 +1519,7 @@ function drawBoard(){
  $("bcount").innerHTML=dot(0)+esc(tn(0))+": "+inP[0]+" en juego, "+out[0]+" fuera · "+dot(1)+esc(tn(1))+": "+inP[1]+" en juego, "+out[1]+" fuera";
  $("bend").textContent=s.end;
  var placed=L.some(function(st){return st.t===s.team&&st.n===+s.stone}),bk=s.end+"|"+s.team+"|"+s.stone+"|"+(S.ed?S.ed.i:"");if(bk!==BL.k){BL.k=bk;BL.lock=placed}
- var lkd=BL.lock&&!HZB.bpm;qkDraw(placed&&BL.lock&&!HZB.bpm);bd.classList.toggle("blk",lkd);var lb=$("block");if(lb){lb.className="lnb blkb"+(lkd?" on":"")+(placed||BL.lock?"":" hide");lb.textContent=lkd?"🔒":"🔓";lb.title=lkd?LL("Pizarra bloqueada: toca para mover las piedras","Board locked: tap to move the stones"):LL("Pizarra activa: se bloquea al soltar la piedra","Board active: it locks when you release the stone")}
+ var lkd=BL.lock&&!HZB.bpm;qkDraw(placed&&!HZB.bpm);bd.classList.toggle("blk",lkd);var lb=$("block");if(lb){lb.className="lnb blkb"+(lkd?" on":"")+(placed||BL.lock?"":" hide");lb.textContent=lkd?"🔒":"🔓";lb.title=lkd?LL("Pizarra bloqueada: toca para mover las piedras","Board locked: tap to move the stones"):LL("Pizarra activa: se bloquea al soltar la piedra","Board active: it locks when you release the stone")}
  $("bhint").innerHTML=HZB.bpm?"📍 "+LL("Toca el punto más abierto de la curva (breakpoint). Si rompe antes de la hog, tócalo en la franja rayada. Vuelve a pulsar 📍 para terminar.","Tap the widest point of the curl (breakpoint). If it breaks before the hog, tap it in the hatched strip. Press 📍 again to finish.")+(s.bp?' <a href="#" id="bpclr">'+LL("Quitar breakpoint","Remove breakpoint")+"</a>":""):placed?"✓ Piedra "+s.stone+" de "+dot(s.team)+esc(tn(s.team))+" colocada. "+(lkd?"🔒 "+LL("Pizarra bloqueada para que puedas desplazar la pantalla; toca 🔓 para corregir.","Board locked so you can scroll the screen; tap 🔓 to correct."):"Arrastra para corregir.")+" Las piedras sacadas, llévalas a la zona gris (o selecciónalas y pulsa «Sacar del juego»).":"Toca donde ha quedado la piedra "+s.stone+" de "+dot(s.team)+esc(tn(s.team))+". Si ha salido sin tocar nada, déjala en la zona gris del fondo, por donde salió.";
  chips("c-bview",[["full","Visión ampliada"],["casa","Solo la casa"]],S.view,function(v){S.view=v;save();drawBoard()});
  $("bzin").onclick=function(){ZM=Math.min(3,ZM===1?1.5:ZM===1.5?2:3);try{localStorage.setItem("statsCurlingZoom",ZM)}catch(e){}drawBoard()};$("bzout").onclick=function(){ZM=Math.max(1,ZM===3?2:ZM===2?1.5:1);try{localStorage.setItem("statsCurlingZoom",ZM)}catch(e){}drawBoard()};
@@ -1550,7 +1547,7 @@ function drawBoard(){
   drawBoard()});
  bd.addEventListener("pointermove",function(e){
   if(drag<0)return;var L=S.boards[S.sel.end];if(!L||!L[drag])return;setPos(L[drag],pt(e));moved=true;drawBoard()});
- function up(){if(drag>=0){drag=-1;var s0=S.sel;if((curBoard()||[]).some(function(st){return st.t===s0.team&&st.n===+s0.stone}))BL.lock=true;save();if(S.sel.bp)hzRotMsg(hzRotSync("bp"));drawBoard()}}
+ function up(){if(drag>=0){drag=-1;var s0=S.sel;if(s0.score!==""&&s0.score!=null&&(curBoard()||[]).some(function(st){return st.t===s0.team&&st.n===+s0.stone}))BL.lock=true;save();if(S.sel.bp)hzRotMsg(hzRotSync("bp"));drawBoard()}}
  bd.addEventListener("pointerup",up);bd.addEventListener("pointercancel",up);
  $("bflip").onclick=function(){S.flip=!S.flip;save();drawBoard()};
  var lkb=$("block");if(lkb)lkb.onclick=function(){BL.lock=!BL.lock;drawBoard()};
@@ -3142,7 +3139,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v73",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v74",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -4755,7 +4752,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v73";
+const APPV="v74";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
