@@ -175,6 +175,9 @@ nav button.lk::after,#srep.lk::after{content:" 🔒"}#informes.locked>.card:not(
 .hzcard p{margin:4px 0;font-size:14px;line-height:1.5}.hzcard:empty{display:none}.hzcard{margin-top:10px;padding:10px 12px;border:1px solid #d7dde5;border-radius:12px;background:#fbfcfe}
 #hzv{position:fixed;inset:0;z-index:160;background:var(--bg);overflow:auto}#hzv.hide{display:none}#hzv .pzbar{position:sticky;top:0;z-index:2}#hzv .swin{max-width:1100px;margin:auto;padding:12px 14px 40px}#hzv #hzbig{display:none}
 #board.blk{touch-action:pan-y pinch-zoom}.lnb.blkb{top:auto;bottom:8px;font-size:20px}.lnb.blkb.on{background:#fff4d6;border-color:#e0a100;color:#7a4b00}
+.hzempty{margin:8px 0;padding:10px 12px;border-radius:10px;background:#fff8e6;border:1px solid #f0d48a;font-size:14px;color:#5a4500}
+.qkp{margin:8px 0 4px;padding:10px;border:2px solid var(--ac);border-radius:12px;background:#f4f8ff}.qkp.ok{border-color:#0aac23;background:#f1fbf3}.qkh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.qkh .qx{border:0;background:none;font-size:18px;color:#5b6b7b;padding:2px 6px}
+.qr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.qr span{width:100%;font-size:13px;color:#5b6b7b}.qb{min-width:44px;padding:9px 12px;border:1px solid var(--bd);border-radius:10px;background:#fff;font-size:15px}.qb.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}.qb:disabled{opacity:.35}.qadd{width:100%;margin-top:8px}
 .lstog{width:100%;margin-top:6px;padding:9px;border:1px dashed var(--bd);border-radius:10px;background:var(--bg);color:var(--ac);font-size:14px;font-weight:600}
 .bdrow{margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--bd,#e3e8ef)}
 .bmhi{position:relative}.bmhi .hs{padding-right:92px}.bmdel{position:absolute;right:10px;top:10px;color:#b3261e;border-color:#f1c4c0}
@@ -927,7 +930,7 @@ body.swon #langsw{display:none}
   <div class="row" style="align-items:center"><div class="lbl" style="margin:0">Jugada · End <span id="bend"></span></div><div class="chips" id="c-bview" style="justify-content:flex-end"></div></div>
   <button class="flipb" id="bflip">⟲ Casa arriba</button>
   <div class="msg" id="bhint" style="margin:6px 0 8px"></div>
-  <div class="bwrap"><div class="zmb"><button id="bzin" title="Acercar">+</button><button id="bzout" title="Alejar">−</button><span id="bzlv"></span></div><svg id="board" viewBox="-7.25 -13 14.5 35.5" preserveAspectRatio="xMidYMid meet"></svg><button class="lnb" id="blines" title="Mostrar u ocultar trayectorias"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 21 C5 13 9 9 15 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2.4" stroke-linecap="round"/><circle cx="17.5" cy="5" r="3.3" fill="currentColor"/><line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="lnb hzic" id="bbp" style="top:60px" aria-label="Breakpoint">📍</button><button class="lnb hzic" id="bheat" style="top:112px" aria-label="Mapa de calor">🔥</button><button class="lnb blkb hide" id="block" aria-label="Bloqueo de la pizarra">🔓</button></div>
+  <div class="bwrap"><div class="zmb"><button id="bzin" title="Acercar">+</button><button id="bzout" title="Alejar">−</button><span id="bzlv"></span></div><svg id="board" viewBox="-7.25 -13 14.5 35.5" preserveAspectRatio="xMidYMid meet"></svg><button class="lnb" id="blines" title="Mostrar u ocultar trayectorias"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 21 C5 13 9 9 15 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="3 2.4" stroke-linecap="round"/><circle cx="17.5" cy="5" r="3.3" fill="currentColor"/><line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="lnb hzic" id="bbp" style="top:60px" aria-label="Breakpoint">📍</button><button class="lnb hzic" id="bheat" style="top:112px" aria-label="Mapa de calor">🔥</button><button class="lnb blkb hide" id="block" aria-label="Bloqueo de la pizarra">🔓</button></div><div class="qkp hide" id="qkp"></div>
   <div class="msg" id="bcount"></div>
   <div class="hzsw hide" id="bswz"></div>
   <div class="row"><button class="big sec" id="bout">Sacar del juego</button><button class="big sec" id="bdel">Borrar seleccionada</button></div>
@@ -1490,7 +1493,23 @@ function thrownPath(prev,cur,key,rot){
  if(hit&&Math.hypot(fin.x-tgt[0],fin.y-tgt[1])>0.2)pts.push([fin.x,fin.y]);
  return{t:key.t,pts:pts}
 }
-var BL={k:null,lock:false};
+var BL={k:null,lock:false},QK={hide:""};
+// Datos obligatorios del tiro en la propia pizarra (categoría, tipo y puntuación): se guardan en el formulario de la izquierda
+function qkDraw(on){var q=$("qkp");if(!q)return;var s=S.sel,key=BL.k;if(!on||QK.hide===key||S.draw===0){q.className="qkp hide";q.innerHTML="";return}
+ var done=s.cat&&s.type&&s.score!=="";var off=scoreOff(s.type),lst=s.cat==="slow"?SLOWT:s.cat==="fast"?FASTT:[];
+ var B=function(id,v,t,sel,dis){return'<button class="qb'+(sel?" on":"")+'" data-g="'+id+'" data-v="'+esc(v)+'"'+(dis?" disabled":"")+'>'+t+'</button>'};
+ q.className="qkp"+(done?" ok":"");
+ q.innerHTML='<div class="qkh"><b>'+(done?"✓ "+LL("Datos del tiro completos","Shot data complete"):"⚡ "+LL("Datos del tiro","Shot data"))+'</b><button class="qx" data-g="x" title="'+esc(LL("Ocultar","Hide"))+'">✕</button></div>'+
+  '<div class="qr"><span>'+LL("Categoría","Category")+'</span>'+B("cat","slow","Slow",s.cat==="slow")+B("cat","fast","Fast",s.cat==="fast")+'</div>'+
+  (lst.length?'<div class="qr"><span>'+LL("Tipo","Type")+'</span>'+lst.map(function(t){return B("type",t,esc(t.replace(/ \(.\)$/,"")),s.type===t)}).join("")+'</div>':'')+
+  '<div class="qr"><span>'+LL("Puntuación","Score")+'</span>'+["0","1","2","3","4","5"].map(function(v){return B("score",v,isExc(v)?"5★":v,String(s.score)===v,off.indexOf(v)>=0||off.indexOf(+v)>=0)}).join("")+'</div>'+
+  (done?'<button class="big qadd" data-g="add">'+LL("Añadir tiro","Add shot")+'</button>':'');
+ q.onclick=function(e){var b=e.target.closest("button");if(!b)return;var g=b.getAttribute("data-g"),v=b.getAttribute("data-v");
+  if(g==="x"){QK.hide=key;qkDraw(false);return}if(g==="add"){$("add").click();return}
+  if(g==="cat"){s.cat=v;if((v==="slow"?SLOWT:FASTT).indexOf(s.type)<0)s.type=""}
+  else if(g==="type"){s.type=v;if(typeof checkScore==="function")checkScore()}
+  else if(g==="score"){s.score=String(s.score)===v?"":v;var sm=$("scmsg");if(sm)sm.style.display="none"}
+  save();draw()}}
 function drawBoard(){
  var hon=heatOn();if(!hon)HZB.bpm=false;var s=S.sel,v=HZB.bpm?[YMIN,YMAX]:bview(),y0=v[0],y1=v[1],L=S.boards[s.end]||[];
  if(S.bsel>=L.length)S.bsel=-1;
@@ -1503,7 +1522,7 @@ function drawBoard(){
  $("bcount").innerHTML=dot(0)+esc(tn(0))+": "+inP[0]+" en juego, "+out[0]+" fuera · "+dot(1)+esc(tn(1))+": "+inP[1]+" en juego, "+out[1]+" fuera";
  $("bend").textContent=s.end;
  var placed=L.some(function(st){return st.t===s.team&&st.n===+s.stone}),bk=s.end+"|"+s.team+"|"+s.stone+"|"+(S.ed?S.ed.i:"");if(bk!==BL.k){BL.k=bk;BL.lock=placed}
- var lkd=BL.lock&&!HZB.bpm;bd.classList.toggle("blk",lkd);var lb=$("block");if(lb){lb.className="lnb blkb"+(lkd?" on":"")+(placed||BL.lock?"":" hide");lb.textContent=lkd?"🔒":"🔓";lb.title=lkd?LL("Pizarra bloqueada: toca para mover las piedras","Board locked: tap to move the stones"):LL("Pizarra activa: se bloquea al soltar la piedra","Board active: it locks when you release the stone")}
+ var lkd=BL.lock&&!HZB.bpm;qkDraw(placed&&BL.lock&&!HZB.bpm);bd.classList.toggle("blk",lkd);var lb=$("block");if(lb){lb.className="lnb blkb"+(lkd?" on":"")+(placed||BL.lock?"":" hide");lb.textContent=lkd?"🔒":"🔓";lb.title=lkd?LL("Pizarra bloqueada: toca para mover las piedras","Board locked: tap to move the stones"):LL("Pizarra activa: se bloquea al soltar la piedra","Board active: it locks when you release the stone")}
  $("bhint").innerHTML=HZB.bpm?"📍 "+LL("Toca el punto más abierto de la curva (breakpoint). Si rompe antes de la hog, tócalo en la franja rayada. Vuelve a pulsar 📍 para terminar.","Tap the widest point of the curl (breakpoint). If it breaks before the hog, tap it in the hatched strip. Press 📍 again to finish.")+(s.bp?' <a href="#" id="bpclr">'+LL("Quitar breakpoint","Remove breakpoint")+"</a>":""):placed?"✓ Piedra "+s.stone+" de "+dot(s.team)+esc(tn(s.team))+" colocada. "+(lkd?"🔒 "+LL("Pizarra bloqueada para que puedas desplazar la pantalla; toca 🔓 para corregir.","Board locked so you can scroll the screen; tap 🔓 to correct."):"Arrastra para corregir.")+" Las piedras sacadas, llévalas a la zona gris (o selecciónalas y pulsa «Sacar del juego»).":"Toca donde ha quedado la piedra "+s.stone+" de "+dot(s.team)+esc(tn(s.team))+". Si ha salido sin tocar nada, déjala en la zona gris del fondo, por donde salió.";
  chips("c-bview",[["full","Visión ampliada"],["casa","Solo la casa"]],S.view,function(v){S.view=v;save();drawBoard()});
  $("bzin").onclick=function(){ZM=Math.min(3,ZM===1?1.5:ZM===1.5?2:3);try{localStorage.setItem("statsCurlingZoom",ZM)}catch(e){}drawBoard()};$("bzout").onclick=function(){ZM=Math.max(1,ZM===3?2:ZM===2?1.5:1);try{localStorage.setItem("statsCurlingZoom",ZM)}catch(e){}drawBoard()};
@@ -3123,7 +3142,7 @@ $("bmsend").onclick=function(){var f=BM.f,r=parseInt(f.reps,10)||0,s=(f.n[0]||0)
  if(f.rot==="Ambas"&&r%2){dialog("Repeticiones","Con rotación «Ambas» se hacen las mismas in-turn que out-turn, así que las repeticiones deben ser un número par.",[{t:"Entendido",v:1,pri:true}]);return}
  if(s!==r){dialog("Los resultados no cuadran","Has puesto "+r+" repeticiones, pero los resultados (0, 1 y 2) suman "+s+". Revisa los números antes de enviar.",[{t:"Revisar",v:1,pri:true}]);return}
  var b=bmCalc({id:"b"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),date:f.date,place:f.place.trim(),rot:f.rot,inN:f.rot==="Ambas"?r/2:(f.rot==="In-turn"?r:0),outN:f.rot==="Ambas"?r/2:(f.rot==="Out-turn"?r:0),
-  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v72",at:Date.now(),sent:{fs:false,sheet:false}});
+  aux:f.aux,meas:f.meas,reps:r,n0:f.n[0]||0,n1:f.n[1]||0,n2:f.n[2]||0,name:BM.d.name||"",club:BM.d.club||"",ver:"v73",at:Date.now(),sent:{fs:false,sheet:false}});
  var L=bmLocal();L.unshift(b);bmSetLocal(L);BM.hist=L;
  var keep={place:f.place,date:f.date,rot:f.rot,aux:f.aux};BM.f=bmFresh();Object.assign(BM.f,keep);
  bmShow(b);bmFlush()};
@@ -4401,7 +4420,7 @@ function permApply(){var r=perm("pRep");$("informes").classList.toggle("locked",
 /* ---------- 🔥 Mapa de calor del hielo ---------- */
 // Geometría en pies. En la pizarra: tee en 0, hog cercana en 21, línea central en 57, hog lejana en 93, hack lejano en 126.
 // En la hoja completa (u): tee de la casa A en 0 y tee de la casa B en 114. El end 1 se juega hacia la casa A y se alterna.
-var HZ={TEE:114,HOGN:21,CEN:57,HOGF:93,HACK:126,U0:-12,U1:126,CU:0.5,CV:0.25,W:7.25,K:0.35,KY:22.5,WB:2,WF:0};
+var HZ={TEE:114,HOGN:21,CEN:57,HOGF:93,HACK:126,U0:-12,U1:126,CU:0.5,CV:0.25,W:7.25,K:0.35,KY:22.5,KT:6,WB:2,WF:0};
 function hzSw(v){v=+v||0;return v===1||v===2?1:0}
 HZ.NU=Math.round((HZ.U1-HZ.U0)/HZ.CU);HZ.NV=Math.round(2*HZ.W/HZ.CV);
 var HZB={bpm:false},HZS={tab:"j",mode:"acc",end:"",team:-1,L:{T:false,P:true,B:true}};
@@ -4411,8 +4430,9 @@ function hzHouse(d){return d==="A"?"home end":"far end"}
 function hzDir(e){var i=ENDS.indexOf(String(e));return(i<0?0:i)%2===0?"A":"B"}
 function hzFin(x){var f=null;(x.pos||[]).forEach(function(st){if(st.t===x.t&&st.n===+x.stone)f=st});return f}
 function hzRot(r){return r?(String(r).indexOf("IN")===0?1:-1):0}
-function hzD(y){return y<=HZ.KY?y:HZ.KY+(y-HZ.KY)*HZ.K}
-function hzDi(y){return y<=HZ.KY?y:HZ.KY+(y-HZ.KY)/HZ.K}
+// Franja del breakpoint: la escala pasa de 1 a K de forma suave (sin pico en la línea) en HZ.KT pies
+function hzD(y){var u=y-HZ.KY,T=HZ.KT,c=(1-HZ.K)/(2*T);if(u<=0)return y;if(u<=T)return HZ.KY+u-c*u*u;return HZ.KY+T-c*T*T+(u-T)*HZ.K}
+function hzDi(d){var T=HZ.KT,c=(1-HZ.K)/(2*T),v=d-HZ.KY,m=T-c*T*T;if(v<=0)return d;if(v<=m)return HZ.KY+(1-Math.sqrt(Math.max(0,1-4*c*v)))/(2*c);return HZ.KY+T+(v-m)/HZ.K}
 // Punto al que va la piedra: la primera piedra que golpea o donde se para (o por dónde sale por el fondo)
 function hzAim(x,i){var fin=hzFin(x);if(!fin)return null;var mv=moves(basePos(x.end,i),x.pos||[]),hit=null;
  mv.forEach(function(q){if(!hit||q.y0>hit.y0)hit=q});var out=fin.y<YB,E,tail=[];
@@ -4421,8 +4441,9 @@ function hzAim(x,i){var fin=hzFin(x);if(!fin)return null;var mv=moves(basePos(x.
  return{E:E,tail:tail}}
 function hzBpEst(x,E){var f=cat(x.type)===FAST,d=hzRot(x.rot);return{x:Math.round(Math.max(-6.5,Math.min(6.5,E.x-d*(f?0.8:4)))*100)/100,y:Math.round(Math.min(HZ.HOGF,E.y+(f?13:21))*100)/100}}
 // Trayectoria estimada: casi recta desde el hack hasta el breakpoint y cerrándose al final (como en el simulador)
-function hzPath(x,i){var a=hzAim(x,i);if(!a)return null;var E=a.E,own=!!(x.bp&&x.bp.y>E.y+1),bp=own?x.bp:hzBpEst(x,E),pts=[];
- for(var y=HZ.HACK;y>E.y;y-=0.5){var xx;if(y>=bp.y){var u=(HZ.HACK-y)/(HZ.HACK-bp.y);xx=bp.x*(1-(1-u)*(1-u))}else{var w=(bp.y-y)/(bp.y-E.y);xx=bp.x+(E.x-bp.x)*w*w}pts.push([xx,y])}
+// Trayectoria natural: casi recta hasta el breakpoint (punto más abierto, sin cambio brusco de dirección) y, después, la curva va aumentando a medida que la piedra pierde velocidad. Dirección y curvatura continuas en el breakpoint: sin picos.
+function hzPath(x,i){var a=hzAim(x,i);if(!a)return null;var E=a.E,own=!!(x.bp&&x.bp.y>E.y+1),bp=own?x.bp:hzBpEst(x,E),pts=[],L1=HZ.HACK-bp.y,L2=bp.y-E.y,dx=E.x-bp.x,c1=-2*bp.x/(L1*L1),A=Math.abs(dx)>1e-3?c1*L2*L2/(2*dx):0;A=Math.max(0,Math.min(1,A));var B=1-A;
+ for(var y=HZ.HACK;y>E.y;y-=0.5){var xx;if(y>=bp.y){var u=(HZ.HACK-y)/L1;xx=bp.x*(1-(1-u)*(1-u))}else{var w=(bp.y-y)/L2;xx=bp.x+dx*(A*w*w+B*w*w*w)}pts.push([xx,y])}
  pts.push([E.x,E.y]);var ne=pts.length;a.tail.forEach(function(q){var p=pts[pts.length-1],n=Math.max(1,Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])/0.5));for(var k=1;k<=n;k++)pts.push([p[0]+(q[0]-p[0])*k/n,p[1]+(q[1]-p[1])*k/n])});
  return{pts:pts,bp:bp,est:!own,ne:ne}}
 function hzTr(y){return y>HZ.HOGF?-1:y>HZ.CEN?0:y>HZ.HOGN?1:2}
@@ -4550,7 +4571,7 @@ function hzRender(){var E=hzEnds(),host=$("hzpanel");if(!host)return;if(HZS.end&
  var R=hzRec(),fs=w>500?12:11,hs=Math.max(150,Math.min(230,w*0.3))*HZS.z,pm=hs/(2*HZ.W),cw=Math.round(24+(HZ.U1-HZ.U0)*pm+6),H=Math.round(hs)+16+fs+8,g=hzCanvas(cv,cw,H),bx=rv?hzDir(ev):swm?null:R.dir,PR=hzPaint(g,cw,G,{paths:paths,fs:fs,lat:1,box:bx,tags:rv||swm?[]:R.tags,sw:sw,lbl2:true,plw:Math.max(1.6,pm*0.12)});
  var sd=rv?hzDir(ev):hzDir(S.sel.end);if(hzRender.zf||hzRender.sd!==sd||hzRender.cw!==cw){hzRender.zf=0;hzRender.sd=sd;hzRender.cw=cw;var uc=sd==="B"?HZ.TEE-6:6;wr.scrollLeft=Math.max(0,Math.min(cw-w,PR.X(uc)-w/2))}
  cv.setAttribute("aria-label",(swm?LL("Mapa de fortalezas y debilidades","Strengths and weaknesses map"):LL("Mapa de calor con ","Heat map with ")+G.n+LL(" tiros"," shots")));
- if(swm){$("hztop").innerHTML="";$("hzrec").innerHTML="";$("hznote").innerHTML='<div class="lbl">⚖️ '+LL("Fortalezas y debilidades por zona","Strengths and weaknesses by zone")+'</div>'+hzSWHtml(sw,HZS.us)+'<div class="xt">'+LL("Cada tiro cuenta en la zona por la que rompe (donde más recorre entre el breakpoint y la parada o el golpe). Solo se muestran zonas con al menos 2 tiros de cada equipo. En el mapa: zona · nuestro % / % del rival. Verde = a favor, rojo = en contra, naranja = difícil para los dos, azul = fácil para los dos.","Each shot counts in the zone where it breaks (where it travels most between the breakpoint and the stop or hit). Only zones with at least 2 shots per team are shown. On the map: zone · our % / opponent %. Green = in our favour, red = against, orange = hard for both, blue = easy for both.")+'</div>';return}
+ if(swm){$("hztop").innerHTML=sw.length?"":'<div class="hzempty">⚖️ '+LL("Todavía no hay ninguna zona para comparar. Se colorea una zona cuando los dos equipos han tirado al menos 2 piedras que rompen por ella (entre el breakpoint y el destino): 🟢 a favor, 🔴 en contra, 🟠 difícil para los dos, 🔵 fácil para los dos. Se irá llenando a medida que avance el partido.","There is no zone to compare yet. A zone is coloured once both teams have thrown at least 2 stones that break through it (between breakpoint and target): 🟢 in our favour, 🔴 against, 🟠 hard for both, 🔵 easy for both. It fills in as the game goes on.")+'</div>';$("hzrec").innerHTML="";$("hznote").innerHTML='<div class="lbl">⚖️ '+LL("Fortalezas y debilidades por zona","Strengths and weaknesses by zone")+'</div>'+hzSWHtml(sw,HZS.us)+'<div class="xt">'+LL("Cada tiro cuenta en la zona por la que rompe (donde más recorre entre el breakpoint y la parada o el golpe). Solo se muestran zonas con al menos 2 tiros de cada equipo. En el mapa: zona · nuestro % / % del rival. Verde = a favor, rojo = en contra, naranja = difícil para los dos, azul = fácil para los dos.","Each shot counts in the zone where it breaks (where it travels most between the breakpoint and the stop or hit). Only zones with at least 2 shots per team are shown. On the map: zone · our % / opponent %. Green = in our favour, red = against, orange = hard for both, blue = easy for both.")+'</div>';return}
  var top=hzTop(G,6),m2=top.length?top[0][2]:1;$("hztop").innerHTML=top.length?'<div class="lbl">'+LL("Zonas más usadas","Most used zones")+'</div>'+top.map(function(q){return'<div class="hzr"><b>'+q[0]+'</b><span class="hzbar"><i style="width:'+Math.round(100*q[2]/m2)+'%"></i></span><small>'+q[1].p+(q[1].p===1?LL(" paso"," pass"):LL(" pasos"," passes"))+' · '+q[1].b+LL(" con barrido"," swept")+'</small></div>'}).join(""):"";
  var S4=rv?[]:hzSWList(hzSW(function(x){return hzIdx(x.end)<=ie}),HZS.us).filter(function(q){return q.k==="fav"||q.k==="con"}).slice(0,4);
  $("hzrec").innerHTML=rv?"":(S4.length?'<div class="lbl">⚖️ '+LL("A favor / en contra","For / against")+' <small>('+esc(tn(HZS.us))+')</small></div>'+S4.map(function(q){return'<div class="hzr"><b>'+q.c+'</b><span>'+(q.k==="fav"?"🟢 "+LL("a favor","in our favour"):"🔴 "+LL("en contra","against"))+'</span><small>'+q.a+" % / "+q.b+' %</small></div>'}).join("")+'<button class="tbtn" id="hzgosw" style="margin:6px 0 10px">'+LL("Ver todas en el mapa ⚖️","See all on the map ⚖️")+'</button>':"")+'<div class="lbl">💡 '+LL("Recomendación para el end ","Recommendation for end ")+esc(R.nxt)+" ("+hzHouse(R.dir)+')</div>'+R.lines.map(function(t){return"<p>"+esc(t)+"</p>"}).join("")+'<div class="xt">'+LL("G = zona más gastada · F = zona fresca. Orientativo: sale del mapa, no de una medición del hielo.","G = most worn zone · F = fresh zone. Guidance only: it comes from the map, not from measuring the ice.")+'</div>';var gs=$("hzgosw");if(gs)gs.onclick=function(){HZS.mode="sw";hzRender.zf=1;hzRender()};
@@ -4734,7 +4755,7 @@ async function check(u){
   G.route(u,s.exists()?s.data():null,null,isAdmin(u))
  }catch(e){G.route(u,null,"offline",isAdmin(u))}}
 // Registro de uso: dispositivo (código anónimo), aperturas y días con actividad
-const APPV="v72";
+const APPV="v73";
 function devId(){let k=null;try{k=localStorage.getItem("statsCurlingDev");if(!k){k="d"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("statsCurlingDev",k)}}catch(e){k="sin-id"}return k}
 function devInfo(){const ua=navigator.userAgent||"",tp=navigator.maxTouchPoints||0;let pl="Otro";
  if(/iPhone|iPod/.test(ua))pl="iPhone";else if(/iPad/.test(ua)||(/Macintosh/.test(ua)&&tp>1))pl="iPad";else if(/Android/.test(ua))pl=/Mobile/.test(ua)?"Android (móvil)":"Android (tableta)";
